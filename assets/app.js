@@ -182,7 +182,7 @@ async function refreshData() {
   render();
 
   try {
-    const latest = await loadInitialData();
+    const latest = await loadInitialData({ force: true });
     state.meta = latest.meta;
     state.fights = latest.fights;
     state.football = latest.football;

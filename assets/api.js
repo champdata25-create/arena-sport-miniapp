@@ -1,10 +1,10 @@
 /**
- * ARENA Sport — Data Loader
- * Primary source: ./data/*.json (auto-updated 24/7 by GitHub Actions on GitHub Pages)
- * Optional live refresh: checks ESPN public JSON endpoints in browser when user taps refresh.
+ * SPORT ARENA — Data Loader
+ * Primary source: /api/*.json (24/7 auto-updated by Cloudflare Worker Cron Trigger!)
+ * Instant fallback: ./data/*.json (bundled static assets in repository)
  */
 
-const CACHE_KEY = "arena_sport_cache_v1";
+const CACHE_KEY = "arena_sport_cache_v2";
 
 function pad2(n) {
   return String(n).padStart(2, "0");
@@ -14,7 +14,7 @@ function fmtDateParam(d) {
   return `${d.getUTCFullYear()}${pad2(d.getUTCMonth() + 1)}${pad2(d.getUTCDate())}`;
 }
 
-async function fetchJson(url, timeoutMs = 8000) {
+async function fetchJson(url, timeoutMs = 9000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -26,17 +26,27 @@ async function fetchJson(url, timeoutMs = 8000) {
   }
 }
 
-export async function loadInitialData() {
-  const bust = `?v=${Math.floor(Date.now() / 60000)}`;
+async function fetchLiveOrStatic(name, force = false) {
+  const bust = `?v=${Math.floor(Date.now() / 30000)}${force ? "&force=1" : ""}`;
+  try {
+    const live = await fetchJson(`./api/${name}${bust}`, 9500);
+    if (live && typeof live === "object") return live;
+  } catch {
+    // Fall back to static asset when Worker API is unavailable (e.g. local static server)
+  }
+  return fetchJson(`./data/${name}?v=${Math.floor(Date.now() / 60000)}`, 7000);
+}
+
+export async function loadInitialData({ force = false } = {}) {
   try {
     const [events, news, videos] = await Promise.all([
-      fetchJson(`./data/events.json${bust}`),
-      fetchJson(`./data/news.json${bust}`).catch(() => ({ items: [] })),
-      fetchJson(`./data/videos.json${bust}`).catch(() => ({ items: [] })),
+      fetchLiveOrStatic("events.json", force),
+      fetchLiveOrStatic("news.json", force).catch(() => ({ items: [] })),
+      fetchLiveOrStatic("videos.json", force).catch(() => ({ items: [] })),
     ]);
 
     const payload = {
-      meta: events.meta || { updatedAt: new Date().toISOString(), mode: "seed" },
+      meta: events.meta || { updatedAt: new Date().toISOString(), mode: "live" },
       fights: Array.isArray(events.fights) ? events.fights : [],
       football: Array.isArray(events.football) ? events.football : [],
       news: Array.isArray(news.items) ? news.items : [],
@@ -50,7 +60,7 @@ export async function loadInitialData() {
     }
     return payload;
   } catch (err) {
-    console.warn("Static JSON load failed, trying local cache:", err);
+    console.warn("Data load failed, trying local cache:", err);
     try {
       const cached = localStorage.getItem(CACHE_KEY);
       if (cached) return JSON.parse(cached);
@@ -68,12 +78,11 @@ export async function loadInitialData() {
 }
 
 /**
- * Lightweight browser-side live refresh against ESPN's public scoreboard.
- * If blocked by CORS or network, silently returns null and keeps GitHub JSON data.
+ * Optional browser-side quick check against ESPN's public soccer scoreboard
+ * when user taps the Refresh button.
  */
 export async function tryLiveEspnRefresh() {
-  const now = new Date();
-  const today = fmtDateParam(now);
+  const today = fmtDateParam(new Date());
   const leagues = [
     { code: "eng.1", name: "Premier League" },
     { code: "esp.1", name: "La Liga" },
@@ -121,7 +130,7 @@ export async function tryLiveEspnRefresh() {
           status,
           statusText,
           venue: [comp?.venue?.fullName, comp?.venue?.address?.city].filter(Boolean).join(", ") || l.name,
-          sourceUrl: ev?.links?.[0]?.href || `https://www.espn.com/soccer/`,
+          sourceUrl: ev?.links?.[0]?.href || "https://www.espn.com/soccer/",
           home: {
             name: home?.team?.shortDisplayName || home?.team?.displayName || "Home",
             short: abbr(home?.team),
@@ -141,7 +150,7 @@ export async function tryLiveEspnRefresh() {
         });
       }
     } catch {
-      // CORS or offline — ignore silently
+      // ignore silently
     }
   }
 

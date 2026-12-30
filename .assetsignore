@@ -1,0 +1,10 @@
+.git
+.github
+worker
+scripts
+bot
+node_modules
+wrangler.jsonc
+README.md
+.assetsignore
+.github.zip
