@@ -962,6 +962,39 @@ async function fetchNews(videos = []) {
   return combined.slice(0, 76);
 }
 
+function parseViewsCount(str = "") {
+  const s = String(str || "").toUpperCase().trim();
+  if (!s) return 0;
+  const num = parseFloat(s.replace(/[^0-9.]/g, "")) || 0;
+  if (s.includes("M")) return num * 1000000;
+  if (s.includes("K")) return num * 1000;
+  return num;
+}
+
+function videoDedupKey(title = "") {
+  return String(title || "")
+    .toLowerCase()
+    .replace(/["'«»“”`‘’ʼʻ]/g, "")
+    .replace(/\b(oyin|o yin|sharhi|sharh|umumiy|korinish|ko rinish|highlights|highlight|review|recap|обзор|огляд|матч|vs|v)\b/g, " ")
+    .replace(/[^a-z0-9а-яёўқғҳ]+/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 56);
+}
+
+function deduplicateVideosList(list = []) {
+  const best = new Map();
+  for (const v of list) {
+    const key = `${v.sport}|${videoDedupKey(v.title)}`;
+    if (!best.has(key)) {
+      best.set(key, v);
+    } else if (parseViewsCount(v.views) > parseViewsCount(best.get(key).views)) {
+      best.set(key, v);
+    }
+  }
+  return Array.from(best.values()).sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+}
+
 function cleanPromoText(str = "") {
   return String(str || "")
     .replace(/\s*(?:забирай|получи|получите|используй|по промокоду|с промокодом|promo-kodi|promokod|@betboom|betboom|fonbet|winline|1xbet|mostbet|parimatch|фрибет|bepul garov)[\s\S]*$/i, "")
@@ -995,6 +1028,8 @@ async function fetchVideos() {
           if (!videoId || !titleRaw || seenVid.has(videoId)) continue;
           // Skip low-signal holiday greetings or tiny repost captions
           if (/merry christmas|happy holidays|happy new year|instagram|@|via /i.test(titleRaw) && titleRaw.length < 48) continue;
+          // Skip Georgian/Ukrainian duplicate highlight uploads on Setanta (keep RU/UZ/EN highest-viewed!)
+          if (/setanta/i.test(feed.channel) && (/[\u10A0-\u10FF]/.test(titleRaw) || /\bогляд\b|[іїє]/i.test(titleRaw))) continue;
           seenVid.add(videoId);
           collected.push({
             id: `yt-${videoId}`,
@@ -1042,7 +1077,9 @@ async function fetchVideos() {
       })
     );
   }
-  return balanced;
+  const unique = deduplicateVideosList(balanced);
+  console.log(`[Videos] Deduplicated: ${balanced.length} -> ${unique.length} unique videos`);
+  return unique;
 }
 
 function deduplicateFights(list = []) {
