@@ -1,6 +1,22 @@
 {
-  "updatedAt": "2026-12-30T17:45:43.300Z",
+  "updatedAt": "2026-12-30T18:07:22.914Z",
   "items": [
+    {
+      "id": "news-ufc-6d38051541e20",
+      "sport": "UFC",
+      "title": "Ronda Rousey o'zining uchinchi farzandi, o'g'lini kutayotganini e'lon qildi",
+      "summary": "Rousey va uning eri Travis Braunning allaqachon ikkita qizi bor.",
+      "date": "2026-12-30T18:03:25Z",
+      "source": "ESPN MMA",
+      "url": "https://www.espn.com/mma/story/_/id/50920787/ronda-rousey-travis-browne-pregnancy-son",
+      "image": "https://a.espncdn.com/photo/2026/1230/r1765655_1296x729_16-9.jpg",
+      "body": [
+        "Chorshanba kuni ertalab iste'fodagi UFC va WWE yulduzi Instagramda sonogramma fotosurati bilan u va uning turmush o'rtog'i, sobiq UFC jangchisi Trevis Braun o'g'il farzand kutayotganini e'lon qildi. 39 yoshli Rousey va 44 yoshli Braunning allaqachon ikkita qizi bor: La'akea va Liko'ula.",
+        "E'lon izohlarda boshqa mashhurlarning tabriklariga sabab bo'ldi. Aktyor Vin Dizel duo qilayotgan qoʻllar emojisini joylashtirdi, qoʻshiqchi Kehlani “Oh, tabriklayman!!!” dedi. va WWE superyulduzi Natti \"Tabriklaymiz!!!!!! Sizlar uchun baxtliman!!!!\"",
+        "Rouseyning eng so'nggi jangi May oyida MVP MMA: Rousey vs. Carano musobaqasida Gina Karano ustidan 17 soniyalik qo'ltiq bilan g'alaba qozondi. U mart oyida AEWning Revolution tadbirida ham professional kurashga qaytdi."
+      ],
+      "lang": "uz"
+    },
     {
       "id": "news-futbol-9c5af7ddf5240",
       "sport": "Futbol",
@@ -10,8 +26,32 @@
       "source": "ESPN Premier League",
       "url": "https://www.espn.com/soccer/story/_/id/50859056/scoutcenter-chelsea-midfield-january-transfer-window",
       "image": "https://a.espncdn.com/photo/2026/1226/r1764272_1296x729_16-9.jpg",
-      "titleOriginal": "ESPN ScoutCenter: Chelsea midfield targets for January transfer window",
-      "summaryOriginal": "After Enzo Fernández's summer departure, Chelsea are looking for a new midfielder in January. What options are available, and who should the club target?",
+      "body": [
+        "Enso Fernandesning \"Manchester Siti\"ga 145 million evroga o'tishi va yozgi transfer oynasining so'nggi soatlarida \"Monako\" yarim himoyachisi Lamine Kamaraning \"Chelsi\"ga 55 million evroga o'tishidan so'ng, G'arbiy London klubi mavsumning birinchi yarmidagi muammoli va noqulay vaziyat tufayli markaziy yarim himoyada kam harakat qildi. Ayniqsa, Moises Kaysedo jarohat olgan yoki orqa chiziqda o'ynaganida, \"Chelsi\" parkning o'rtasini nazorat qilish qiyin bo'ldi.",
+        "\"Chelsi\"ga yangi yarim himoyachi kerak, ammo u shunchaki Fernandesning o'rnini bosadigan futbolchi emas. Fernandesning o'yinni o'ynashi va zarba berish qobiliyatiga qaramay, uning harakatchanligi va himoyadagi kamchiliklari asosiy tarkibni tanlashni qiyinlashtirdi. Kuchli, ko'p qirrali yarim himoyachini \"Chelsi\" tarkibiga kiritish osonroq bo'lardi.",
+        "Xabi Alonsoning \"Chelsi\"dagi taktikasi ham generalist kerakligini ta'kidlaydi. Alonso o'zining yuqori to'pga egaligi, hududiy jihatdan ustunligi bilan tanilgan bo'lsa-da, \"Chelsi\" mavsumni faolroq yondashuv, bosim va qarshi hujumlar bilan boshladi. Bu ularga hayajonli g'alabalarni taqdim etdi, ammo barqaror emasligi isbotlandi, chunki ko'k-anorranglilar to'pni ushlab turish va ustunlik qilish navbati kelganda hech qanday o'ziga xoslik yo'qdek tuyuldi.",
+        "Alonsoning \"Chelsi\"si tayyor mahsulot emas va uning klubdagi kelajagi deyarli aniq emas. Natijada, qo'sh pivot yoki yarim himoya triosida o'ynay oladigan ko'p qirrali katta yarim himoyachini topish muhim.",
+        "Manbalar ESPN muxbiri Jeyms Olleyga yanvar oyida Kamara bilan kelishuv qayta tiklanishi mumkinligini aytishdi, shu bilan birga \"Chelsi\" ham \"Bornmut\" OFKdan Aleks Skottni qo'lga kiritish uchun kurashda yetakchilik qilmoqda va o'tmishda \"Roma\"ning Manu Konega qiziqish bildirgan.",
+        "Klub kimga intilishi kerak? Va pastroq transfer to'lovi uchun hisob-kitobga mos keladigan muqobil variantlar bormi?",
+        "ESPN ScoutCenter - bu Evropaning ba'zi top klublari uchun transfer operatsiyalari haqida gap ketganda, shu va boshqa savollarga javob berishga qaratilgan xususiyatdir."
+      ],
+      "lang": "uz"
+    },
+    {
+      "id": "news-futbol-3ade1b9111bcb",
+      "sport": "Futbol",
+      "title": "Premer-liganing jonli yangiliklari: \"MYu\" \"Sanderlend\"ni qabul qiladi, \"Arsenal\" \"Fulxem\"ga tashrif buyuradi",
+      "summary": "2026 yilgi Premer-liganing so'nggi kunida \"Manchester Yunayted\" \"Sanderlend\"ni qabul qiladi, \"Arsenal\" \"Fulxem\"ni, \"Liverpul\" esa \"Aston Villa\"ni qabul qiladi.",
+      "date": "2026-12-30T17:29:21Z",
+      "source": "ESPN Premier League",
+      "url": "https://www.espn.com/soccer/story/_/id/50902353/premier-league-live-updates-manchester-united-arsenal",
+      "image": "https://a.espncdn.com/photo/2026/1228/r1765003_1296x729_16-9.jpg",
+      "body": [
+        "Bu 2026 yilgi Premer-liganing so'nggi kuni, yangi yil oldidan yettita o'yin bo'lib o'tadi!",
+        "Dastlabki o'yinlarda \"Manchester Yunayted\" \"Sanderlend\"ni \"Old Trafford\"da qabul qiladi, liga peshqadami \"Arsenal\" esa London derbisida \"Fulxem\"ga qarshi uchrashuv uchun Kreyven Kottejga qisqa safar qiladi.",
+        "Boshqa o'yinlarda \"Nyukasl Yunayted\" \"Nottingem Forest\"ni, \"Kristal Pelas\" OFK \"Bornmut\"ni, \"Koventri Siti\" esa \"Brentford\"ni qabul qiladi. O'yinning so'nggi bosqichida \"Aston Villa\" \"Liverpul\"ni \"Villa Park\"da kutib oladi, \"Chelsi\" esa Portman Roudga \"Ipsvich Taun\"ni qabul qiladi.",
+        "Chorshanba kungi harakatlardan barcha soʻnggi yangilanishlar, maqsadlar, muhim voqealar va tahlillardan bahramand boʻling."
+      ],
       "lang": "uz"
     },
     {
@@ -23,8 +63,14 @@
       "source": "ESPN Premier League",
       "url": "https://www.espn.com/soccer/story/_/id/50919438/chelsea-ban-players-fpl-joao-pedro-morgan-rogers",
       "image": "https://a.espncdn.com/photo/2026/1230/r1765593_1296x729_16-9.jpg",
-      "titleOriginal": "Chelsea ban players and staff from Fantasy Premier League - sources",
-      "summaryOriginal": "Chelsea have banned players and staff from playing Fantasy Premier League (FPL) amid concerns over team news leaks, sources have told ESPN.",
+      "body": [
+        "ESPN manbalariga ko'ra, \"Chelsi\" o'yinchilar va xodimlariga Fantasy Premer-liga (FPL) o'ynashni taqiqlab qo'ydi, deya xabar beradi ESPN manbalari.",
+        "Ko'k-anorranglilar yarim himoyachisi Morgan Rojers o'tgan hafta oxiri Koventri Sitida 3:1 hisobidagi g'alabadan oldin o'z jamoadoshini imzolash va sardorlik qilish orqali João Pedroning oktyabr oyidan beri birinchi marta boshlanishiga ishora qildi. Pedro xet-trik qayd etdi.",
+        "Mavsum boshida João Pedroning mavjudligi bilan bog'liq shunga o'xshash voqea sodir bo'ldi, o'shanda \"Chelsi\" bilan bog'liq bo'lgan bir qator akkauntlar oktyabr oyida \"Tottenxem\" bilan to'qnash kelishdan oldin hujumchini FPL jamoalaridan olib tashlashgan.",
+        "Keyinchalik braziliyalik hujumchi jarohat tufayli safdan chiqqan edi. Ikkala voqeadan so'ng, \"ko'k-anorranglilar\" bosh murabbiyi Xabi Alonso bu muammodan xabardor emasligini aytdi, ammo manbalar ESPNga o'yinchilar va xodimlarni darhol kuchga kirgan holda o'z akkauntlarini o'chirishga da'vat qilinmaganligini aytdi.",
+        "FPLni 11 milliondan ortiq odam o'ynaydi va bir nechta onlayn akkauntlar Premer-liga klublaridagi futbolchilar va xodimlar tomonidan boshqariladigan jamoalarning faoliyatini kuzatib boradi va hisobot beradi.",
+        "Jamoalar bo'linish bo'yicha jamoaviy muddatdan oldin tanlanadi, ya'ni ichki ma'lumotlarga asoslangan har bir kishi jamoa yangiliklarini samarali ravishda sizib chiqishi mumkin, chunki o'yinlar juma yoki dushanba kunidan boshlab hafta oxiri bo'ylab tarqaladi."
+      ],
       "lang": "uz"
     },
     {
@@ -36,8 +82,14 @@
       "source": "ESPN Premier League",
       "url": "https://www.espn.com/soccer/story/_/id/50918388/transfer-rumors-news-psg-manchester-united-amad-diallo",
       "image": "https://a.espncdn.com/photo/2026/1108/r1743054_1296x729_16-9.jpg",
-      "titleOriginal": "Transfer rumors, news: PSG step up interest in Man United winger Amad Diallo",
-      "summaryOriginal": "Manchester United winger Amad Diallo will be allowed to leave in January and could move to Paris Saint-Germain. Transfer Talk has the latest.",
+      "body": [
+        "\"Manchester Yunayted\" vingeri Amad Dialloga yanvar oyida ruxsat beriladi va Parijga o'tishi mumkin, \"Arsenal\", \"Chelsi\" va \"Liverpul\" esa \"PSJ\" yarim himoyachisi Uorren Zair-Emerini kuzatmoqda. Dunyo bo'ylab so'nggi transfer yangiliklari va mish-mishlar uchun bizga qo'shiling.",
+        "Transferlar bosh sahifasi | Erkaklar yozgi baholari | Ayollar baholari",
+        "- Parijliklar yanvar oyida \"Manchester Yunayted\" vingeri Amad Dialloni sotib olmoqchi, klub 24 yoshli futbolchini qo'lga kiritish uchun 50 million funt sterlingga yaqin takliflarga tayyor, deb xabar beradi TalkSPORT. \"PSJ\" Xvicha Kvaratsxeliya va Desire Duening jarohat tufayli yo'qotishlarini qoplash uchun chuqurlikka muhtoj, \"Yunayted\" esa yangi o'yinchilarni sotib olish uchun mablag' to'plashi kerak. “Milan” va “Sanderlend” ham bir kalendar yildan beri Premer-ligada gol ura olmagan Kot-d’Ivuar terma jamoasi futbolchisiga qiziqish bildirishgan. Ayni paytda, Footmercato xabariga ko'ra, \"Yuventus\" vingeri Kenan Yildiz Parijga o'tishni istamoqda, ammo uni tark etishga majburlash niyati yo'q. Uning transferi ham 100 million yevrodan oshadi.",
+        "- \"Arsenal\", \"Chelsi\" va \"Liverpul\" \"PSJ\" yarim himoyachisi Uorren Zair-Emerini kuzatmoqda, deydi TEAMtalk. 20 yoshli Zair-Emeri o'zini Evropadagi eng yaxshi yarim himoyachilardan biri sifatida ko'rsatdi, shu bilan birga u o'zining o'ng qanotda o'ynash qobiliyatini ko'rsatdi. Uning o'yini Premer-liganing ba'zi top klublari e'tiborini tortdi, ammo \"PSJ\" uning ketishi ehtimolidan xavotirda emas va shartnomani uzaytirish bo'yicha muzokaralarni rejalashtirmoqda, chunki uning amaldagi shartnomasi 2029 yilgacha.",
+        "- \"Manchester Yunayted\"ning yanvar oyida Myunxenning \"Bavariya\" himoyachisi Kim Min-Chje bilan shartnoma imzolashga bo'lgan qiziqishi katta zarbaga uchradi, chunki TEAMtalk nemis klubi u bilan shartnoma bo'yicha muzokaralarni boshlashga intilayotganini ta'kidlamoqda. 30 yoshli janubiy koreyalik futbolchi shartnomasining so'nggi 18 oyiga o'tmoqda, u 2023 yilda \"Napoli\"dan o'tganidan beri Bavariyada bo'lgan, ammo yangilanishga yaqinlashayotganga o'xshaydi. \"MYu\" himoyani kuchaytirishga ko'proq intilayotgani sababli, Premer-ligadagi raqiblar \"Arsenal\", \"Chelsi\" va \"Tottenxem\" ham uning holatini kuzatib borishdi.",
+        "\"Inter\" \"Manchester Siti\" darvozaboni Janluiji Donnarumma bilan potentsial transfer borasida aloqaga chiqdi, deydi Fabritsio Romano. 27 yoshli futbolchi bu mavsumda qiyinchilik bilan o'ynadi va bir qancha jiddiy xatolarga yo'l qo'ydi, bu esa uni diqqat markazida qoldirdi va seshanba oqshomida \"Everton\"ga qarshi o'yinda mag'lub bo'ldi. \"Inter\" agar transfer imkoni bo'lsa, undan foydalanishga intilmoqda va yanvar oyida transfer \"ehtimoli yo'q\" deb ta'riflangan, yozgi kelishuv amalga oshishi mumkin deb o'ylagan."
+      ],
       "lang": "uz"
     },
     {
@@ -49,8 +101,14 @@
       "source": "ESPN MMA",
       "url": "https://www.espn.com/mma/story/_/id/50902564/predicting-11-ufc-champions-end-2027",
       "image": "https://a.espncdn.com/photo/2026/1228/r1765016_1296x729_16-9.jpg",
-      "titleOriginal": "Which fighters will hold the 11 UFC championships at the end of 2027?",
-      "summaryOriginal": "Jeff Wagenheim makes his annual predictions on the UFC stars who will end 2027 wearing gold.",
+      "body": [
+        "Bu UFC chempionlari uchun eng shon-shuhratga to'lgan yil bo'lmadi. 2026 yilda oltin lahzalar bo'ldi, ammo ular juda oz edi. Promoushning 11 ta vazn toifasida faqat ikkita chempion - engil vazn toifasidagi Aleksandr Volkanovski va erkaklar o'rtasida engil vazn toifasidagi Joshua Van o'z kamarlarini bir necha marta himoya qilgan. Umuman olganda, bu yil UFC chempionligi uchun bor-yo‘g‘i 13 ta jang bo‘lib o‘tdi, bu so‘nggi o‘n yillikdagi eng past ko‘rsatkich.",
+        "Nima o'zgardi? 2026-yilgacha chempionlik bahslari deyarli har bir tomosha uchun toʻlanadigan tadbirning sarlavhasi boʻlgan. Shu tariqa UFC muxlislarni premium shoularidan birini tomosha qilish uchun 80 dollardan voz kechishga undadi. Ammo bu yil kompaniya PPV modelidan o'tdi. 26-yilda o'nlab raqamlangan voqealar, shuningdek, Oq uy maysazorida bo'lib o'tgan tarixiy, yulduzlar bilan to'ldirilgan va munozarali bo'lib o'tgan odatiy 13 ta yillik jang kartalari orasida atigi yettitasida vazn toifasida ustunlikni bildiruvchi kamarni himoya qilgan unvon sohibi bo'lganligi tasodif emas.",
+        "Ikki jang kartasi bo'sh unvonlar uchun kurashlardan iborat bo'lib, ular elita-darajali musobaqalar qatoriga kiradi, ammo taxtdan tushish ehtimoli yo'q. Ikkita voqea-hodisa uchun bizga-faqat-yaltiroq-ob'ekt-kerak-voqea-afishada oraliq kamarlar edi. Yana ikkita karta, biz hali ham ishlayotganimizga ishonmayman-bu BMF tasmasini qo'lga kiritish uchun qo'ydi. Garchi to'rtta voqea bir juft haqiqiy chempionlik janglaridan iborat bo'lsa-da, bitta kartada unvonlik bahslari umuman yo'q edi, faqat Konor MakGregor tomonidan 69 soniyalik ayanchli kamo. Va ikkita divizion, engil og'ir vazn va ayollar vazni, nol chempionlik himoyasini ko'rdi.",
+        "2025-yilda chempionlik uchun 21 ta jangdan bunchalik pasayishni kim bashorat qilgan bo'lardi?",
+        "Albatta men emas. Oxirgi olti dekabrda men har yili qiziqarli mashg‘ulot o‘tkazdim, lekin o‘zimning mo‘rtligim uchun emas: Kelgusi yilning oxirida kim UFC kamarlarini taqishini bashorat qiling. Ikki yil oldin men Nostradamus kabi ko'ruvchi edim; lekin ko'p yillar davomida men ko'proq Nostradoofusman. O'tgan yil bunga misol bo'ldi.",
+        "Men 2026-yilda to‘rtta yangi chempion toj egallashini bashorat qilgandim va mening moylangan kvartetimdan biri (yengil vaznli Jiří Procházka) juda yaqin kelgan bo‘lsa-da, birortasi ham kamarga ega bo‘lmadi. Beshta jangchi bu yil da'vogardan chempionga ko'tarildi, ammo men ularning hech biri uchun tog' cho'qqisiga chiqish yo'lini rejalashtirmaganman. Va men qo'riqchi o'zgarmasligini tasavvur qilgan ettita bo'linmada men ko'pincha nishonga tushmadim. Bu mening eng yomon folbinlik yili emas edi, lekin yillar davomida MMA ob-havo prognozlariga amal qilgan har bir kishi uydan soyabon va quyosh kremisiz chiqib ketishdan ko'ra yaxshiroq bilishi kerak."
+      ],
       "lang": "uz"
     },
     {
@@ -62,21 +120,14 @@
       "source": "ESPN Premier League",
       "url": "https://www.espn.com/soccer/story/_/id/50919207/dougie-freedman-saudi-arabia-manchester-united-director-football",
       "image": "https://a.espncdn.com/photo/2026/1230/r1765582_1296x729_16-9.jpg",
-      "titleOriginal": "Dougie Freedman leaves role in Saudi Arabia amid links to Man United job",
-      "summaryOriginal": "Dougie Freedman, who has been linked with taking on the vacant director of football job at Manchester United, has left his role at a club in Saudi Arabia.",
-      "lang": "uz"
-    },
-    {
-      "id": "news-futbol-c907c21929a1e",
-      "sport": "Futbol",
-      "title": "Yanvardagi transfer oynasi: Yevropaning yirik klublariga nima kerak?",
-      "summary": "Qishki transfer oynasi butun Yevropa bo‘ylab yanvar oyida ochiladi, shuning uchun top-klublar nimani rejalashtirmoqda? Kim kiradi? Kim ketadi?",
-      "date": "2026-12-30T10:57:55Z",
-      "source": "ESPN Premier League",
-      "url": "https://www.espn.com/soccer/story/_/id/50643074/transfer-window-january-man-united-arsenal-barcelona",
-      "image": "https://a.espncdn.com/photo/2026/1130/r1753492_1296x729_16-9.jpg",
-      "titleOriginal": "January transfer window preview: What do Europe's big clubs need?",
-      "summaryOriginal": "The winter transfer window is set to open across Europe in January, so what are the top clubs planning? Who comes in? Who will go?",
+      "body": [
+        "\"Manchester Yunayted\"da bo'sh turgan futbol direktori lavozimini egallashi mumkin bo'lgan Dugi Fridman Saudiya Arabistoni Pro-ligasi klubi \"Al Diriyah\"dagi vazifasini tark etdi.",
+        "Shotlandiyalik futbolchi 2017-yildan to 2025-yilda “Al-Diriya”da so‘nggi rolini bajarguniga qadar “Kristal Pelas”da sport direktori bo‘lgan, u avvalroq “burgutlar”da o‘ynagan va boshqargan.",
+        "\"Yunayted\"ning avvalgi futbol direktori Jeyson Uilkoks 1 dekabr kuni o'z lavozimini tark etdi.",
+        "52 yoshli Freedman chorshanba kuni Liga menejerlari assotsiatsiyasi (LMA) orqali Diriyadan ketishini tasdiqlovchi bayonot berdi.",
+        "\"Qirollikdagi tajribam ham professional, ham shaxsan juda foydali bo'ldi. Men bir nechta ajoyib odamlar bilan uchrashdim va Saudiya futbolini oldinga siljitishga qaror qilgan yosh avlodning ambitsiyalari, kuchi va ishtiyoqidan ilhomlandim.",
+        "\"Men barcha hamkasblarim, futbolchilarim, xodimlarim va tarafdorlarimga klubdagi faoliyatim davomida sadoqat va yordam uchun minnatdorchilik bildiraman.\""
+      ],
       "lang": "uz"
     },
     {
@@ -88,8 +139,14 @@
       "source": "ESPN La Liga",
       "url": "https://www.espn.com/soccer/story/_/id/50643074/transfer-window-january-man-united-arsenal-barcelona",
       "image": "https://a.espncdn.com/photo/2026/1130/r1753492_1296x729_16-9.jpg",
-      "titleOriginal": "January transfer window preview: What do Europe's big clubs need?",
-      "summaryOriginal": "The winter transfer window is set to open across Europe in January, so what are the top clubs planning? Who comes in? Who will go?",
+      "body": [
+        "Ushbu maqola birinchi marta 1 dekabrda nashr etilgan va yangilangan",
+        "Bir oydan so'ng yanvar oyi boshida Premer-liga, Germaniya Bundesligasi, Fransiya 1-ligasi, Ispaniya LaLigasi va Italiya A seriyasida transfer oynasi ochiladi. Ammo klublar allaqachon o'z bizneslarini rejalashtirish bilan band. O'tgan yozda juda ko'p katta harakatlar bo'ldi, shuning uchun biz takrorlashni kutishimiz mumkinmi?",
+        "ESPN muxbirlari eng yaxshi jamoalarning umidlari haqida bilishingiz kerak bo'lgan hamma narsaga ega, chunki ular kartalarda bo'lishi mumkin bo'lgan bitimlarni o'rganishadi. Kim kiradi? Kim ketadi?",
+        "Byudjet: Ularda manevr qilish uchun joy bor, ammo keyingi chiqishlar ularning moliyaviy va jamoadagi joy jihatidan moslashuvchanligini oshiradi.",
+        "Jamoaga nima kerak? \"Kanonirlar\" yozgi oynani oldinga siljishini kuchaytirish uchun o'tkazdilar va bu ehtiyoj saqlanib qolmoqda. Ular boshqa har qanday pozitsiyada juda kuchli, ammo oldinda bor-yo'g'i 29 ta gol bilan kurashgan.",
+        "Asosiy maqsadlar kimlar? Ularning yozgi qisqa ro'yxatiga 117 million funt sterlingga \"Chelsi\"ga o'tgan Morgan Rojers va \"Real\" bilan yangi shartnoma imzolagan Vinisius Junior kirdi. ESPN fevral oyida \"Atletiko Madrid\" futbolchisi Xulian Alvares ham asosiy maqsad bo'lganini ma'lum qilgandi, ammo yanvar oyida kelishuvni qayta tiklash juda qiyin ko'rinadi. RB Leyptsig futbolchisi Antonio Nusa yangi nom ko'rib chiqilmoqda, agar Niko Uilyams \"Atletik\" klubini tark etish istagini bildirsa, unga qiziqish bo'lishi mumkin va \"Bornmut\" hujumchisi Junior Krupi ham muhokama qilingan. Boshqa lavozimlar pastroq ustuvor hisoblanadi, ammo agar \"Bornmut\" uni yanvar oyida qo'yib yuborishga tayyor bo'lsa, \"Arsenal\" yarim himoyachi Aleks Skott bilan shartnoma tuzadimi yoki yo'qligini ko'rish kerak. Agar himoyada o'zgarishlar bo'lsa, \"Sporting\" himoyachisi Ivan Fresneda maydonga tushishi mumkin."
+      ],
       "lang": "uz"
     },
     {
@@ -101,8 +158,14 @@
       "source": "ESPN Premier League",
       "url": "https://www.espn.com/soccer/story/_/id/50918952/david-moyes-everton-man-city-transfer-market",
       "image": "https://a.espncdn.com/photo/2026/1230/r1765568_1296x729_16-9.jpg",
-      "titleOriginal": "David Moyes warns Everton fans: 'Be careful what you wish for'",
-      "summaryOriginal": "David Moyes has warned Everton fans to be \"careful what you wish for\" after coming under pressure in recent weeks.",
+      "body": [
+        "Devid Moyes so'nggi haftalarda bosim ostida qolgan \"Everton\" muxlislarini \"nima tilaganingizga ehtiyot bo'ling\" deb ogohlantirdi.",
+        "Seshanba kuni \"Everton\" \"Hill Dikkinson\" stadionida \"Manchester Siti\"ni golsiz durangga qo'ydi, garchi ular Enzo Mareska jamoasini mag'lub etishlari mumkin edi, chunki Jeronimo Rulli Charli Alkarasni ajoyib seyv bilan rad etdi, Kiran Dyusberi-Xall esa ikki marta yog'ochdan zarba berdi.",
+        "\"Everton\"ning ba'zi bo'limlari \"Sanderlend\"dan uchralgan mag'lubiyatdan so'ng \"Boks kuni\"ni qo'llab-quvvatladilar. Ayrim muxlislar ham Moyesni ishdan bo'shatishni so'rashganini eshitgan.",
+        "Nima bo'lishidan qat'iy nazar, durang endi \"Everton\"ni so'nggi 25 o'yinda atigi 4 g'alaba bilan qoldiradi.",
+        "\"Ular orqaga qarashlari va boshqa klublar bilan nima sodir bo'lganini ko'rishlari kerak - nima tilaganingizga ehtiyot bo'ling\", dedi Moyes so'nggi tanqidlarga murojaat qilar ekan.",
+        "\"Men o'z ishimni bilaman va siz o'yinlarda g'alaba qozonishingiz kerak. Uslub, o'ynash uslubingiz juda muhim, lekin g'alaba qozonish kabi emas va biz buni qilishimiz kerak.\""
+      ],
       "lang": "uz"
     },
     {
@@ -114,8 +177,14 @@
       "source": "ESPN La Liga",
       "url": "https://www.espn.com/soccer/story/_/id/50909074/disney-laliga-espn",
       "image": "https://a.espncdn.com/photo/2026/1230/r1765554_1296x729_16-9.jpg",
-      "titleOriginal": "Disney+ to show every LaLiga match in UK and Ireland",
-      "summaryOriginal": "Disney+ will be the home of every LaLiga match in the UK and Ireland from January, with all games available to watch live on ESPN on Disney+ at no extra cost to subscribers.",
+      "body": [
+        "Disney+ yanvar oyidan boshlab Buyuk Britaniya va Irlandiyada LaLiganing har bir o‘yinining uyi bo‘ladi, barcha o‘yinlarni ESPN orqali Disney+ orqali obunachilar uchun qo‘shimcha to‘lovsiz tomosha qilish mumkin.",
+        "Muxlislar Ispaniya chempionligi poygasining har bir burilish va burilishlarini kuzatib borishlari mumkin bo'ladi, Lamine Yamal, Kilian Mbappe va Vinisius Junior Angliya terma jamoasi a'zolari Jude Bellingham va Trent Alexander-Arnold bilan birga namoyish etiladigan yulduzlar orasida.",
+        "2025-yil avgustidan buyon faqat LaLiganing shanba oqshomidagi asosiy oʻyinlarini koʻrsatgan Disney+ endi Premier Sports bilan yangi sublitsenziya shartnomasidan soʻng 2026-27 mavsumining qolgan barcha oʻyinlarini va 2027-28 kampaniyasining har bir oʻyinini translyatsiya qiladi.",
+        "Kengaytirilgan qamrov 2-yanvar, shanba kuni “Barselona”ning shahardagi raqibi “Espanyol”ga safari sarlavhasi ostida beshta derbidan iborat ispan futbolining ajoyib dam olish kunlaridan boshlanadi.",
+        "\"Atletiko Madrid\" \"Rayo Valyekano\"ga safar qiladi va \"Valensiya\" shu kuni mahalliy raqib \"Levante\"ga qarshi maydonga tushadi, \"Real Madrid\" esa 3 yanvar, yakshanba kuni Bernabeuda \"Xetafe\"ni qabul qiladi. \"Selta\" va \"Deportivo La Korunya\" o'rtasidagi Galisiya derbisi hafta oxiri mahalliy raqiblar tarkibini yakunlaydi.",
+        "Muxlislar, shuningdek, aprel oyida bo'lib o'tadigan \"Real Madrid\" va \"Atletiko\" o'rtasidagi Madrid derbisini va may oyida bo'lib o'tadigan jahon futbolidagi eng yirik uchrashuvlardan biri - \"Barselona\" va \"Real Madrid\" o'rtasidagi El Klasikoni ham tomosha qilishlari mumkin."
+      ],
       "lang": "uz"
     },
     {
@@ -127,8 +196,14 @@
       "source": "ESPN MMA",
       "url": "https://www.espn.com/mma/story/_/id/24067525/mma-pound-rankings-ko-win-alex-pereira",
       "image": "https://a.espncdn.com/photo/2026/1216/r1760763_1296x729_16-9.jpg",
-      "titleOriginal": "Alex Pereira earns another KO win to rise in men's P4P top 10",
-      "summaryOriginal": "How high did Alex Pereira rise in ESPN's P4P men's top 10 after earning his first UFC heavyweight win?",
+      "body": [
+        "O'tgan shanba kuni Aleks Pereyraga oktagonda sakkiz daqiqadan kamroq vaqt kerak bo'ldi, u UFC muxlislariga UFC 335 hammuallifidagi asosiy musobaqani yakunlash qobiliyatini eslatdi.",
+        "O'sha paytda bo'sh bo'lgan og'ir vazn toifasidagi chempionlik uchun Siril Geynga qarshi o'zining og'ir vazndagi debyutida qo'pol o'yin ko'rsatganidan so'ng, Pereyra ta'sirchan tarzda ortga qaytdi va ikkinchi raundda chempionlik uchun kurashgan Sergey Pavlovichni nokautga uchratdi. Natijada Pereyra reytingda ikki pog‘onaga ko‘tarilib oldi.",
+        "Asosiy bahsda Diego Lopes ham nokaut bilan g'alaba qozondi va birinchi raundning birinchi daqiqasidayoq Charlz Oliveyrani ortda qoldirib, UFCning BMF chempionligini qo'lga kiritdi. G‘alaba Lopesga ovoz bergan bo‘lsa-da, reytingga kirish uchun yetarli bo‘lmadi.",
+        "ESPN divizion MMA reytingi uchun shu yerni bosing.",
+        "Eslatma: Natijalar joriy; Reytinglar 17-dekabr holatiga ko‘ra. Reytingga kirish huquqiga ega bo‘lish uchun jangchi so‘nggi 12 oy davomida musobaqalarda qatnashgan bo‘lishi yoki bo‘lajak jangga buyurtma berilgan bo‘lishi kerak. Faoliyatsizligi uchun chetlatilgan jangchilar musobaqadan so'nggina qayta tiklanishi mumkin.",
+        "Maxachev engil vazn toifasida UFC chempionligini bo'shatib, yarim o'rta vaznda ikkinchi chempionlikni qo'lga kiritdi. O'tgan yilning noyabr oyida Jek Della Maddalenani mag'lub etgan holda ushbu kamarni qo'lga kiritib, Maxachev nafaqat bugungi sportda, balki barcha davrlarda MMAning eng buyuklaridan biri bo'ldi. Uning UFC 330 musobaqasida Machado Garri ustidan qozongan g‘alabasi ketma-ket 17-chi bo‘ldi va ketma-ket g‘alabalar bo‘yicha UFC rekordini yangiladi. Maxachev misli ko'rilmagan yutuqlarni qo'lga kiritmoqda."
+      ],
       "lang": "uz"
     },
     {
@@ -140,8 +215,14 @@
       "source": "ESPN La Liga",
       "url": "https://www.espn.com/soccer/story/_/id/50908728/lamine-yamal-barcelona-jorge-mendes",
       "image": "https://a.espncdn.com/photo/2026/1229/r1765214_1296x729_16-9.jpg",
-      "titleOriginal": "Lamine Yamal will spend entire career at Barcelona - agent Jorge Mendes",
-      "summaryOriginal": "Lamine Yamal will spend his whole career at Barcelona because the Spanish champions will never let him leave, the player's agent has said.",
+      "body": [
+        "Lamine Yamal butun faoliyatini \"Barselona\"da o'tkazadi, chunki Ispaniya chempionlari uning ketishiga hech qachon ruxsat bermaydi, dedi futbolchining agenti.",
+        "\"Barsa\" prezidenti Joan Laporta avvalroq klub \"PSJ\"ning Yamal uchun bir necha yil oldin bergan 250 million evro (267 million dollar) taklifini rad etganini aytgandi.",
+        "Ispaniya terma jamoasi vakili Xorxe Mendesning aytishicha, futbolchining Spotify Camp Nou'dan uzoqda mukofotlanishini tasavvur qilib bo'lmaydi.",
+        "\"Albatta, u faoliyatini Barselonada yakunlaydi, chunki [uning ketishi] imkonsiz bo'ladi\", dedi Mendes dushanba kuni Globe Soccer Awards marosimida.",
+        "19 yoshli Yamal Dubayda bo'lib o'tgan Globe Soccer Awards marosimida MVP 25/26 deb topildi, bu mukofot uni o'tgan mavsumda dunyoning eng yaxshi futbolchisi sifatida tan oldi.",
+        "U \"Barsa\" LaLiga va Ispaniya Superkubogida g'olib chiqqani uchun barcha musobaqalarda 45 ta o'yinda 24 ta gol urib, 18 ta golli uzatmani amalga oshirganidan so'ng sovrinni qo'lga kiritdi."
+      ],
       "lang": "uz"
     },
     {
@@ -153,8 +234,9 @@
       "source": "ESPN La Liga",
       "url": "https://www.espn.com/video/clip/_/id/50904180/could-arsenal-return-sign-vinicius-junior-january",
       "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1228/dm_261228_COM_SOC_Analysis_Could_Arsenal_return_to_sign_Vinicius_Junior_in_January_20261228_GLOBAL/dm_261228_COM_SOC_Analysis_Could_Arsenal_return_to_sign_Vinicius_Junior_in_January_20261228_GLOBAL.jpg",
-      "titleOriginal": "Could Arsenal return to sign Vinícius Júnior in January?",
-      "summaryOriginal": "James Olley assesses Arsenal's hopes in the January transfer window.",
+      "body": [
+        "Jeyms Olley \"Arsenal\"ning yanvardagi transfer oynasidagi umidlarini baholaydi."
+      ],
       "lang": "uz"
     },
     {
@@ -166,8 +248,9 @@
       "source": "ESPN UCL",
       "url": "https://www.espn.com/video/clip/_/id/50904180/could-arsenal-return-sign-vinicius-junior-january",
       "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1228/dm_261228_COM_SOC_Analysis_Could_Arsenal_return_to_sign_Vinicius_Junior_in_January_20261228_GLOBAL/dm_261228_COM_SOC_Analysis_Could_Arsenal_return_to_sign_Vinicius_Junior_in_January_20261228_GLOBAL.jpg",
-      "titleOriginal": "Could Arsenal return to sign Vinícius Júnior in January?",
-      "summaryOriginal": "James Olley assesses Arsenal's hopes in the January transfer window.",
+      "body": [
+        "Jeyms Olley \"Arsenal\"ning yanvardagi transfer oynasidagi umidlarini baholaydi."
+      ],
       "lang": "uz"
     },
     {
@@ -179,8 +262,9 @@
       "source": "ESPN UCL",
       "url": "https://www.espn.com/video/clip/_/id/50903442/1000-goals-better-winning-ballon-dor",
       "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1228/dm_261228_COM_SOC_Interview_Ronaldo_1000_goals_will_be_better_than_winning_Ballon_dOr_20261228_GLOBAL/dm_261228_COM_SOC_Interview_Ronaldo_1000_goals_will_be_better_than_winning_Ballon_dOr_20261228_GLOBAL.jpg",
-      "titleOriginal": "Ronaldo: 1,000 goals will be better than winning Ballon d'Or",
-      "summaryOriginal": "Cristiano Ronaldo looks ahead to scoring the 1,000th competitive goal of his career.",
+      "body": [
+        "Krishtianu Ronaldu faoliyatidagi 1000-golini urishni kutmoqda."
+      ],
       "lang": "uz"
     },
     {
@@ -192,8 +276,14 @@
       "source": "ESPN La Liga",
       "url": "https://www.espn.com/soccer/story/_/id/50900895/real-madrid-vinicius-junior-barcelona-prank",
       "image": "https://a.espncdn.com/photo/2026/1228/r1764968_2_1296x729_16-9.jpg",
-      "titleOriginal": "Real Madrid's Vinícius Júnior to join Barcelona? Why story isn't all it seems",
-      "summaryOriginal": "One sensational transfer story in the Catalan press appears to claim that Vinícius Júnior has been offered to Real Madrid's bitter rivals, Barcelona. Surely it's too good to be true?",
+      "body": [
+        "Vinisius Junior \"Real Madrid\"da og'ir mavsumni o'tkazmoqda, biroq u o'z klubining azaliy raqibi, LaLiga chempioni \"Barselona\"ga o'tishni o'ylashi uchun vaziyat unchalik yomon emasmi?",
+        "Bu Mundo Deportivoning dushanba kungi eng yaxshi hikoyalaridan biri bo'ldi, Kataloniya gazetasi braziliyalik yulduz \"Bernabeuda hushtakbozlik qilishdan charchagan\" va \"Ronaldino tomonidan \"Kamp Nou\"ga bahsli o'tishga undagan\" deb ta'kidladi.",
+        "Bu juda ko'p bo'lardi. Ammo siz o'qiyotganingizda, ba'zi tafsilotlar tobora g'alati bo'lib bormoqda.",
+        "- Mourinoning yangi boshqaruviga olti oy: \"Real\" yaxshiroqmi?",
+        "- 2026 yil oxiridagi eng issiq jamoalar: Madrid yoki Barsani kimdir to'xtata oladimi?",
+        "- Yanvar oyida top-klublar qaysi yozgi erkin agentlarni sotib olishlari kerak?"
+      ],
       "lang": "uz"
     },
     {
@@ -205,8 +295,14 @@
       "source": "ESPN MMA",
       "url": "https://www.espn.com/mma/story/_/id/50867706/ex-ufc-star-poirier-says-irreversible-brain-damage",
       "image": "https://a.espncdn.com/photo/2024/0605/r1342138_600x400_3-2.jpg",
-      "titleOriginal": "Retired UFC star Dustin Poirier says he has 'irreversible damage' to his brain",
-      "summaryOriginal": "Retired UFC star Dustin Poirier says he has \"irreversible damage\" to his brain as a result of his MMA fighting career.",
+      "body": [
+        "Iste'fodagi UFC faxriysi Dastin Puaryening aytishicha, u 18 yillik faoliyati davomida miyasiga \"qaytarib bo'lmaydigan darajada shikast etkazgan\" va uchta mag'lubiyatga uchragan.",
+        "37 yoshli Puarye 2025-yil iyul oyida o‘zining tug‘ilgan Luiziana shtatida UFC 318 doirasidagi 40-professional jangidan so‘ng aralash yakkakurashlardan nafaqaga chiqdi. Ommaviy axborot vositalarida yaqinda bo'lib o'tgan chiqishida Puarye 2017 yilda Eddi Alvaresga qarshi kurashda noqonuniy tizzasini boshiga singdirganidan so'ng nevrologik muammolarni boshdan kechira boshlaganini tan oldi, natijada musobaqa o'tkazilmadi.",
+        "\"Menda kayfiyat o'zgarib turardi va nima bo'layotganini bilmasdim\", dedi Puare RIDEOUT: The Side of Hard podkastiga. \"Keyingi haftalarda men baxtli bo'lardim, bir kun juda baxtli bo'lardim va ertasi kuni men hech qanday sababsiz yig'layman va xafa bo'laman. Nima bo'layotganini bilmasdim.\"",
+        "Poirierning (30-10) so'zlariga ko'ra, u oxir-oqibat Nyu-Orleandagi Avliyolar shifokori bilan tibbiy ko'rikdan o'tishga harakat qildi, bu uning miyasiga zarar yetkazish darajasini aniqladi.",
+        "\"Mening miyamning chap va o'ng tomoni kerakli darajada aloqa qilmayapti\", dedi Puare. \"Sizning miyangizning o'rtasida septum bor, menimcha, travmadan bo'linib ketmoqda. Mening miyamda tuzatib bo'lmaydigan darajada shikastlangan.\"",
+        "Keyingi to'rtta jangida g'alaba qozongan va Alvares musobaqasidan so'ng engil vazn toifasida vaqtinchalik UFC chempionligini qo'lga kiritgan Puarye faoliyati davomida miyasini doimiy tekshiruvdan o'tkazmagani uchun jarohatlarining aniq vaqt jadvalini aniq bilmasligini aytdi. Uning ikkita nokautdagi mag‘lubiyati 2018-yilgacha, mos ravishda 2016 va 2014-yillarda Maykl Jonson va Konor Makgregorga qarshi bo‘lgan. Uchinchisi esa 2023-yilda Jastin Getjiga boshi bilan zarba bergan."
+      ],
       "lang": "uz"
     },
     {
@@ -217,9 +313,15 @@
       "date": "2026-12-23T11:30:22Z",
       "source": "ESPN UCL",
       "url": "https://www.espn.com/soccer/story/_/id/50863477/real-madrid-jose-mourinho-coach-analysis-laliga",
-      "image": "https://a.espncdn.com/photo/2026/1223/r1763565_1206x678_16-9.jpg",
-      "titleOriginal": "How Real Madrid look six months into José Mourinho's new reign at LaLiga giants",
-      "summaryOriginal": "Real Madrid's decision to bring back José Mourinho was a controversial one. So, how has it worked out so far?",
+      "image": "https://a.espncdn.com/photo/2026/1223/r1763497_1296x729_16-9.jpg",
+      "body": [
+        "Yakshanba kuni kechki payt Riazordagi tor matbuot xonasida Joze Mourino 2026 yil bilan xuddi shu tarzda, qolgan vaqtini \"Real Madrid\"da o'tkazgandek xayrlashdi: g'alaba, sabr-toqat so'rab, jamoani ushlab turgan qorong'u kuchlarga qarshi fitna.",
+        "Kilian Mbappe ikki marta gol urdi va Madrid klubi \"Deportivo\"ni 3:0 hisobida g'alaba qozondi va LaLigada ikkinchi bo'ldi, ammo \"Barselona\"dan sakkiz ochko ortda qoldi. O'yindan so'ng Mourinodan hozirgacha bo'lgan mavsumga baho berish so'ralgan.",
+        "Biz qilgan ko'p ishlardan mamnunman, - dedi Mourino. \"Men natijalar haqida gapirmayapman. Men siz [OAV] ko'rmaydigan, har kuni qiladigan ishimiz haqida gapiryapman. O'yinimiz sifatiga kelsak, jamoada bor-yo'g'i olti oy ishlagan murabbiy uchun biz juda yaxshi ishlayapmiz.",
+        "“Natijalar bo'yicha: Chempionlar ligasida mag'lub bo'lmasdi. LaLigada mendan, futbolchilarimdan va VARdan bitta dahshatli o'yin bo'ldi -- Alavesga qarshi (Madrid 2:1 hisobida mag'lub bo'ldi) va qolgan ochkolarimiz bilan Mano Negra bor edi.\"",
+        "\"Mano Negra\" ispancha ibora bo'lib, yomon o'yin, fitna, yashirin qo'l. Mourino \"Real Madrid\"ning sentyabr oyida \"Betis\" va \"Atletiko\"ga qarshi kechgan yana ikkita LaLigadagi mag'lubiyatini nazarda tutgan edi. Keyinchalik aniqlik kiritishicha, u avvaldan o‘ylab topilgan narsalarni emas, balki amaldorlarning “muhim xatolarini” nazarda tutgan.",
+        "Mourino o'tgan yozda kelganida, jamoa ikki yillik kubok qurg'oqchiligidan keyin (Real Madrid standartlari bo'yicha) yo'ldan adashgan edi. Sobiq menejerlar Xabi Alonso va Alvaro Arbeloa bo'lingan kiyinish xonasini tiklay olmadilar yoki Madridning yulduzlar bilan to'ldirilgan asosiy tarkibning muvozanatli versiyasini topa olmadilar."
+      ],
       "lang": "uz"
     },
     {
@@ -231,8 +333,14 @@
       "source": "ESPN MMA",
       "url": "https://www.espn.com/mma/story/_/id/50853372/ufc-ceo-dana-white-announces-purchased-online-casino",
       "image": "https://a.espncdn.com/photo/2026/1222/r1763068_600x600_1-1.jpg",
-      "titleOriginal": "Dana White announces he has purchased international online casino, sportsbook",
-      "summaryOriginal": "Dana White, president and CEO of the UFC, announced Monday that he has purchased Goated.com, an international online crypto casino and sportsbook.",
+      "body": [
+        "Dana Uayt o'zining rezyumeiga qimorxona egasini qo'shmoqda.",
+        "UFC prezidenti va bosh direktori Uayt dushanba kuni xalqaro onlayn kripto kazino va sport kitobi Goated.com ni sotib olganini e'lon qildi.",
+        "UFC vakilining ta'kidlashicha, xarid UFCning shaxsiy sarmoyasi bo'lib, u UFCda amalga oshirilmagan. Matbuot kotibining so'zlariga ko'ra, sayt amerikalik mijozlarning garovlarini qabul qilmaydi va jangovar sport turlari, jumladan, UFC uchun pul tikishni taklif qilmaydi.",
+        "Sayt o'tmishda UFCga tikish taklif qilgan.",
+        "Uaytning e'lon qilishi to'rtta UFC jangchisining qimor o'yinlari sxemasiga aloqadorligi va UFC janglarini tuzatganlikda ayblanganidan ikki hafta o'tmasdan keyin paydo bo'ldi.",
+        "Uayt sport kitobi yoki bashorat bozori platformasida ulush olgan eng so'nggi sport direktoriga aylanadi. NFL egalari Dallas Kovboysdan Jerri Jons va Nyu-England Patriotlaridan Robert Kraft DraftKingsning dastlabki investorlari edi. Bir nechta NBA o'yinchilari Kalshi prognoz bozorida ulushga ega bo'lishdi."
+      ],
       "lang": "uz"
     },
     {
@@ -244,47 +352,9 @@
       "source": "ESPN UCL",
       "url": "https://www.espn.com/video/clip/_/id/50852684/could-endrick-leave-real-madrid-january",
       "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1221/dm_261221_COM_SOC_ANALYSIS_Could_Endrick_leave_Real_Madrid_in_January_2026_12_22/dm_261221_COM_SOC_ANALYSIS_Could_Endrick_leave_Real_Madrid_in_January_2026_12_22.jpg",
-      "titleOriginal": "Could Endrick leave Real Madrid in January?",
-      "summaryOriginal": "Nedum Onuoha discusses the 'tricky' situation facing Endrick at Real Madrid as José Mourinho continues to limit his playing time.",
-      "lang": "uz"
-    },
-    {
-      "id": "news-ufc-8a7667f1ad838",
-      "sport": "UFC",
-      "title": "Jastin Getji, Kayla Xarrison ESPNning 2026 MMA mukofoti sarlavhasi",
-      "summary": "2026-yilda MMA-dan eng yaxshi jang, jangchilar, nokaut, topshirish va boshqalar.",
-      "date": "2026-12-21T15:37:45Z",
-      "source": "ESPN MMA",
-      "url": "https://www.espn.com/mma/story/_/id/50842758/2026-mma-awards-justin-gaethje-kayla-harrison",
-      "image": "https://a.espncdn.com/photo/2026/1219/2026_mma_awards_1296x729.png",
-      "titleOriginal": "Justin Gaethje, Kayla Harrison headline ESPN's 2026 MMA Awards",
-      "summaryOriginal": "The best fight, fighters, knockout, submission and more from MMA in 2026.",
-      "lang": "uz"
-    },
-    {
-      "id": "news-futbol-842d034e21840",
-      "sport": "Futbol",
-      "title": "Mareska \"Man Siti\"ning murojaati yanvar oyidagi xaridlarga ta'sir qilmasligiga ishonadi",
-      "summary": "Enzo Mareska \"Man Siti\"ning murojaati yanvar oyidagi transfer oynasiga ta'siri haqida gapirdi.",
-      "date": "2026-12-18T11:07:23Z",
-      "source": "ESPN UCL",
-      "url": "https://www.espn.com/video/clip/_/id/50817219/maresca-confident-man-city-appeal-affect-january-signings",
-      "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1218/dm_261218_COM_SOC_Presser_Maresca_confident_Man_Citys_appeal_wont_affect_January_signings_20261218_GLOBA/dm_261218_COM_SOC_Presser_Maresca_confident_Man_Citys_appeal_wont_affect_January_signings_20261218_GLOBA.jpg",
-      "titleOriginal": "Maresca confident Man City's appeal won't affect January signings",
-      "summaryOriginal": "Enzo Maresca speaks about the impact Man City's appeal could have on the January transfer window.",
-      "lang": "uz"
-    },
-    {
-      "id": "news-ufc-413ca52d28695",
-      "sport": "UFC",
-      "title": "UFC Londondagi O2 Arenadagi tadbirning 2027 yilga qaytishini tasdiqladi",
-      "summary": "UFC Londondagi musobaqasi 2027 yilning mart oyida The O2 Arenada qaytishini tasdiqladi.",
-      "date": "2026-12-16T15:32:10Z",
-      "source": "ESPN MMA",
-      "url": "https://www.espn.com/ufc/story/_/id/50799271/ufc-london-mma-2027",
-      "image": "https://a.espncdn.com/photo/2026/1216/r1760716_1296x729_16-9.jpg",
-      "titleOriginal": "UFC confirms return of London event at O2 Arena for 2027",
-      "summaryOriginal": "The UFC has confirmed that its London event will return in March 2027 at The O2 Arena.",
+      "body": [
+        "Nedum Onuoha \"Real Madrid\"da Endrik duch keladigan \"qiyin\" vaziyatni muhokama qilmoqda, chunki Joze Mourino o'yin vaqtini cheklashda davom etmoqda."
+      ],
       "lang": "uz"
     }
   ]

@@ -13,21 +13,35 @@ import {
   getCountdownInfo,
   getDateKey,
   getTelegramUser,
+  initialsFromName,
   parseRecord,
   sportClass,
-  sportEmoji,
+  sportIconSvg,
 } from "./utils.js";
 
 const ICON_REFRESH = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>`;
 const ICON_SEARCH = `<svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>`;
 const ICON_BOOKMARK = (filled) => `<svg viewBox="0 0 24 24" fill="${filled ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18l-6-3.8L6 22V4z"/></svg>`;
 const ICON_PLAY = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5L8 5.5z"/></svg>`;
+const ICON_CLOSE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>`;
+const ICON_GLOBE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 0 0 18M12 3a14 14 0 0 1 0 18"/></svg>`;
+const ICON_SHARE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>`;
+const ICON_NEWS_SM = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2V5z"/><path d="M8 8h5M8 12h5M8 16h3"/></svg>`;
 
 function renderTeamBadge(team) {
   if (team?.logo) {
     return `<div class="team-badge has-logo"><img src="${escapeHtml(team.logo)}" alt="${escapeHtml(team.short)}" loading="lazy" onerror="this.parentElement.classList.remove('has-logo');this.parentElement.style.background='${escapeHtml(team.color || "#1e4fa3")}';this.parentElement.textContent='${escapeHtml(team.short || "FC")}'" /></div>`;
   }
   return `<div class="team-badge" style="background:${escapeHtml(team?.color || "#1e4fa3")}">${escapeHtml(team?.short || "FC")}</div>`;
+}
+
+function renderFighterAvatar(fighter, sideClass = "", large = false) {
+  const initials = initialsFromName(fighter?.name || "");
+  const cls = `fighter-avatar ${sideClass} ${large ? "lg" : ""}`;
+  if (fighter?.photo) {
+    return `<div class="${cls} has-photo"><img src="${escapeHtml(fighter.photo)}" alt="${escapeHtml(fighter.name || "")}" loading="lazy" onerror="this.parentElement.classList.remove('has-photo');this.parentElement.textContent='${escapeHtml(initials)}'" /></div>`;
+  }
+  return `<div class="${cls}">${escapeHtml(initials)}</div>`;
 }
 
 export function renderFightCard(fight, isSaved) {
@@ -65,6 +79,7 @@ export function renderFightCard(fight, isSaved) {
 
       <div class="fight-matchup">
         <div class="fighter-col">
+          ${renderFighterAvatar(fight.fighterA, "side-a")}
           <div class="fighter-name ${fight.winner === "A" ? "winner" : ""}">${escapeHtml(fight.fighterA?.name || "")}</div>
           ${fight.fighterA?.record ? `<span class="fighter-record">${escapeHtml(fight.fighterA.record)}</span>` : ""}
           ${fight.winner === "A" ? `<div><span class="fighter-winner-tag">G'olib</span></div>` : ""}
@@ -73,6 +88,7 @@ export function renderFightCard(fight, isSaved) {
         <div class="fight-center">${centerHtml}</div>
 
         <div class="fighter-col">
+          ${renderFighterAvatar(fight.fighterB, "side-b")}
           <div class="fighter-name ${fight.winner === "B" ? "winner" : ""}">${escapeHtml(fight.fighterB?.name || "")}</div>
           ${fight.fighterB?.record ? `<span class="fighter-record">${escapeHtml(fight.fighterB.record)}</span>` : ""}
           ${fight.winner === "B" ? `<div><span class="fighter-winner-tag">G'olib</span></div>` : ""}
@@ -106,8 +122,8 @@ export function renderFootballCard(match, isSaved) {
   const scorersHtml = showScore
     ? `<div class="match-scorers-row">
          ${hasScorers
-           ? `<div class="scorers-left">${(match.scorersHome || []).map((s) => `⚽ ${escapeHtml(s)}`).join("<br/>")}</div>
-              <div class="scorers-right">${(match.scorersAway || []).map((s) => `⚽ ${escapeHtml(s)}`).join("<br/>")}</div>`
+           ? `<div class="scorers-left">${(match.scorersHome || []).map((s) => `<span class="goal-chip">● ${escapeHtml(s)}</span>`).join("")}</div>
+              <div class="scorers-right">${(match.scorersAway || []).map((s) => `<span class="goal-chip">${escapeHtml(s)} ●</span>`).join("")}</div>`
            : `<div class="scorers-empty">Gol mualliflari kiritilmagan</div>`}
        </div>`
     : "";
@@ -149,7 +165,7 @@ export function renderFootballCard(match, isSaved) {
 export function renderGroupedFootball(matches, savedSet) {
   if (!matches.length) {
     return `<div class="empty-state">
-      <div class="empty-state-icon">⚽</div>
+      <div class="empty-state-icon">${sportIconSvg("Futbol")}</div>
       <h3>O'yinlar topilmadi</h3>
       <p>Boshqa filtr yoki ligani tanlab ko'ring.</p>
     </div>`;
@@ -173,7 +189,6 @@ export function renderGroupedFootball(matches, savedSet) {
 
 export function renderHomeView(state) {
   const user = getTelegramUser();
-  const nowMs = Date.now();
   const upcomingFights = state.fights
     .filter((f) => f.status !== "finished")
     .sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
@@ -193,7 +208,6 @@ export function renderHomeView(state) {
     .filter((m) => m.status === "finished")
     .sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 
-  // Filter hero spotlight by homeQuickSport if set
   const spotCandidates =
     state.homeSport === "Futbol"
       ? liveOrUpcomingFootball
@@ -213,7 +227,7 @@ export function renderHomeView(state) {
       ? `
         <div class="hero-spotlight-card">
           <div class="spotlight-badge-row">
-            <span class="spotlight-event-name">⚽ ${escapeHtml(spotItem.league)}</span>
+            <span class="spotlight-event-name"><span class="inline-svg">${sportIconSvg("Futbol")}</span>${escapeHtml(spotItem.league)}</span>
             <span class="status-pill ${spotItem.status === "live" ? "live" : "today"}">${escapeHtml(spotItem.status === "live" ? (spotItem.statusText || "Jonli") : formatShortCountdown(spotItem.date, spotItem.status))}</span>
           </div>
           <div class="spotlight-matchup-text">${escapeHtml(spotItem.home.name)} vs ${escapeHtml(spotItem.away.name)}</div>
@@ -229,7 +243,7 @@ export function renderHomeView(state) {
             </div>
           </div>
           <button class="btn-cta-pill" type="button" data-open-football="${escapeHtml(spotItem.id)}">
-            <span class="btn-cta-icon">⚽</span>
+            <span class="btn-cta-icon">${sportIconSvg("Futbol")}</span>
             <span>O'yin tafsilotlari</span>
             <span class="btn-cta-chevrons">&raquo;</span>
           </button>
@@ -237,7 +251,7 @@ export function renderHomeView(state) {
       : `
         <div class="hero-spotlight-card">
           <div class="spotlight-badge-row">
-            <span class="spotlight-event-name">${sportEmoji(spotItem.sport)} ${escapeHtml(spotItem.league || spotItem.sport)}</span>
+            <span class="spotlight-event-name"><span class="inline-svg">${sportIconSvg(spotItem.sport)}</span>${escapeHtml(spotItem.league || spotItem.sport)}</span>
             <span class="status-pill ${spotItem.status === "live" ? "live" : "today"}">${escapeHtml(getCountdownInfo(spotItem.date, spotItem.status).text)}</span>
           </div>
           <div class="spotlight-matchup-text">${escapeHtml(spotItem.fighterA.name)} vs ${escapeHtml(spotItem.fighterB.name)}</div>
@@ -253,7 +267,7 @@ export function renderHomeView(state) {
             </div>
           </div>
           <button class="btn-cta-pill" type="button" data-open-fight="${escapeHtml(spotItem.id)}">
-            <span class="btn-cta-icon">${sportEmoji(spotItem.sport)}</span>
+            <span class="btn-cta-icon">${sportIconSvg(spotItem.sport)}</span>
             <span>Jang tafsilotlari</span>
             <span class="btn-cta-chevrons">&raquo;</span>
           </button>
@@ -261,13 +275,12 @@ export function renderHomeView(state) {
     : "";
 
   const tiles = [
-    { key: "Hammasi", icon: "🏆", label: "Hammasi" },
-    { key: "Boks", icon: "🥊", label: "Boks" },
-    { key: "UFC", icon: "🥋", label: "UFC" },
-    { key: "Futbol", icon: "⚽", label: "Futbol" },
+    { key: "Hammasi", label: "Hammasi" },
+    { key: "Boks", label: "Boks" },
+    { key: "UFC", label: "UFC" },
+    { key: "Futbol", label: "Futbol" },
   ];
 
-  // Filter lists by selected home sport tile
   const filteredUpcomingFights =
     state.homeSport === "Hammasi" || state.homeSport === "Futbol"
       ? upcomingFights.slice(0, 4)
@@ -278,7 +291,8 @@ export function renderHomeView(state) {
       type: "fight",
       id: f.id,
       ribbon: formatDateUz(f.date, false).split(",")[0],
-      icon: sportEmoji(f.sport),
+      sport: f.sport,
+      photo: f.fighterA?.photo || null,
       title: `${f.fighterA.name} vs ${f.fighterB.name}`,
       sub: f.timeTba ? f.sport : `${f.sport} • ${formatTimeUz(f.date)}`,
     })),
@@ -286,7 +300,8 @@ export function renderHomeView(state) {
       type: "football",
       id: m.id,
       ribbon: m.status === "live" ? "JONLI" : formatDateUz(m.date, false).split(",")[0],
-      icon: "⚽",
+      sport: "Futbol",
+      photo: m.home?.logo || null,
       title: `${m.home.name} - ${m.away.name}`,
       sub: m.status === "live" ? `${m.home.score}:${m.away.score}` : formatTimeUz(m.date),
     })),
@@ -318,7 +333,7 @@ export function renderHomeView(state) {
           .map(
             (t) => `
           <button class="sport-tile ${state.homeSport === t.key ? "active" : ""}" type="button" data-home-sport="${t.key}">
-            <span class="sport-tile-icon">${t.icon}</span>
+            <span class="sport-tile-icon">${sportIconSvg(t.key)}</span>
             <span class="sport-tile-label">${t.label}</span>
           </button>`
           )
@@ -349,7 +364,11 @@ export function renderHomeView(state) {
         <div class="mini-event-card" ${item.type === "fight" ? `data-open-fight="${escapeHtml(item.id)}"` : `data-open-football="${escapeHtml(item.id)}"`}>
           <div class="mini-card-ribbon">${escapeHtml(item.ribbon)}</div>
           <div class="mini-card-body">
-            <div class="mini-card-circle">${item.icon}</div>
+            <div class="mini-card-circle ${item.photo ? "has-photo" : ""}">
+              ${item.photo
+                ? `<img src="${escapeHtml(item.photo)}" alt="" loading="lazy" onerror="this.parentElement.classList.remove('has-photo');this.parentElement.innerHTML='${escapeHtml(sportIconSvg(item.sport))}'" />`
+                : sportIconSvg(item.sport)}
+            </div>
             <div class="mini-card-title">${escapeHtml(item.title)}</div>
             <div class="mini-card-sub">${escapeHtml(item.sub)}</div>
           </div>
@@ -471,7 +490,7 @@ export function renderFightsView(state) {
       ${list.length
         ? list.map((f) => renderFightCard(f, state.saved.has(f.id))).join("")
         : `<div class="empty-state">
-            <div class="empty-state-icon">🥊</div>
+            <div class="empty-state-icon">${sportIconSvg("Boks")}</div>
             <h3>Janglar topilmadi</h3>
             <p>Boshqa filtrni tanlang yoki qidiruv so'zini o'zgartiring.</p>
           </div>`}
@@ -553,26 +572,28 @@ export function renderVideoView(state) {
         ? list
             .map(
               (v) => `
-          <article class="video-card" data-external-link="${escapeHtml(v.url)}">
+          <article class="video-card" data-open-video="${escapeHtml(v.id)}">
             <div class="video-thumb ${sportClass(v.sport)}">
+              ${v.thumbnail ? `<img class="video-thumb-img" src="${escapeHtml(v.thumbnail)}" alt="" loading="lazy" onerror="this.style.display='none'" />` : ""}
+              <div class="video-thumb-overlay"></div>
               <div class="video-thumb-top">
                 <span class="sport-badge ${sportClass(v.sport)}">${escapeHtml(v.sport)}</span>
                 <span class="status-pill" style="background:rgba(255,255,255,0.92);color:#0f3f72">${escapeHtml(v.tag || "Video")}</span>
               </div>
               <div class="video-play-btn">${ICON_PLAY}</div>
-              <span class="video-duration">${escapeHtml(v.duration || "")}</span>
+              ${v.duration ? `<span class="video-duration">${escapeHtml(v.duration)}</span>` : v.date ? `<span class="video-duration">${escapeHtml(formatRelativeTime(v.date))}</span>` : ""}
             </div>
             <div class="video-info">
               <h3 class="video-title">${escapeHtml(v.title)}</h3>
               <div class="video-meta">
                 <span>${escapeHtml(v.channel || "ARENA")}</span>
-                <span>${escapeHtml(v.views || "")} ko'rish</span>
+                <span>${v.views ? `${escapeHtml(v.views)} ko'rish` : escapeHtml(formatRelativeTime(v.date))}</span>
               </div>
             </div>
           </article>`
             )
             .join("")
-        : `<div class="empty-state"><div class="empty-state-icon">🎬</div><h3>Videolar topilmadi</h3></div>`}
+        : `<div class="empty-state"><div class="empty-state-icon">${ICON_PLAY}</div><h3>Videolar topilmadi</h3></div>`}
     </div>
   `;
 }
@@ -601,8 +622,8 @@ export function renderNewsView(state) {
           <article class="news-card" data-open-news="${escapeHtml(n.id)}">
             <div class="news-icon-box">
               ${n.image
-                ? `<img src="${escapeHtml(n.image)}" alt="" loading="lazy" onerror="this.parentElement.textContent='${sportEmoji(n.sport)}'" />`
-                : sportEmoji(n.sport)}
+                ? `<img src="${escapeHtml(n.image)}" alt="" loading="lazy" onerror="this.parentElement.innerHTML='${escapeHtml(ICON_NEWS_SM)}'" />`
+                : sportIconSvg(n.sport)}
             </div>
             <div class="news-body">
               <div class="news-top-row">
@@ -619,7 +640,7 @@ export function renderNewsView(state) {
           </article>`
             )
             .join("")
-        : `<div class="empty-state"><div class="empty-state-icon">📰</div><h3>Yangiliklar topilmadi</h3></div>`}
+        : `<div class="empty-state"><div class="empty-state-icon">${ICON_NEWS_SM}</div><h3>Yangiliklar topilmadi</h3></div>`}
     </div>
   `;
 }
@@ -632,9 +653,20 @@ export function renderFightDetailSheet(fight, isSaved) {
   const pctA = totalWins > 0 ? Math.round((recA.wins / totalWins) * 100) : 50;
   const pctB = 100 - pctA;
 
+  const badgeText = !fight.league || fight.league.toLowerCase() === fight.sport.toLowerCase()
+    ? fight.sport
+    : fight.league.toLowerCase().startsWith(fight.sport.toLowerCase())
+    ? fight.league
+    : `${fight.sport} • ${fight.league}`;
+
   return `
     <div class="sheet-hero-box">
-      <span class="sport-badge" style="background:rgba(255,255,255,0.22);color:#fff">${escapeHtml(fight.sport)} • ${escapeHtml(fight.league || "Turnir")}</span>
+      <span class="sport-badge" style="background:rgba(255,255,255,0.22);color:#fff">${escapeHtml(badgeText)}</span>
+      <div class="sheet-fighters-row">
+        ${renderFighterAvatar(fight.fighterA, "side-a", true)}
+        <span class="sheet-vs-badge">VS</span>
+        ${renderFighterAvatar(fight.fighterB, "side-b", true)}
+      </div>
       <h2 class="sheet-hero-title" id="sheetTitle">${escapeHtml(fight.fighterA?.name)} vs ${escapeHtml(fight.fighterB?.name)}</h2>
       <div class="sheet-hero-sub">${escapeHtml(fight.weightTitle || "")}</div>
     </div>
@@ -681,16 +713,16 @@ export function renderFightDetailSheet(fight, isSaved) {
 
     <div class="sheet-actions-row">
       <button class="btn-secondary-pill ${isSaved ? "saved" : ""}" type="button" data-sheet-bookmark="${escapeHtml(fight.id)}">
-        ${isSaved ? "✓ Saqlangan" : "☆ Saqlash"}
+        ${isSaved ? "✓ Saqlangan" : "Saqlash"}
       </button>
       <button class="btn-secondary-pill" type="button" data-share-fight="${escapeHtml(fight.id)}">
-        ↗ Ulashish
+        <span class="btn-inline-ico">${ICON_SHARE}</span> Ulashish
       </button>
     </div>
 
     ${fight.sourceUrl ? `
       <button class="btn-cta-pill" type="button" data-external-link="${escapeHtml(fight.sourceUrl)}">
-        <span class="btn-cta-icon">🌐</span>
+        <span class="btn-cta-icon">${ICON_GLOBE}</span>
         <span>Manbani ochish (${escapeHtml(fight.sourceLabel || "web")})</span>
         <span class="btn-cta-chevrons">&raquo;</span>
       </button>` : ""}
@@ -701,7 +733,12 @@ export function renderFootballDetailSheet(match, isSaved) {
   const showScore = match.status === "finished" || match.status === "live";
   return `
     <div class="sheet-hero-box">
-      <span class="sport-badge" style="background:rgba(255,255,255,0.22);color:#fff">⚽ ${escapeHtml(match.league)}</span>
+      <span class="sport-badge" style="background:rgba(255,255,255,0.22);color:#fff">${escapeHtml(match.league)}</span>
+      <div class="sheet-fighters-row">
+        ${renderTeamBadge(match.home)}
+        <span class="sheet-vs-badge">${showScore ? `${match.home.score ?? 0}:${match.away.score ?? 0}` : "VS"}</span>
+        ${renderTeamBadge(match.away)}
+      </div>
       <h2 class="sheet-hero-title" id="sheetTitle">${escapeHtml(match.home.name)} vs ${escapeHtml(match.away.name)}</h2>
       <div class="sheet-hero-sub">${showScore ? `Hisob: ${match.home.score ?? 0} : ${match.away.score ?? 0}` : `${escapeHtml(formatDateUz(match.date, true))} • ${escapeHtml(formatTimeUz(match.date))} (UZ)`}</div>
     </div>
@@ -735,16 +772,16 @@ export function renderFootballDetailSheet(match, isSaved) {
 
     <div class="sheet-actions-row">
       <button class="btn-secondary-pill ${isSaved ? "saved" : ""}" type="button" data-sheet-bookmark="${escapeHtml(match.id)}">
-        ${isSaved ? "✓ Saqlangan" : "☆ Saqlash"}
+        ${isSaved ? "✓ Saqlangan" : "Saqlash"}
       </button>
       <button class="btn-secondary-pill" type="button" data-share-football="${escapeHtml(match.id)}">
-        ↗ Ulashish
+        <span class="btn-inline-ico">${ICON_SHARE}</span> Ulashish
       </button>
     </div>
 
     ${match.sourceUrl ? `
       <button class="btn-cta-pill" type="button" data-external-link="${escapeHtml(match.sourceUrl)}">
-        <span class="btn-cta-icon">🌐</span>
+        <span class="btn-cta-icon">${ICON_GLOBE}</span>
         <span>Batafsil ma'lumot (ESPN)</span>
         <span class="btn-cta-chevrons">&raquo;</span>
       </button>` : ""}
@@ -752,47 +789,84 @@ export function renderFootballDetailSheet(match, isSaved) {
 }
 
 export function renderNewsDetailSheet(item) {
-  const hasOriginal = item.titleOriginal && item.titleOriginal !== item.title;
+  const paragraphs = Array.isArray(item.body) && item.body.length > 0
+    ? item.body
+    : item.summary
+    ? [item.summary]
+    : ["Yangilik matni tez orada yangilanadi."];
+
   return `
     <div class="sheet-hero-box">
       <div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap">
         <span class="sport-badge" style="background:rgba(255,255,255,0.22);color:#fff">${escapeHtml(item.sport)} • ${escapeHtml(item.source || "ARENA")}</span>
-        ${item.lang === "uz" ? `<span class="sport-badge" style="background:#ffffff;color:#0f3f72">O'zbekcha</span>` : ""}
+        <span class="sport-badge" style="background:#ffffff;color:#0f3f72">O'zbekcha</span>
       </div>
       <h2 class="sheet-hero-title" id="sheetTitle" style="font-size:16.5px;line-height:1.35">${escapeHtml(item.title)}</h2>
       <div class="sheet-hero-sub">${escapeHtml(formatDateUz(item.date, true))}</div>
     </div>
 
-    ${item.image ? `<img class="sheet-news-img" src="${escapeHtml(item.image)}" alt="" loading="lazy" onerror="this.style.display='none'" />` : ""}
+    ${item.image ? `
+      <div class="sheet-news-img-wrap">
+        <img class="sheet-news-img" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" onerror="this.parentElement.style.display='none'" />
+      </div>` : ""}
 
-    <p class="sheet-news-body">
-      ${escapeHtml(item.summary || "To'liq maqolani manba sahifasida o'qishingiz mumkin.")}
-    </p>
+    <div class="sheet-news-article">
+      ${paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}
+    </div>
 
-    ${hasOriginal ? `
-      <details class="orig-toggle">
-        <summary>Asl inglizcha matnni ko'rish</summary>
-        <div class="orig-box">
-          <strong>${escapeHtml(item.titleOriginal)}</strong>
-          ${item.summaryOriginal ? `<p>${escapeHtml(item.summaryOriginal)}</p>` : ""}
-        </div>
-      </details>` : ""}
-
-    <div class="sheet-actions-row">
-      <button class="btn-secondary-pill" type="button" data-share-news="${escapeHtml(item.id)}">
-        ↗ Ulashish
-      </button>
-      <button class="btn-secondary-pill" type="button" data-close-sheet="1">
-        Yopish
+    <div class="sheet-actions-single">
+      <button class="btn-secondary-pill" style="width:100%" type="button" data-share-news="${escapeHtml(item.id)}">
+        <span class="btn-inline-ico">${ICON_SHARE}</span> Ulashish (@managersport_uzbot)
       </button>
     </div>
 
-    ${item.url ? `
-      <button class="btn-cta-pill" type="button" data-external-link="${escapeHtml(item.url)}">
-        <span class="btn-cta-icon">📰</span>
-        <span>Manbada to'liq o'qish</span>
-        <span class="btn-cta-chevrons">&raquo;</span>
-      </button>` : ""}
+    <button class="btn-cta-pill" type="button" data-close-sheet="1">
+      <span class="btn-cta-icon">${ICON_CLOSE}</span>
+      <span>Yopish</span>
+      <span class="btn-cta-chevrons">&times;</span>
+    </button>
+  `;
+}
+
+export function renderVideoPlayerSheet(video) {
+  const embedSrc = video.embedUrl || (video.videoId
+    ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.videoId)}?autoplay=1&rel=0&playsinline=1`
+    : "");
+
+  return `
+    <div class="sheet-hero-box" style="padding:12px 14px">
+      <span class="sport-badge" style="background:rgba(255,255,255,0.22);color:#fff">${escapeHtml(video.sport)} • ${escapeHtml(video.channel || "ARENA")}</span>
+      <h2 class="sheet-hero-title" id="sheetTitle" style="font-size:15px;line-height:1.32">${escapeHtml(video.title)}</h2>
+      <div class="sheet-hero-sub">${[video.views ? `${video.views} ko'rish` : "", formatRelativeTime(video.date)].filter(Boolean).join(" • ")}</div>
+    </div>
+
+    ${embedSrc ? `
+      <div class="video-player-wrap">
+        <iframe
+          src="${escapeHtml(embedSrc)}"
+          title="${escapeHtml(video.title)}"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+          playsinline
+        ></iframe>
+      </div>` : ""}
+
+    <div class="sheet-actions-row">
+      <button class="btn-secondary-pill" type="button" data-share-video="${escapeHtml(video.id)}">
+        <span class="btn-inline-ico">${ICON_SHARE}</span> Ulashish
+      </button>
+      ${video.url ? `
+        <button class="btn-secondary-pill" type="button" data-external-link="${escapeHtml(video.url)}">
+          <span class="btn-inline-ico">${ICON_GLOBE}</span> YouTube
+        </button>` : ""}
+    </div>
+
+    <button class="btn-cta-pill" type="button" data-close-sheet="1">
+      <span class="btn-cta-icon">${ICON_CLOSE}</span>
+      <span>Yopish</span>
+      <span class="btn-cta-chevrons">&times;</span>
+    </button>
   `;
 }
 

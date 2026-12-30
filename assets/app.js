@@ -12,6 +12,7 @@ import {
   renderNewsDetailSheet,
   renderNewsView,
   renderSavedSheet,
+  renderVideoPlayerSheet,
   renderVideoView,
 } from "./ui.js";
 import {
@@ -270,7 +271,16 @@ document.addEventListener("click", (e) => {
   if (shareNewsBtn) {
     const n = state.news.find((x) => x.id === shareNewsBtn.dataset.shareNews);
     if (n) {
-      shareToTelegram(`📰 ${n.sport}\n${n.title}\n\n${n.summary || ""}`);
+      shareToTelegram(`${n.sport}: ${n.title}\n\n${n.summary || ""}`);
+    }
+    return;
+  }
+
+  const shareVideoBtn = e.target.closest("[data-share-video]");
+  if (shareVideoBtn) {
+    const v = state.videos.find((x) => x.id === shareVideoBtn.dataset.shareVideo);
+    if (v) {
+      shareToTelegram(`${v.sport} video: ${v.title}\n${v.url || ""}`);
     }
     return;
   }
@@ -391,6 +401,17 @@ document.addEventListener("click", (e) => {
     if (n) {
       haptic("light");
       openSheet(renderNewsDetailSheet(n), { type: "news", id: n.id });
+    }
+    return;
+  }
+
+  // Open Video Player Sheet (in-app playback!)
+  const videoCard = e.target.closest("[data-open-video]");
+  if (videoCard) {
+    const v = state.videos.find((x) => x.id === videoCard.dataset.openVideo);
+    if (v) {
+      haptic("light");
+      openSheet(renderVideoPlayerSheet(v), { type: "video", id: v.id });
     }
   }
 });

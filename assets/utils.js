@@ -190,6 +190,36 @@ export function formatShortResult(rawText = "") {
   return "Yakunlandi";
 }
 
+export const BOT_URL = "https://t.me/managersport_uzbot";
+
+export function initialsFromName(name = "") {
+  const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+  return (parts[0] || "AR").slice(0, 2).toUpperCase();
+}
+
+export function sportIconSvg(sport = "") {
+  const s = String(sport || "").toLowerCase();
+  // All sports / trophy grid
+  if (s === "hammasi" || s === "all") {
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>`;
+  }
+  // Boxing glove silhouette (sleek athletic vector)
+  if (s.includes("boks") || s.includes("box")) {
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V8a5 5 0 0 0-5-5H9a4 4 0 0 0-4 4v5a6 6 0 0 0 6 6h2a5 5 0 0 0 5-5v-2z"/><path d="M5 10.5a2 2 0 0 1 2-2h1v4H7a2 2 0 0 1-2-2z"/><path d="M8 18v2.5a.5.5 0 0 0 .5.5h7a.5.5 0 0 0 .5-.5V18"/><path d="M11 8h4"/></svg>`;
+  }
+  // UFC / Octagon crest
+  if (s.includes("ufc")) {
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="8.2 2.5 15.8 2.5 21.5 8.2 21.5 15.8 15.8 21.5 8.2 21.5 2.5 15.8 2.5 8.2"/><path d="M8 9.5v3a4 4 0 0 0 8 0v-3"/><path d="M12 16.5V19"/></svg>`;
+  }
+  // MMA crossed gloves / shield
+  if (s.includes("mma")) {
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 3.5v5.5c0 5-3.4 8.8-8 10-4.6-1.2-8-5-8-10V6l8-3.5z"/><path d="M9 9.5l6 6M15 9.5l-6 6"/></svg>`;
+  }
+  // Football / Soccer ball
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l3.7 2.7-1.4 4.3H9.7l-1.4-4.3L12 7.5z"/><path d="M12 3v4.5M20.6 9.3l-4.9.9M17.3 19.3l-3-4.8M6.7 19.3l3-4.8M3.4 9.3l4.9.9"/></svg>`;
+}
+
 export function sportClass(sport = "") {
   const s = sport.toLowerCase();
   if (s.includes("ufc")) return "ufc";
@@ -268,7 +298,7 @@ export function openExternalUrl(url) {
 }
 
 export function shareToTelegram(text) {
-  const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(text)}`;
+  const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(BOT_URL)}&text=${encodeURIComponent(text)}`;
   const tg = getTelegramApp();
   try {
     if (tg?.openTelegramLink) {

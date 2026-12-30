@@ -1082,6 +1082,219 @@ a {
   line-height: 1.25;
 }
 
+/* Professional SVG icon sizing across tiles, buttons, pills, and cards */
+.sport-tile-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.btn-cta-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.inline-svg {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 4px;
+  vertical-align: -2px;
+}
+
+.inline-svg svg {
+  width: 13px;
+  height: 13px;
+}
+
+.btn-inline-ico {
+  display: inline-flex;
+  align-items: center;
+}
+
+.btn-inline-ico svg {
+  width: 15px;
+  height: 15px;
+}
+
+.empty-state-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.mini-card-circle svg {
+  width: 22px;
+  height: 22px;
+}
+
+.mini-card-circle.has-photo {
+  overflow: hidden;
+  padding: 0;
+}
+
+.mini-card-circle.has-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* Fighter Portraits (just like football club badges!) */
+.fighter-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  margin: 0 auto 7px;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, var(--blue-700) 0%, var(--blue-500) 100%);
+  border: 2.5px solid #ffffff;
+  outline: 1.5px solid var(--border-soft);
+  box-shadow: 0 7px 16px -8px rgba(15, 63, 114, 0.45);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.fighter-avatar.side-b {
+  background: linear-gradient(135deg, var(--teal-700) 0%, var(--teal-600) 100%);
+}
+
+.fighter-avatar.has-photo {
+  background: linear-gradient(180deg, #e8f2fc 0%, #f7fbff 100%);
+}
+
+.fighter-avatar.has-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.fighter-avatar.lg {
+  width: 66px;
+  height: 66px;
+  font-size: 19px;
+  outline: 2px solid rgba(255, 255, 255, 0.55);
+  margin: 0;
+}
+
+.sheet-fighters-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 12px 0 10px;
+}
+
+.sheet-vs-badge {
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  padding: 5px 11px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  color: #fff;
+}
+
+.goal-chip {
+  display: block;
+  margin-bottom: 2px;
+}
+
+/* Full uncropped News Image & Article Typography */
+.sheet-news-img-wrap {
+  width: 100%;
+  background: #edf4fb;
+  border: 1px solid var(--border-soft);
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sheet-news-img-wrap .sheet-news-img {
+  width: 100%;
+  height: auto;
+  max-height: 300px;
+  object-fit: contain;
+  display: block;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+}
+
+.sheet-news-article {
+  font-size: 14px;
+  line-height: 1.66;
+  color: var(--text-primary);
+  margin: 0 0 16px;
+}
+
+.sheet-news-article p {
+  margin: 0 0 11px;
+}
+
+.sheet-news-article p:last-child {
+  margin-bottom: 0;
+}
+
+.sheet-actions-single {
+  margin-bottom: 10px;
+}
+
+/* Video Thumbnails & In-App Responsive Player */
+.video-thumb-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.video-thumb-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 35, 62, 0.28) 0%, rgba(10, 35, 62, 0.14) 50%, rgba(10, 35, 62, 0.48) 100%);
+  z-index: 1;
+}
+
+.video-thumb-top {
+  z-index: 3;
+}
+
+.video-duration {
+  z-index: 3;
+}
+
+.video-player-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0a2342;
+  margin-bottom: 14px;
+  box-shadow: 0 10px 24px -10px rgba(10, 45, 82, 0.35);
+}
+
+.video-player-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.news-icon-box svg {
+  width: 24px;
+  height: 24px;
+  color: var(--blue-700);
+}
+
 .fight-result-pill {
   display: inline-block;
   margin: 3px 0;

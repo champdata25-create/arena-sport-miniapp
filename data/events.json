@@ -1,22 +1,25 @@
 {
   "meta": {
-    "updatedAt": "2026-12-30T17:45:43.298Z",
+    "updatedAt": "2026-12-30T18:07:22.911Z",
     "mode": "live",
     "sources": [
       "ESPN Public API",
       "TheSportsDB",
+      "YouTube RSS",
       "ARENA Curated"
     ],
     "counts": {
       "fights": 36,
-      "football": 32
+      "football": 32,
+      "news": 20,
+      "videos": 26
     }
   },
   "fights": [
     {
       "id": "espn-mma-401914115",
       "sport": "MMA",
-      "league": "PFL",
+      "league": "PFL MMA",
       "eventTitle": "PFL Lyon",
       "date": "2026-12-19T20:00Z",
       "timeTba": false,
@@ -25,7 +28,7 @@
       "winner": "A",
       "resultMethod": "Yakunlandi",
       "resultDetails": "",
-      "weightTitle": "PFL Lyon • Bantamweight",
+      "weightTitle": "PFL MMA • Yengil (bantam) vazn",
       "venue": "LDLC Arena, Lyon, France • ESPN+",
       "sourceLabel": "espn.com",
       "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600061422/league/pfl",
@@ -33,20 +36,22 @@
       "fighterA": {
         "name": "Taylor Lapilus",
         "record": "26-4-0",
-        "country": "",
-        "flag": "🥊"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/3151934.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
+        "country": "France"
       },
       "fighterB": {
         "name": "Mitch McKee",
         "record": "11-1-0",
-        "country": "",
-        "flag": "🥊"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/5083027.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+        "country": "USA"
       }
     },
     {
       "id": "espn-mma-401919662",
       "sport": "MMA",
-      "league": "PFL",
+      "league": "PFL MMA",
       "eventTitle": "PFL Lyon",
       "date": "2026-12-19T20:00Z",
       "timeTba": false,
@@ -55,7 +60,7 @@
       "winner": "A",
       "resultMethod": "Yakunlandi",
       "resultDetails": "",
-      "weightTitle": "PFL Lyon • Middleweight",
+      "weightTitle": "PFL MMA • O'rta vazn",
       "venue": "LDLC Arena, Lyon, France • ESPN+",
       "sourceLabel": "espn.com",
       "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600061422/league/pfl",
@@ -63,20 +68,22 @@
       "fighterA": {
         "name": "Bryan Battle",
         "record": "14-3-0",
-        "country": "",
-        "flag": "🥊"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/4815998.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+        "country": "USA"
       },
       "fighterB": {
         "name": "Boris Mbarga Atangana",
         "record": "9-1-0",
-        "country": "",
-        "flag": "🥊"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/5292380.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/bel.png",
+        "country": "Belgium"
       }
     },
     {
       "id": "espn-mma-401924503",
       "sport": "MMA",
-      "league": "PFL",
+      "league": "PFL MMA",
       "eventTitle": "PFL Lyon",
       "date": "2026-12-19T20:00Z",
       "timeTba": false,
@@ -85,7 +92,7 @@
       "winner": "A",
       "resultMethod": "Yakunlandi",
       "resultDetails": "",
-      "weightTitle": "PFL Lyon • Welterweight",
+      "weightTitle": "PFL MMA • Yarim o'rta vazn",
       "venue": "LDLC Arena, Lyon, France • ESPN+",
       "sourceLabel": "espn.com",
       "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600061422/league/pfl",
@@ -93,20 +100,22 @@
       "fighterA": {
         "name": "Abdoul Abdouraguimov",
         "record": "21-1-0",
-        "country": "",
-        "flag": "🥊"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/4245706.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
+        "country": "France"
       },
       "fighterB": {
         "name": "Andreeas Binder",
         "record": "12-3-0",
-        "country": "",
-        "flag": "🥊"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/5179657.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/rom.png",
+        "country": "Romania"
       }
     },
     {
       "id": "espn-mma-401935633",
       "sport": "MMA",
-      "league": "PFL",
+      "league": "PFL MMA",
       "eventTitle": "PFL Lyon",
       "date": "2026-12-19T20:00Z",
       "timeTba": false,
@@ -115,7 +124,7 @@
       "winner": "A",
       "resultMethod": "Yakunlandi",
       "resultDetails": "",
-      "weightTitle": "PFL Lyon",
+      "weightTitle": "PFL MMA",
       "venue": "LDLC Arena, Lyon, France • ESPN+",
       "sourceLabel": "espn.com",
       "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600061422/league/pfl",
@@ -123,20 +132,22 @@
       "fighterA": {
         "name": "Alex Lohoré",
         "record": "27-12-0",
-        "country": "",
-        "flag": "🥊"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/4082740.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
+        "country": "France"
       },
       "fighterB": {
         "name": "Oualy Tandia",
         "record": "6-1-0",
-        "country": "",
-        "flag": "🥊"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/5440547.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
+        "country": "France"
       }
     },
     {
       "id": "tsdb-boxing-2646698",
       "sport": "Boks",
-      "league": "Boks",
+      "league": "Professional Boks",
       "eventTitle": "Jake Paul vs Cédric Doumbé",
       "date": "2026-12-24T12:30:00.000Z",
       "timeTba": false,
@@ -145,7 +156,6 @@
       "winner": "B",
       "resultMethod": "KO • 6-raund",
       "resultDetails": "Dubaydagi Coca-Cola Arenada Sedrik Dumbe Jeyk Polni oltinchi raundda nokaut bilan mag'lub etdi. GLORY kikboksing bo'yicha sobiq jahon chempioni kreyser vazn toifasidagi bahsni kuchli chap kanca bilan yakunlab, Polga ketma-ket ikkinchi mag'lubiyatini taqdim etdi. Asosiy bahsda Chantelle Kameron Mikaela Mayer ustidan bir ovozdan g'alaba qozonib, supero'rta vazn toifasida jahon chempioni unvonini saqlab qoldi, Alister Overeem esa beshinchi raundda Errol Zimmermanni nokautga uchratdi.",
-      "resultDetailsOriginal": "Cédric Doumbé defeated Jake Paul by sixth-round knockout at Coca-Cola Arena in Dubai. The former GLORY kickboxing world champion ended the cruiserweight contest with a powerful left hook, handing Paul his second consecutive defeat. In the co-main event, Chantelle Cameron retained her unified super welterweight world titles with a unanimous decision victory over Mikaela Mayer, while Alistair Overeem knocked out Errol Zimmerman in the fifth round.",
       "weightTitle": "Professional boks jangi",
       "venue": "Coca-Cola Arena, Dubai, United Arab Emirates",
       "sourceLabel": "thesportsdb.com",
@@ -154,14 +164,14 @@
       "fighterA": {
         "name": "Jake Paul",
         "record": "",
-        "country": "",
-        "flag": "🥊"
+        "photo": "https://r2.thesportsdb.com/images/media/player/cutout/4qzsyt1691260061.png",
+        "country": ""
       },
       "fighterB": {
         "name": "Cédric Doumbé",
         "record": "",
-        "country": "",
-        "flag": "🥊"
+        "photo": "https://r2.thesportsdb.com/images/media/player/thumb/cdkp9l1740005998.jpg",
+        "country": ""
       }
     },
     {
@@ -173,7 +183,7 @@
       "timeTba": true,
       "timeNote": "Vaqti e'lon qilinmagan",
       "status": "scheduled",
-      "weightTitle": "WBA va WBO featherweight tituli",
+      "weightTitle": "WBA va WBO yarim yengil vazn tituli",
       "venue": "Coliseo de Puerto Rico, San-Xuan • DAZN",
       "sourceLabel": "espn.com.sg",
       "sourceUrl": "https://www.espn.com/boxing/",
@@ -182,7 +192,8 @@
         "name": "Amanda Serrano",
         "record": "50-4-1",
         "country": "PR",
-        "flag": "🇵🇷"
+        "flag": "🇵🇷",
+        "photo": "https://r2.thesportsdb.com/images/media/player/cutout/l3x3ay1767691711.png"
       },
       "fighterB": {
         "name": "Skye Falzon",
@@ -194,7 +205,7 @@
     {
       "id": "espn-ufc-401932014",
       "sport": "UFC",
-      "league": "UFC",
+      "league": "UFC Fight Night",
       "eventTitle": "UFC Fight Night",
       "date": "2027-01-17T01:00Z",
       "timeTba": false,
@@ -203,7 +214,7 @@
       "winner": null,
       "resultMethod": "",
       "resultDetails": "",
-      "weightTitle": "UFC Fight Night • Featherweight",
+      "weightTitle": "UFC Fight Night • Yarim yengil vazn",
       "venue": "American Airlines Center, Dallas, USA • Paramount+",
       "sourceLabel": "espn.com",
       "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062421/league/ufc",
@@ -211,20 +222,22 @@
       "fighterA": {
         "name": "Steve Garcia",
         "record": "19-6-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/3023804.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+        "country": "USA"
       },
       "fighterB": {
         "name": "Yair Rodriguez",
         "record": "21-5-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/3155420.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/mex.png",
+        "country": "Mexico"
       }
     },
     {
       "id": "espn-ufc-401934435",
       "sport": "UFC",
-      "league": "UFC",
+      "league": "UFC Fight Night",
       "eventTitle": "UFC Fight Night",
       "date": "2027-01-17T01:00Z",
       "timeTba": false,
@@ -233,7 +246,7 @@
       "winner": null,
       "resultMethod": "",
       "resultDetails": "",
-      "weightTitle": "UFC Fight Night • Welterweight",
+      "weightTitle": "UFC Fight Night • Yarim o'rta vazn",
       "venue": "American Airlines Center, Dallas, USA • Paramount+",
       "sourceLabel": "espn.com",
       "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062421/league/ufc",
@@ -241,20 +254,22 @@
       "fighterA": {
         "name": "Roberto Soldić",
         "record": "22-4-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/4274796.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/cro.png",
+        "country": "Croatia"
       },
       "fighterB": {
         "name": "Daniel Rodriguez",
         "record": "20-6-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/4426312.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+        "country": "USA"
       }
     },
     {
       "id": "espn-ufc-401934436",
       "sport": "UFC",
-      "league": "UFC",
+      "league": "UFC Fight Night",
       "eventTitle": "UFC Fight Night",
       "date": "2027-01-17T01:00Z",
       "timeTba": false,
@@ -263,7 +278,7 @@
       "winner": null,
       "resultMethod": "",
       "resultDetails": "",
-      "weightTitle": "UFC Fight Night • Welterweight",
+      "weightTitle": "UFC Fight Night • Yarim o'rta vazn",
       "venue": "American Airlines Center, Dallas, USA • Paramount+",
       "sourceLabel": "espn.com",
       "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062421/league/ufc",
@@ -271,20 +286,22 @@
       "fighterA": {
         "name": "Chidi Njokuani",
         "record": "26-12-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/2959422.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+        "country": "USA"
       },
       "fighterB": {
         "name": "Ignacio Bahamondes",
         "record": "18-7-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/4038116.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/chi.png",
+        "country": "Chile"
       }
     },
     {
       "id": "espn-ufc-401936033",
       "sport": "UFC",
-      "league": "UFC",
+      "league": "UFC Fight Night",
       "eventTitle": "UFC Fight Night",
       "date": "2027-01-17T01:00Z",
       "timeTba": false,
@@ -293,7 +310,7 @@
       "winner": null,
       "resultMethod": "",
       "resultDetails": "",
-      "weightTitle": "UFC Fight Night • Welterweight",
+      "weightTitle": "UFC Fight Night • Yarim o'rta vazn",
       "venue": "American Airlines Center, Dallas, USA • Paramount+",
       "sourceLabel": "espn.com",
       "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062421/league/ufc",
@@ -301,14 +318,16 @@
       "fighterA": {
         "name": "Chris Curtis",
         "record": "32-13-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/2984770.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+        "country": "USA"
       },
       "fighterB": {
         "name": "Geoff Neal",
         "record": "16-8-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/3111997.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+        "country": "USA"
       }
     },
     {
@@ -341,7 +360,7 @@
     {
       "id": "espn-ufc-401934437",
       "sport": "UFC",
-      "league": "UFC",
+      "league": "UFC Fight Night",
       "eventTitle": "UFC Fight Night",
       "date": "2027-01-24T01:00Z",
       "timeTba": false,
@@ -350,7 +369,7 @@
       "winner": null,
       "resultMethod": "",
       "resultDetails": "",
-      "weightTitle": "UFC Fight Night • Welterweight",
+      "weightTitle": "UFC Fight Night • Yarim o'rta vazn",
       "venue": "Meta APEX, Las Vegas, USA • Paramount+",
       "sourceLabel": "espn.com",
       "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062900/league/ufc",
@@ -358,20 +377,22 @@
       "fighterA": {
         "name": "Sean Brady",
         "record": "19-2-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/4295192.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+        "country": "USA"
       },
       "fighterB": {
         "name": "Gabriel Bonfim",
         "record": "20-1-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/4921516.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/bra.png",
+        "country": "Brazil"
       }
     },
     {
       "id": "espn-ufc-401937493",
       "sport": "UFC",
-      "league": "UFC",
+      "league": "UFC Fight Night",
       "eventTitle": "UFC Fight Night",
       "date": "2027-01-24T01:00Z",
       "timeTba": false,
@@ -380,7 +401,7 @@
       "winner": null,
       "resultMethod": "",
       "resultDetails": "",
-      "weightTitle": "UFC Fight Night • Featherweight",
+      "weightTitle": "UFC Fight Night • Yarim yengil vazn",
       "venue": "Meta APEX, Las Vegas, USA • Paramount+",
       "sourceLabel": "espn.com",
       "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062900/league/ufc",
@@ -388,20 +409,22 @@
       "fighterA": {
         "name": "Pat Sabatini",
         "record": "22-5-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/4085967.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+        "country": "USA"
       },
       "fighterB": {
         "name": "Vinicius Oliveira",
         "record": "24-4-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/4884877.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/bra.png",
+        "country": "Brazil"
       }
     },
     {
       "id": "espn-ufc-401937494",
       "sport": "UFC",
-      "league": "UFC",
+      "league": "UFC Fight Night",
       "eventTitle": "UFC Fight Night",
       "date": "2027-01-24T01:00Z",
       "timeTba": false,
@@ -410,7 +433,7 @@
       "winner": null,
       "resultMethod": "",
       "resultDetails": "",
-      "weightTitle": "UFC Fight Night • Welterweight",
+      "weightTitle": "UFC Fight Night • Yarim o'rta vazn",
       "venue": "Meta APEX, Las Vegas, USA • Paramount+",
       "sourceLabel": "espn.com",
       "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062900/league/ufc",
@@ -418,20 +441,22 @@
       "fighterA": {
         "name": "Neil Magny",
         "record": "32-15-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/3001914.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+        "country": "USA"
       },
       "fighterB": {
         "name": "Daniil Donchenko",
         "record": "16-2-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/5289841.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/ukr.png",
+        "country": "Ukraine"
       }
     },
     {
       "id": "espn-ufc-401954268",
       "sport": "UFC",
-      "league": "UFC",
+      "league": "UFC Fight Night",
       "eventTitle": "UFC Fight Night",
       "date": "2027-01-24T01:00Z",
       "timeTba": false,
@@ -440,7 +465,7 @@
       "winner": null,
       "resultMethod": "",
       "resultDetails": "",
-      "weightTitle": "UFC Fight Night • Heavyweight",
+      "weightTitle": "UFC Fight Night • Og'ir vazn",
       "venue": "Meta APEX, Las Vegas, USA • Paramount+",
       "sourceLabel": "espn.com",
       "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062900/league/ufc",
@@ -448,14 +473,16 @@
       "fighterA": {
         "name": "Curtis Blaydes",
         "record": "20-6-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/3922557.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+        "country": "USA"
       },
       "fighterB": {
         "name": "Tyrell Fortune",
         "record": "18-4-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/4065006.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+        "country": "USA"
       }
     },
     {
@@ -476,19 +503,21 @@
         "name": "Daniel Dubois",
         "record": "24-3-0",
         "country": "GB",
-        "flag": "🇬🇧"
+        "flag": "🇬🇧",
+        "photo": "https://r2.thesportsdb.com/images/media/player/cutout/ooajud1703879434.png"
       },
       "fighterB": {
         "name": "Joseph Parker",
         "record": "36-4-0",
         "country": "NZ",
-        "flag": "🇳🇿"
+        "flag": "🇳🇿",
+        "photo": "https://r2.thesportsdb.com/images/media/player/cutout/m3e9ck1703181381.png"
       }
     },
     {
       "id": "espn-ufc-401931631",
       "sport": "UFC",
-      "league": "UFC",
+      "league": "UFC 336",
       "eventTitle": "UFC 336",
       "date": "2027-01-31T01:00Z",
       "timeTba": false,
@@ -497,7 +526,7 @@
       "winner": null,
       "resultMethod": "",
       "resultDetails": "",
-      "weightTitle": "UFC 336 • Flyweight",
+      "weightTitle": "UFC 336 • Eng yengil vazn",
       "venue": "Scotiabank Arena, Toronto, Canada • Paramount+",
       "sourceLabel": "espn.com",
       "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062191/league/ufc",
@@ -505,20 +534,22 @@
       "fighterA": {
         "name": "Manel Kape",
         "record": "23-7-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/4236504.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/por.png",
+        "country": "Portugal"
       },
       "fighterB": {
         "name": "Joshua Van",
         "record": "18-2-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/5120301.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/mya.png",
+        "country": "Myanmar"
       }
     },
     {
       "id": "espn-ufc-401930620",
       "sport": "UFC",
-      "league": "UFC",
+      "league": "UFC 336",
       "eventTitle": "UFC 336",
       "date": "2027-01-31T01:00Z",
       "timeTba": false,
@@ -527,7 +558,7 @@
       "winner": null,
       "resultMethod": "",
       "resultDetails": "",
-      "weightTitle": "UFC 336 • Welterweight",
+      "weightTitle": "UFC 336 • Yarim o'rta vazn",
       "venue": "Scotiabank Arena, Toronto, Canada • Paramount+",
       "sourceLabel": "espn.com",
       "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062191/league/ufc",
@@ -535,20 +566,22 @@
       "fighterA": {
         "name": "Carlos Prates",
         "record": "24-7-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/4294832.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/bra.png",
+        "country": "Brazil"
       },
       "fighterB": {
         "name": "Michael Morales",
         "record": "19-0-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/4869426.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/ecu.png",
+        "country": "Ecuador"
       }
     },
     {
       "id": "espn-ufc-401936458",
       "sport": "UFC",
-      "league": "UFC",
+      "league": "UFC 336",
       "eventTitle": "UFC 336",
       "date": "2027-01-31T01:00Z",
       "timeTba": false,
@@ -557,7 +590,7 @@
       "winner": null,
       "resultMethod": "",
       "resultDetails": "",
-      "weightTitle": "UFC 336 • Heavyweight",
+      "weightTitle": "UFC 336 • Og'ir vazn",
       "venue": "Scotiabank Arena, Toronto, Canada • Paramount+",
       "sourceLabel": "espn.com",
       "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062191/league/ufc",
@@ -565,20 +598,22 @@
       "fighterA": {
         "name": "Gable Steveson",
         "record": "4-1-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/5214652.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+        "country": "USA"
       },
       "fighterB": {
         "name": "Terrance Chatman",
         "record": "5-2-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/5397621.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+        "country": "USA"
       }
     },
     {
       "id": "espn-ufc-401930621",
       "sport": "UFC",
-      "league": "UFC",
+      "league": "UFC 336",
       "eventTitle": "UFC 336",
       "date": "2027-01-31T01:00Z",
       "timeTba": false,
@@ -587,7 +622,7 @@
       "winner": null,
       "resultMethod": "",
       "resultDetails": "",
-      "weightTitle": "UFC 336 • Lightweight",
+      "weightTitle": "UFC 336 • Yengil vazn",
       "venue": "Scotiabank Arena, Toronto, Canada • Paramount+",
       "sourceLabel": "espn.com",
       "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062191/league/ufc",
@@ -595,14 +630,16 @@
       "fighterA": {
         "name": "Michael Johnson",
         "record": "25-20-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/2488476.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+        "country": "USA"
       },
       "fighterB": {
         "name": "Lance Gibson Jr.",
         "record": "10-2-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/4687537.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/can.png",
+        "country": "Canada"
       }
     },
     {
@@ -614,7 +651,7 @@
       "timeTba": false,
       "timeNote": "asosiy karta boshlanishi",
       "status": "scheduled",
-      "weightTitle": "UFC 336 • Flyweight tituli",
+      "weightTitle": "UFC 336 • Eng yengil vazn tituli",
       "venue": "Scotiabank Arena, Toronto • Paramount+",
       "sourceLabel": "ufc.com",
       "sourceUrl": "https://www.ufc.com/events",
@@ -641,7 +678,7 @@
       "timeTba": false,
       "timeNote": "asosiy karta boshlanishi",
       "status": "scheduled",
-      "weightTitle": "UFC 336 • Vaqtinchalik welterweight tituli",
+      "weightTitle": "UFC 336 • Vaqtinchalik yarim o'rta vazn tituli",
       "venue": "Scotiabank Arena, Toronto • Paramount+",
       "sourceLabel": "ufc.com",
       "sourceUrl": "https://www.ufc.com/events",
@@ -662,7 +699,7 @@
     {
       "id": "espn-ufc-401932036",
       "sport": "UFC",
-      "league": "UFC",
+      "league": "UFC Fight Night",
       "eventTitle": "UFC Fight Night",
       "date": "2027-02-06T22:00Z",
       "timeTba": false,
@@ -671,7 +708,7 @@
       "winner": null,
       "resultMethod": "",
       "resultDetails": "",
-      "weightTitle": "UFC Fight Night • Lightweight",
+      "weightTitle": "UFC Fight Night • Yengil vazn",
       "venue": "Afterpay Arena, Sydney, Australia • Paramount+",
       "sourceLabel": "espn.com",
       "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062420/league/ufc",
@@ -679,20 +716,22 @@
       "fighterA": {
         "name": "Benoît Saint Denis",
         "record": "17-4-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/4895362.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
+        "country": "France"
       },
       "fighterB": {
         "name": "Quillan Salkilld",
         "record": "13-1-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/5157667.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/aus.png",
+        "country": "Australia"
       }
     },
     {
       "id": "espn-ufc-401932975",
       "sport": "UFC",
-      "league": "UFC",
+      "league": "UFC Fight Night",
       "eventTitle": "UFC Fight Night",
       "date": "2027-02-06T22:00Z",
       "timeTba": false,
@@ -701,7 +740,7 @@
       "winner": null,
       "resultMethod": "",
       "resultDetails": "",
-      "weightTitle": "UFC Fight Night • Light Heavyweight",
+      "weightTitle": "UFC Fight Night • Yarim og'ir vazn",
       "venue": "Afterpay Arena, Sydney, Australia • Paramount+",
       "sourceLabel": "espn.com",
       "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062420/league/ufc",
@@ -709,20 +748,22 @@
       "fighterA": {
         "name": "Robert Whittaker",
         "record": "28-9-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/3009717.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/aus.png",
+        "country": "Australia"
       },
       "fighterB": {
         "name": "Bogdan Guskov",
         "record": "18-4-1",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/5152109.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/uzb.png",
+        "country": "Uzbekistan"
       }
     },
     {
       "id": "espn-ufc-401933123",
       "sport": "UFC",
-      "league": "UFC",
+      "league": "UFC Fight Night",
       "eventTitle": "UFC Fight Night",
       "date": "2027-02-06T22:00Z",
       "timeTba": false,
@@ -731,7 +772,7 @@
       "winner": null,
       "resultMethod": "",
       "resultDetails": "",
-      "weightTitle": "UFC Fight Night • Featherweight",
+      "weightTitle": "UFC Fight Night • Yarim yengil vazn",
       "venue": "Afterpay Arena, Sydney, Australia • Paramount+",
       "sourceLabel": "espn.com",
       "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062420/league/ufc",
@@ -739,20 +780,22 @@
       "fighterA": {
         "name": "JooSang Yoo",
         "record": "9-2-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/5282139.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/sko.png",
+        "country": "South Korea"
       },
       "fighterB": {
         "name": "Marwan Rahiki",
         "record": "9-1-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/5302274.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/mar.png",
+        "country": "Morocco"
       }
     },
     {
       "id": "espn-ufc-401933122",
       "sport": "UFC",
-      "league": "UFC",
+      "league": "UFC Fight Night",
       "eventTitle": "UFC Fight Night",
       "date": "2027-02-06T22:00Z",
       "timeTba": false,
@@ -761,7 +804,7 @@
       "winner": null,
       "resultMethod": "",
       "resultDetails": "",
-      "weightTitle": "UFC Fight Night • Featherweight",
+      "weightTitle": "UFC Fight Night • Yarim yengil vazn",
       "venue": "Afterpay Arena, Sydney, Australia • Paramount+",
       "sourceLabel": "espn.com",
       "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062420/league/ufc",
@@ -769,20 +812,22 @@
       "fighterA": {
         "name": "Joanderson Brito",
         "record": "20-5-1",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/4422355.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/bra.png",
+        "country": "Brazil"
       },
       "fighterB": {
         "name": "Kaan Ofli",
         "record": "15-4-1",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/5204223.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/aus.png",
+        "country": "Australia"
       }
     },
     {
       "id": "espn-ufc-401934439",
       "sport": "UFC",
-      "league": "UFC",
+      "league": "UFC Fight Night",
       "eventTitle": "UFC Fight Night",
       "date": "2027-02-14T01:00Z",
       "timeTba": false,
@@ -791,7 +836,7 @@
       "winner": null,
       "resultMethod": "",
       "resultDetails": "",
-      "weightTitle": "UFC Fight Night • Middleweight",
+      "weightTitle": "UFC Fight Night • O'rta vazn",
       "venue": "Rocket Arena, Cleveland, USA • Paramount+",
       "sourceLabel": "espn.com",
       "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062901/league/ufc",
@@ -799,20 +844,22 @@
       "fighterA": {
         "name": "Joe Pyfer",
         "record": "16-3-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/4684135.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+        "country": "USA"
       },
       "fighterB": {
         "name": "Bo Nickal",
         "record": "9-1-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/5061870.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+        "country": "USA"
       }
     },
     {
       "id": "espn-ufc-401940407",
       "sport": "UFC",
-      "league": "UFC",
+      "league": "UFC Fight Night",
       "eventTitle": "UFC Fight Night",
       "date": "2027-02-14T01:00Z",
       "timeTba": false,
@@ -821,7 +868,7 @@
       "winner": null,
       "resultMethod": "",
       "resultDetails": "",
-      "weightTitle": "UFC Fight Night • Bantamweight",
+      "weightTitle": "UFC Fight Night • Yengil (bantam) vazn",
       "venue": "Rocket Arena, Cleveland, USA • Paramount+",
       "sourceLabel": "espn.com",
       "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062901/league/ufc",
@@ -829,20 +876,22 @@
       "fighterA": {
         "name": "Cody Garbrandt",
         "record": "15-8-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/3163637.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+        "country": "USA"
       },
       "fighterB": {
         "name": "Carlos Vera",
         "record": "12-4-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/4684059.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/ecu.png",
+        "country": "Ecuador"
       }
     },
     {
       "id": "espn-ufc-401940408",
       "sport": "UFC",
-      "league": "UFC",
+      "league": "UFC Fight Night",
       "eventTitle": "UFC Fight Night",
       "date": "2027-02-14T01:00Z",
       "timeTba": false,
@@ -851,7 +900,7 @@
       "winner": null,
       "resultMethod": "",
       "resultDetails": "",
-      "weightTitle": "UFC Fight Night • Heavyweight",
+      "weightTitle": "UFC Fight Night • Og'ir vazn",
       "venue": "Rocket Arena, Cleveland, USA • Paramount+",
       "sourceLabel": "espn.com",
       "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062901/league/ufc",
@@ -859,20 +908,22 @@
       "fighterA": {
         "name": "Thomas Petersen",
         "record": "12-5-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/4869702.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+        "country": "USA"
       },
       "fighterB": {
         "name": "Jovan Leka",
         "record": "14-2-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/5312090.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/ser.png",
+        "country": "Serbia"
       }
     },
     {
       "id": "espn-ufc-401944368",
       "sport": "UFC",
-      "league": "UFC",
+      "league": "UFC Fight Night",
       "eventTitle": "UFC Fight Night",
       "date": "2027-02-14T01:00Z",
       "timeTba": false,
@@ -881,7 +932,7 @@
       "winner": null,
       "resultMethod": "",
       "resultDetails": "",
-      "weightTitle": "UFC Fight Night • W Flyweight",
+      "weightTitle": "UFC Fight Night • Eng yengil vazn",
       "venue": "Rocket Arena, Cleveland, USA • Paramount+",
       "sourceLabel": "espn.com",
       "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062901/league/ufc",
@@ -889,20 +940,22 @@
       "fighterA": {
         "name": "Wang Cong",
         "record": "10-2-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/4215200.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/chn.png",
+        "country": "China"
       },
       "fighterB": {
         "name": "Manon Fiorot",
         "record": "13-3-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/4608674.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
+        "country": "France"
       }
     },
     {
       "id": "espn-ufc-401934441",
       "sport": "UFC",
-      "league": "UFC",
+      "league": "UFC 337",
       "eventTitle": "UFC 337",
       "date": "2027-02-21T01:00Z",
       "timeTba": false,
@@ -911,7 +964,7 @@
       "winner": null,
       "resultMethod": "",
       "resultDetails": "",
-      "weightTitle": "UFC 337 • Middleweight",
+      "weightTitle": "UFC 337 • O'rta vazn",
       "venue": "Kia Center, Orlando, USA • Paramount+",
       "sourceLabel": "espn.com",
       "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062902/league/ufc",
@@ -919,20 +972,22 @@
       "fighterA": {
         "name": "Sean Strickland",
         "record": "31-7-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/3093653.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+        "country": "USA"
       },
       "fighterB": {
         "name": "Nassourdine Imavov",
         "record": "17-4-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/4690539.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
+        "country": "France"
       }
     },
     {
       "id": "espn-ufc-401942241",
       "sport": "UFC",
-      "league": "UFC",
+      "league": "UFC 337",
       "eventTitle": "UFC 337",
       "date": "2027-02-21T01:00Z",
       "timeTba": false,
@@ -941,7 +996,7 @@
       "winner": null,
       "resultMethod": "",
       "resultDetails": "",
-      "weightTitle": "UFC 337 • Welterweight",
+      "weightTitle": "UFC 337 • Yarim o'rta vazn",
       "venue": "Kia Center, Orlando, USA • Paramount+",
       "sourceLabel": "espn.com",
       "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062902/league/ufc",
@@ -949,20 +1004,22 @@
       "fighterA": {
         "name": "Jorge Masvidal",
         "record": "35-17-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/2500857.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+        "country": "USA"
       },
       "fighterB": {
         "name": "Mike Perry",
         "record": "15-9-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/4038110.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+        "country": "USA"
       }
     },
     {
       "id": "espn-ufc-401944367",
       "sport": "UFC",
-      "league": "UFC",
+      "league": "UFC 337",
       "eventTitle": "UFC 337",
       "date": "2027-02-21T01:00Z",
       "timeTba": false,
@@ -971,7 +1028,7 @@
       "winner": null,
       "resultMethod": "",
       "resultDetails": "",
-      "weightTitle": "UFC 337 • Bantamweight",
+      "weightTitle": "UFC 337 • Yengil (bantam) vazn",
       "venue": "Kia Center, Orlando, USA • Paramount+",
       "sourceLabel": "espn.com",
       "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062902/league/ufc",
@@ -979,20 +1036,22 @@
       "fighterA": {
         "name": "Rob Font",
         "record": "22-10-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/3090451.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/pur.png",
+        "country": "Puerto Rico"
       },
       "fighterB": {
         "name": "Charles Jourdain",
         "record": "18-9-1",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/4421978.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/can.png",
+        "country": "Canada"
       }
     },
     {
       "id": "espn-ufc-401945369",
       "sport": "UFC",
-      "league": "UFC",
+      "league": "UFC 337",
       "eventTitle": "UFC 337",
       "date": "2027-02-21T01:00Z",
       "timeTba": false,
@@ -1001,7 +1060,7 @@
       "winner": null,
       "resultMethod": "",
       "resultDetails": "",
-      "weightTitle": "UFC 337 • Middleweight",
+      "weightTitle": "UFC 337 • O'rta vazn",
       "venue": "Kia Center, Orlando, USA • Paramount+",
       "sourceLabel": "espn.com",
       "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062902/league/ufc",
@@ -1009,20 +1068,22 @@
       "fighterA": {
         "name": "Gregory Rodrigues",
         "record": "20-6-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/4690541.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/bra.png",
+        "country": "Brazil"
       },
       "fighterB": {
         "name": "Caio Borralho",
         "record": "19-2-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/4835137.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/bra.png",
+        "country": "Brazil"
       }
     },
     {
       "id": "espn-ufc-401942199",
       "sport": "UFC",
-      "league": "UFC",
+      "league": "UFC Fight Night",
       "eventTitle": "UFC Fight Night",
       "date": "2027-02-27T22:00Z",
       "timeTba": false,
@@ -1039,20 +1100,22 @@
       "fighterA": {
         "name": "TBA",
         "record": "",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/2431356.png",
+        "flagUrl": "https://www.espn.com/i/teamlogos/countries/500/blank.png",
+        "country": "default"
       },
       "fighterB": {
         "name": "Opponent TBA",
         "record": "",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/4402367.png",
+        "flagUrl": "https://www.espn.com/i/teamlogos/countries/500/blank.png",
+        "country": "default"
       }
     },
     {
       "id": "espn-ufc-401942198",
       "sport": "UFC",
-      "league": "UFC",
+      "league": "UFC Fight Night",
       "eventTitle": "UFC Fight Night",
       "date": "2027-02-28T01:00Z",
       "timeTba": false,
@@ -1061,7 +1124,7 @@
       "winner": null,
       "resultMethod": "",
       "resultDetails": "",
-      "weightTitle": "UFC Fight Night • Lightweight",
+      "weightTitle": "UFC Fight Night • Yengil vazn",
       "venue": "Meta APEX, Las Vegas, USA • Paramount+",
       "sourceLabel": "espn.com",
       "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600063620/league/ufc",
@@ -1069,14 +1132,16 @@
       "fighterA": {
         "name": "Rafael Fiziev",
         "record": "14-5-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/4339488.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/aze.png",
+        "country": "Azerbaijan"
       },
       "fighterB": {
         "name": "Esteban Ribovics",
         "record": "17-3-0",
-        "country": "",
-        "flag": "🥋"
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/5074131.png",
+        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/arg.png",
+        "country": "Argentina"
       }
     }
   ],
