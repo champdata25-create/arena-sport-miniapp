@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-30T18:13:45.667Z",
+    "updatedAt": "2026-12-30T18:20:40.531Z",
     "mode": "live",
     "sources": [
       "ESPN Public API",
@@ -11,8 +11,8 @@
     "counts": {
       "fights": 34,
       "football": 32,
-      "news": 20,
-      "videos": 26
+      "news": 36,
+      "videos": 28
     }
   },
   "fights": [
@@ -170,7 +170,7 @@
       "fighterB": {
         "name": "Cédric Doumbé",
         "record": "",
-        "photo": null,
+        "photo": "https://r2.thesportsdb.com/images/media/player/thumb/cdkp9l1740005998.jpg",
         "country": ""
       }
     },

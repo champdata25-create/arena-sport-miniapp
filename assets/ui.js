@@ -599,8 +599,12 @@ export function renderVideoView(state) {
 }
 
 export function renderNewsView(state) {
-  const filters = ["Hammasi", "UFC", "Boks", "MMA", "Futbol"];
-  const list = state.news.filter((n) => state.newsFilter === "Hammasi" || n.sport === state.newsFilter);
+  const filters = ["Hammasi", "UFC", "Boks", "MMA", "Futbol", "Video"];
+  const list = state.news.filter((n) => {
+    if (state.newsFilter === "Hammasi") return true;
+    if (state.newsFilter === "Video") return n.type === "video";
+    return n.sport === state.newsFilter;
+  });
   const filterHtml = filters
     .map(
       (f) => `<button class="pill-btn ${state.newsFilter === f ? "active" : ""}" type="button" data-news-filter="${f}">${f}</button>`
@@ -617,19 +621,21 @@ export function renderNewsView(state) {
     <div class="cards-stack mt-12">
       ${list.length
         ? list
-            .map(
-              (n) => `
-          <article class="news-card" data-open-news="${escapeHtml(n.id)}">
-            <div class="news-icon-box">
+            .map((n) => {
+              const isVid = n.type === "video";
+              return `
+          <article class="news-card ${isVid ? "is-video-news" : ""}" data-open-news="${escapeHtml(n.id)}">
+            <div class="news-icon-box ${isVid ? "has-vid" : ""}">
               ${n.image
                 ? `<img src="${escapeHtml(n.image)}" alt="" loading="lazy" onerror="this.parentElement.innerHTML='${escapeHtml(ICON_NEWS_SM)}'" />`
                 : sportIconSvg(n.sport)}
+              ${isVid ? `<span class="news-vid-play">${ICON_PLAY}</span>` : ""}
             </div>
             <div class="news-body">
               <div class="news-top-row">
-                <div style="display:flex;align-items:center;gap:6px">
+                <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">
                   <span class="sport-badge ${sportClass(n.sport)}">${escapeHtml(n.sport)}</span>
-                  ${n.lang === "uz" ? `<span class="uz-chip">UZ</span>` : ""}
+                  ${isVid ? `<span class="vid-chip">VIDEO</span>` : `<span class="uz-chip">UZ</span>`}
                 </div>
                 <span class="card-date-text">${escapeHtml(formatRelativeTime(n.date))}</span>
               </div>
@@ -637,8 +643,8 @@ export function renderNewsView(state) {
               ${n.summary ? `<p class="news-summary">${escapeHtml(n.summary)}</p>` : ""}
               <span class="news-source">${escapeHtml(n.source || "ARENA")} &raquo;</span>
             </div>
-          </article>`
-            )
+          </article>`;
+            })
             .join("")
         : `<div class="empty-state"><div class="empty-state-icon">${ICON_NEWS_SM}</div><h3>Yangiliklar topilmadi</h3></div>`}
     </div>
@@ -829,13 +835,13 @@ export function renderNewsDetailSheet(item) {
 }
 
 export function renderVideoPlayerSheet(video) {
-  const embedSrc = video.embedUrl || (video.videoId
-    ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.videoId)}?autoplay=1&rel=0&playsinline=1`
-    : "");
+  const embedSrc = video.videoId
+    ? `https://www.youtube.com/embed/${encodeURIComponent(video.videoId)}?rel=0&modestbranding=1&playsinline=1`
+    : (video.embedUrl || "");
 
   return `
     <div class="sheet-hero-box" style="padding:12px 14px">
-      <span class="sport-badge" style="background:rgba(255,255,255,0.22);color:#fff">${escapeHtml(video.sport)} • ${escapeHtml(video.channel || "ARENA")}</span>
+      <span class="sport-badge" style="background:rgba(255,255,255,0.22);color:#fff">${escapeHtml(video.sport)} • ${escapeHtml(video.channel || video.source || "ARENA")}</span>
       <h2 class="sheet-hero-title" id="sheetTitle" style="font-size:15px;line-height:1.32">${escapeHtml(video.title)}</h2>
       <div class="sheet-hero-sub">${[video.views ? `${video.views} ko'rish` : "", formatRelativeTime(video.date)].filter(Boolean).join(" • ")}</div>
     </div>
@@ -846,11 +852,12 @@ export function renderVideoPlayerSheet(video) {
           src="${escapeHtml(embedSrc)}"
           title="${escapeHtml(video.title)}"
           frameborder="0"
+          referrerpolicy="strict-origin-when-cross-origin"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowfullscreen
-          playsinline
         ></iframe>
-      </div>` : ""}
+      </div>
+      <p class="video-hint">Agar video ichki oynada ochilmasa, pastdagi <strong>YouTube'da ochish</strong> tugmasidan foydalaning.</p>` : ""}
 
     <div class="sheet-actions-row">
       <button class="btn-secondary-pill" type="button" data-share-video="${escapeHtml(video.id)}">
@@ -858,7 +865,7 @@ export function renderVideoPlayerSheet(video) {
       </button>
       ${video.url ? `
         <button class="btn-secondary-pill" type="button" data-external-link="${escapeHtml(video.url)}">
-          <span class="btn-inline-ico">${ICON_GLOBE}</span> YouTube
+          <span class="btn-inline-ico">${ICON_GLOBE}</span> YouTube'da ochish
         </button>` : ""}
     </div>
 

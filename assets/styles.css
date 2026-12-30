@@ -1289,6 +1289,51 @@ a {
   display: block;
 }
 
+.vid-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: var(--danger-bg);
+  color: var(--danger-live);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.news-icon-box.has-vid {
+  position: relative;
+}
+
+.news-vid-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(10, 35, 62, 0.36);
+  color: #fff;
+}
+
+.news-vid-play svg {
+  width: 22px;
+  height: 22px;
+  color: #fff;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+}
+
+.news-card.is-video-news {
+  border-color: #c2dff7;
+  background: linear-gradient(180deg, #f6fbff 0%, #ffffff 100%);
+}
+
+.video-hint {
+  margin: -6px 0 12px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.4;
+}
+
 .news-icon-box svg {
   width: 24px;
   height: 24px;

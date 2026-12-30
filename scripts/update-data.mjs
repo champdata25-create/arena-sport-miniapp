@@ -33,13 +33,31 @@ const SOCCER_LEAGUES = [
 
 const YOUTUBE_FEEDS = [
   { sport: "UFC", channel: "UFC Official", id: "UCvgfXK4nTYKudb0rFR6noLA", tag: "UFC" },
+  { sport: "UFC", channel: "ESPN MMA", id: "UCO4AcsPKEkIqDmbeiZLfd1A", tag: "Sharh" },
   { sport: "Boks", channel: "DAZN Boxing", id: "UCurvRE5fGcdUgCYWgh-BDsg", tag: "Boks" },
-  { sport: "Boks", channel: "Matchroom Boxing", id: "UC7LReVje9aPB4B6XAsXX8WQ", tag: "Sharh" },
-  { sport: "MMA", channel: "ONE Championship", id: "UCiormkBf3jm6mfb7k0yPbKA", tag: "MMA" },
+  { sport: "Boks", channel: "Matchroom Boxing", id: "UC7LReVje9aPB4B6XAsXX8WQ", tag: "Matchroom" },
+  { sport: "MMA", channel: "ONE Championship", id: "UCiormkBf3jm6mfb7k0yPbKA", tag: "ONE" },
   { sport: "MMA", channel: "PFL MMA", id: "UCPrONRG9hO1f-OrxW-WH-xg", tag: "PFL" },
-  { sport: "Futbol", channel: "Premier League", id: "UCG5qGWdu8nIRZqJ_GgDwQ-w", tag: "EPL" },
-  { sport: "Futbol", channel: "La Liga", id: "UCTv-XvfzLX3i4IGWAm4sbmA", tag: "La Liga" },
+  { sport: "Futbol", channel: "CBS Sports Golazo", id: "UCET00YnetHT7tOpu12v8jxg", tag: "Golazo" },
+  { sport: "Futbol", channel: "ESPN FC", id: "UC6c1z7bA__85CIWZ_jpCK-Q", tag: "ESPN FC" },
 ];
+
+const NEWS_RSS_FEEDS = [
+  // Boks (4 global sources)
+  { sport: "Boks", source: "Sky Sports Boxing", url: "https://www.skysports.com/rss/12183" },
+  { sport: "Boks", source: "World Boxing News", url: "https://www.worldboxingnews.net/feed/" },
+  { sport: "Boks", source: "Boxing News 24", url: "https://www.boxingnews24.com/feed/" },
+  { sport: "Boks", source: "The Guardian Boxing", url: "https://www.theguardian.com/sport/boxing/rss" },
+  // MMA / UFC (3 global sources)
+  { sport: "MMA", source: "Bloody Elbow", url: "https://bloodyelbow.com/feed/" },
+  { sport: "MMA", source: "LowKick MMA", url: "https://www.lowkickmma.com/feed/" },
+  { sport: "MMA", source: "Sherdog", url: "https://www.sherdog.com/rss/news.xml" },
+  // Futbol (2 additional global sources besides ESPN API)
+  { sport: "Futbol", source: "BBC Sport Football", url: "https://feeds.bbci.co.uk/sport/football/rss.xml" },
+  { sport: "Futbol", source: "Sky Sports Football", url: "https://www.skysports.com/rss/12040" },
+];
+
+const NEWS_MAX_AGE_MS = 3 * 24 * 60 * 60 * 1000; // Strict 3-day rolling window!
 
 const WEIGHT_MAP = [
   [/women'?s\s+strawweight/i, "Ayollar minimal vazni"],
@@ -672,51 +690,158 @@ async function fetchFullArticleText(selfApiUrl) {
   }
 }
 
-async function fetchNews() {
-  const feeds = [
-    { sport: "UFC", url: "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/news?limit=6", source: "ESPN MMA" },
-    { sport: "Futbol", url: "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/news?limit=6", source: "ESPN Premier League" },
-    { sport: "Futbol", url: "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/news?limit=5", source: "ESPN La Liga" },
-    { sport: "Futbol", url: "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/news?limit=5", source: "ESPN UCL" },
-  ];
-  const items = [];
-  for (const feed of feeds) {
-    try {
-      const data = await fetchJson(feed.url);
-      const articles = Array.isArray(data?.articles) ? data.articles : [];
-      for (const a of articles) {
-        if (!a?.headline) continue;
-        // Skip media-only stubs with no real text
-        const bestImg = (a.images || []).sort((x, y) => (y.width || 0) - (x.width || 0))[0]?.url || null;
-        items.push({
-          id: `news-${feed.sport.toLowerCase()}-${a.dataSourceIdentifier || a.id || Math.random().toString(36).slice(2, 8)}`,
-          sport: feed.sport,
-          title: a.headline,
-          summary: a.description || "",
-          selfApiUrl: a.links?.api?.self?.href || null,
-          date: a.published || new Date().toISOString(),
-          source: feed.source,
-          url: a.links?.web?.href || "https://www.espn.com/",
-          image: bestImg,
-        });
+function unwrapCdata(str = "") {
+  return String(str || "")
+    .replace(/^<!\[CDATA\[([\s\S]*?)\]\]>$/i, "$1")
+    .trim();
+}
+
+function getXmlTag(block = "", tag = "") {
+  const rx = new RegExp(`<${tag}[^>]*>([\\s\\S]*?)<\\/${tag}>`, "i");
+  const m = block.match(rx);
+  return m ? decodeEntities(unwrapCdata(m[1])) : "";
+}
+
+function extractRssImage(block = "") {
+  const mMedia = block.match(/<media:(?:content|thumbnail)[^>]+url=["']([^"']+)["']/i);
+  if (mMedia) return decodeEntities(mMedia[1]);
+  const mEnc = block.match(/<enclosure[^>]+url=["']([^"']+)["'][^>]*type=["']image\//i);
+  if (mEnc) return decodeEntities(mEnc[1]);
+  const mEnc2 = block.match(/<enclosure[^>]+type=["']image\/[^"']*["'][^>]+url=["']([^"']+)["']/i);
+  if (mEnc2) return decodeEntities(mEnc2[1]);
+  const mImg = block.match(/<img[^>]+src=["'](https?:\/\/[^"']+)["']/i);
+  if (mImg) return decodeEntities(mImg[1]);
+  return null;
+}
+
+async function fetchRssNewsFeed(feed) {
+  try {
+    const xml = await fetchText(feed.url, 9000);
+    const blocks = xml.match(/<item[\s>][\s\S]*?<\/item>/gi) || [];
+    const parsed = [];
+    for (const b of blocks.slice(0, 12)) {
+      const title = getXmlTag(b, "title");
+      const link = getXmlTag(b, "link") || b.match(/<link[^>]+href=["']([^"']+)["']/i)?.[1] || "";
+      const pubRaw = getXmlTag(b, "pubDate") || getXmlTag(b, "dc:date") || "";
+      const pubMs = Date.parse(pubRaw);
+      const dateIso = Number.isFinite(pubMs) ? new Date(pubMs).toISOString() : new Date().toISOString();
+      const rawDesc = getXmlTag(b, "content:encoded") || getXmlTag(b, "description") || "";
+      const img = extractRssImage(b);
+      const paras = stripHtmlToParagraphs(rawDesc);
+      const summary = paras[0] || decodeEntities(rawDesc.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
+      if (!title || title.length < 10) continue;
+
+      // Smart UFC tagging inside general MMA feeds so UFC tab stays super rich!
+      let sport = feed.sport;
+      if (feed.sport === "MMA" && /\bufc\b|dana white|octagon/i.test(`${title} ${summary}`)) {
+        sport = "UFC";
       }
-      console.log(`[News] ${feed.source}: fetched ${articles.length} articles`);
-    } catch (err) {
-      console.warn(`[News] ${feed.source} failed: ${err.message}`);
+
+      parsed.push({
+        id: `rss-${sport.toLowerCase()}-${Math.abs(link.split("").reduce((h, c) => ((h * 31 + c.charCodeAt(0)) | 0), 0)).toString(36)}`,
+        sport,
+        title,
+        summary: summary.slice(0, 320),
+        rawBody: paras.slice(0, 4).join("\n\n").slice(0, 1800),
+        date: dateIso,
+        source: feed.source,
+        url: link || "https://t.me/managersport_uzbot",
+        image: img,
+        type: "article",
+      });
     }
+    console.log(`[RSS] ${feed.source}: parsed ${parsed.length} items`);
+    return parsed;
+  } catch (err) {
+    console.warn(`[RSS] ${feed.source} failed: ${err.message}`);
+    return [];
+  }
+}
+
+async function fetchNews(videos = []) {
+  const espnFeeds = [
+    { sport: "UFC", url: "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/news?limit=8", source: "ESPN UFC" },
+    { sport: "Futbol", url: "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/news?limit=8", source: "ESPN Premier League" },
+    { sport: "Futbol", url: "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/news?limit=6", source: "ESPN La Liga" },
+    { sport: "Futbol", url: "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/news?limit=6", source: "ESPN UCL" },
+  ];
+
+  const [espnResults, rssResults] = await Promise.all([
+    Promise.all(
+      espnFeeds.map(async (feed) => {
+        try {
+          const data = await fetchJson(feed.url);
+          const articles = Array.isArray(data?.articles) ? data.articles : [];
+          console.log(`[News] ${feed.source}: fetched ${articles.length} articles`);
+          return articles
+            .filter((a) => a?.headline)
+            .map((a) => {
+              const bestImg = (a.images || []).sort((x, y) => (y.width || 0) - (x.width || 0))[0]?.url || null;
+              return {
+                id: `news-${feed.sport.toLowerCase()}-${a.dataSourceIdentifier || a.id || Math.random().toString(36).slice(2, 8)}`,
+                sport: feed.sport,
+                title: a.headline,
+                summary: a.description || "",
+                selfApiUrl: a.links?.api?.self?.href || null,
+                date: a.published || new Date().toISOString(),
+                source: feed.source,
+                url: a.links?.web?.href || "https://www.espn.com/",
+                image: bestImg,
+                type: "article",
+              };
+            });
+        } catch (err) {
+          console.warn(`[News] ${feed.source} failed: ${err.message}`);
+          return [];
+        }
+      })
+    ),
+    Promise.all(NEWS_RSS_FEEDS.map(fetchRssNewsFeed)),
+  ]);
+
+  const allRaw = [...espnResults.flat(), ...rssResults.flat()];
+
+  // Deduplicate by normalized title prefix
+  const seenTitles = new Set();
+  const uniqueRaw = [];
+  for (const item of allRaw.sort((a, b) => Date.parse(b.date) - Date.parse(a.date))) {
+    const key = normName(item.title).slice(0, 42);
+    if (!key || seenTitles.has(key)) continue;
+    seenTitles.add(key);
+    uniqueRaw.push(item);
   }
 
-  const sorted = items.sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 20);
-  console.log(`[News] Fetching full stories & translating ${sorted.length} articles to Uzbek...`);
+  // Enforce rolling 3-day freshness window per sport (fallback to newest 4 if quiet day)
+  const cutoffMs = Date.now() - NEWS_MAX_AGE_MS;
+  const sportsOrder = ["UFC", "Boks", "MMA", "Futbol"];
+  const selected = [];
 
-  for (let i = 0; i < sorted.length; i += 3) {
-    const batch = sorted.slice(i, i + 3);
+  for (const sp of sportsOrder) {
+    const spAll = uniqueRaw.filter((i) => i.sport === sp);
+    const spFresh = spAll.filter((i) => Date.parse(i.date) >= cutoffMs);
+    const pool = spFresh.length >= 4 ? spFresh : spAll;
+    // Prefer items with images first when tie-breaking freshness
+    const picked = pool.slice(0, 7);
+    console.log(`[News] Selected ${sp}: ${picked.length} (${spFresh.length} within 72h)`);
+    selected.push(...picked);
+  }
+
+  // Sort strictly newest first (oldest automatically rolls off!)
+  selected.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+  const capped = selected.slice(0, 28);
+
+  console.log(`[News] Fetching full stories & translating ${capped.length} articles to Uzbek...`);
+  for (let i = 0; i < capped.length; i += 4) {
+    const batch = capped.slice(i, i + 4);
     await Promise.all(
       batch.map(async (item) => {
         const origTitle = item.title;
         const origSummary = item.summary;
-        const rawParas = await fetchFullArticleText(item.selfApiUrl);
-        const bodySource = rawParas.length > 0 ? rawParas.join("\n\n") : origSummary;
+        let bodySource = item.rawBody || origSummary;
+        if (item.selfApiUrl) {
+          const rawParas = await fetchFullArticleText(item.selfApiUrl);
+          if (rawParas.length > 0) bodySource = rawParas.join("\n\n");
+        }
         const [uzTitle, uzSummary, uzBody] = await Promise.all([
           translateToUz(origTitle),
           origSummary ? translateToUz(origSummary) : Promise.resolve(""),
@@ -730,10 +855,36 @@ async function fetchNews() {
           .filter(Boolean);
         item.lang = uzTitle !== origTitle ? "uz" : "en";
         delete item.selfApiUrl;
+        delete item.rawBody;
       })
     );
   }
-  return sorted;
+
+  // Mix 2 newest video-news items per sport right into the news feed (like a lively TG channel!)
+  const videoNewsItems = [];
+  for (const sp of sportsOrder) {
+    const spVids = videos.filter((v) => v.sport === sp).slice(0, 2);
+    for (const v of spVids) {
+      videoNewsItems.push({
+        id: `vnews-${v.videoId}`,
+        sport: v.sport,
+        type: "video",
+        videoId: v.videoId,
+        embedUrl: v.embedUrl,
+        title: v.title,
+        summary: `${v.channel} kanalidan yangi video sharh. Videoni shu yerning o'zida tomosha qiling!`,
+        date: v.date,
+        source: `${v.channel} • Video`,
+        url: v.url,
+        image: v.thumbnail,
+        views: v.views,
+        lang: "uz",
+      });
+    }
+  }
+
+  const combined = [...capped, ...videoNewsItems].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+  return combined.slice(0, 36);
 }
 
 function formatViewsUz(count) {
@@ -767,7 +918,7 @@ async function fetchVideos() {
           date: published,
           views: formatViewsUz(viewsRaw),
           thumbnail: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
-          embedUrl: `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1`,
+          embedUrl: `https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1&playsinline=1`,
           url: `https://www.youtube.com/watch?v=${videoId}`,
           tag: feed.tag,
         });
@@ -846,15 +997,16 @@ async function main() {
     football: [],
   });
 
-  const [football, ufc, pfl, boxing, enrichedManual, news, videos] = await Promise.all([
+  // Fetch videos first so newest video-news can be mixed into the news feed!
+  const [football, ufc, pfl, boxing, enrichedManual, videos] = await Promise.all([
     fetchFootball(),
     fetchEspnMma("ufc", "UFC", "UFC"),
     fetchEspnMma("pfl", "MMA", "PFL"),
     fetchTheSportsDbBoxing(),
     enrichManualFights(manual.fights || []),
-    fetchNews(),
     fetchVideos(),
   ]);
+  const news = await fetchNews(videos);
 
   const fetchedFights = [...ufc, ...pfl, ...boxing];
   const anyLive = football.length > 0 || fetchedFights.length > 0;
