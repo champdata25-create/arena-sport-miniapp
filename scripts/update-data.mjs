@@ -310,27 +310,59 @@ async function readJsonSafe(filePath, fallback) {
 }
 
 const playerPhotoCache = new Map();
-async function lookupBoxerPhoto(name = "") {
+async function lookupFighterPhoto(name = "", sport = "") {
   const clean = String(name || "").trim();
   if (!clean) return null;
-  if (playerPhotoCache.has(clean)) return playerPhotoCache.get(clean);
+  const key = `${sport.toLowerCase()}:${clean.toLowerCase()}`;
+  if (playerPhotoCache.has(key)) return playerPhotoCache.get(key);
 
-  try {
-    const q = encodeURIComponent(clean);
-    const data = await fetchJson(`https://www.thesportsdb.com/api/v1/json/123/searchplayers.php?p=${q}`, 7000);
-    const players = Array.isArray(data?.player) ? data.player : [];
-    const targetLast = normName(clean).split(/\s+/).pop() || "";
-    const match =
-      players.find((p) => /box|fight|mma/i.test(p.strSport || "") && normName(p.strPlayer).includes(targetLast)) ||
-      players.find((p) => normName(p.strPlayer) === normName(clean)) ||
-      players[0];
-    const photo = match?.strCutout || match?.strThumb || null;
-    playerPhotoCache.set(clean, photo);
-    return photo;
-  } catch {
-    playerPhotoCache.set(clean, null);
-    return null;
+  let photo = null;
+
+  // 1. For UFC / MMA, ESPN athlete search returns ultra-sharp transparent headshots
+  if (/ufc|mma/i.test(sport)) {
+    try {
+      const es = await fetchJson(
+        `https://site.web.api.espn.com/apis/search/v2?query=${encodeURIComponent(clean)}&limit=4&type=player`,
+        7000
+      );
+      const targetLast = normName(clean).split(/\s+/).pop() || "";
+      const item = (es?.results?.[0]?.contents || []).find(
+        (c) => /mma|ufc/i.test(c.sport || c.league || "") && normName(c.displayName || "").includes(targetLast)
+      );
+      if (item?.image?.default) {
+        photo = item.image.default;
+      } else if (item?.uid) {
+        const aId = item.uid.match(/a:(\d+)/)?.[1];
+        if (aId) photo = `https://a.espncdn.com/i/headshots/mma/players/full/${aId}.png`;
+      }
+    } catch {
+      // fall through to TheSportsDB
+    }
   }
+
+  // 2. TheSportsDB cutout/thumb (great for Boxing & MMA fallback)
+  if (!photo) {
+    try {
+      const q = encodeURIComponent(clean);
+      const data = await fetchJson(`https://www.thesportsdb.com/api/v1/json/123/searchplayers.php?p=${q}`, 7000);
+      const players = Array.isArray(data?.player) ? data.player : [];
+      const targetLast = normName(clean).split(/\s+/).pop() || "";
+      const match =
+        players.find((p) => /box|fight|mma|ufc/i.test(p.strSport || "") && normName(p.strPlayer).includes(targetLast)) ||
+        players.find((p) => normName(p.strPlayer) === normName(clean)) ||
+        players[0];
+      photo = match?.strCutout || match?.strThumb || null;
+    } catch {
+      photo = null;
+    }
+  }
+
+  playerPhotoCache.set(key, photo);
+  return photo;
+}
+
+async function lookupBoxerPhoto(name = "") {
+  return lookupFighterPhoto(name, "Boks");
 }
 
 function parseFootballStatus(comp, eventDateIso) {
@@ -617,14 +649,12 @@ async function enrichManualFights(manualFights = []) {
     if (!copy.league || copy.league === "UFC") {
       copy.league = cleanLeagueFromEvent(copy.eventTitle, copy.sport);
     }
-    if (copy.sport === "Boks") {
-      const [pA, pB] = await Promise.all([
-        copy.fighterA?.photo ? Promise.resolve(copy.fighterA.photo) : lookupBoxerPhoto(copy.fighterA?.name),
-        copy.fighterB?.photo ? Promise.resolve(copy.fighterB.photo) : lookupBoxerPhoto(copy.fighterB?.name),
-      ]);
-      if (pA && copy.fighterA) copy.fighterA.photo = pA;
-      if (pB && copy.fighterB) copy.fighterB.photo = pB;
-    }
+    const [pA, pB] = await Promise.all([
+      copy.fighterA?.photo ? Promise.resolve(copy.fighterA.photo) : lookupFighterPhoto(copy.fighterA?.name, copy.sport),
+      copy.fighterB?.photo ? Promise.resolve(copy.fighterB.photo) : lookupFighterPhoto(copy.fighterB?.name, copy.sport),
+    ]);
+    if (pA && copy.fighterA) copy.fighterA.photo = pA;
+    if (pB && copy.fighterB) copy.fighterB.photo = pB;
     out.push(copy);
   }
   return out;
@@ -772,6 +802,28 @@ async function fetchVideos() {
   return balanced;
 }
 
+function deduplicateFights(list = []) {
+  const seen = new Map();
+  for (const f of list) {
+    const names = [normName(f.fighterA?.name), normName(f.fighterB?.name)].sort().join("|");
+    const dayKey = String(f.date || "").slice(0, 10);
+    const pairKey = `${names}:${dayKey}`;
+    if (!seen.has(pairKey)) {
+      seen.set(pairKey, f);
+    } else {
+      const existing = seen.get(pairKey);
+      // Keep richer entry (prefer one with title/photos/records)
+      const score = (x) =>
+        (x.fighterA?.photo ? 2 : 0) +
+        (x.fighterB?.photo ? 2 : 0) +
+        (x.fighterA?.record ? 1 : 0) +
+        (/titul/i.test(x.weightTitle || "") ? 3 : 0);
+      if (score(f) > score(existing)) seen.set(pairKey, f);
+    }
+  }
+  return Array.from(seen.values());
+}
+
 function mergeById(primary, secondary) {
   const map = new Map();
   for (const item of secondary) {
@@ -807,7 +859,7 @@ async function main() {
   const fetchedFights = [...ufc, ...pfl, ...boxing];
   const anyLive = football.length > 0 || fetchedFights.length > 0;
 
-  const mergedFights = (
+  const mergedFights = deduplicateFights(
     fetchedFights.length > 0
       ? mergeById(fetchedFights, enrichedManual)
       : mergeById(enrichedManual, existingEvents.fights || [])

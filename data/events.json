@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-30T18:07:22.911Z",
+    "updatedAt": "2026-12-30T18:13:45.667Z",
     "mode": "live",
     "sources": [
       "ESPN Public API",
@@ -9,7 +9,7 @@
       "ARENA Curated"
     ],
     "counts": {
-      "fights": 36,
+      "fights": 34,
       "football": 32,
       "news": 20,
       "videos": 26
@@ -170,7 +170,7 @@
       "fighterB": {
         "name": "Cédric Doumbé",
         "record": "",
-        "photo": "https://r2.thesportsdb.com/images/media/player/thumb/cdkp9l1740005998.jpg",
+        "photo": null,
         "country": ""
       }
     },
@@ -515,70 +515,6 @@
       }
     },
     {
-      "id": "espn-ufc-401931631",
-      "sport": "UFC",
-      "league": "UFC 336",
-      "eventTitle": "UFC 336",
-      "date": "2027-01-31T01:00Z",
-      "timeTba": false,
-      "timeNote": "asosiy karta boshlanishi",
-      "status": "scheduled",
-      "winner": null,
-      "resultMethod": "",
-      "resultDetails": "",
-      "weightTitle": "UFC 336 • Eng yengil vazn",
-      "venue": "Scotiabank Arena, Toronto, Canada • Paramount+",
-      "sourceLabel": "espn.com",
-      "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062191/league/ufc",
-      "featured": true,
-      "fighterA": {
-        "name": "Manel Kape",
-        "record": "23-7-0",
-        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/4236504.png",
-        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/por.png",
-        "country": "Portugal"
-      },
-      "fighterB": {
-        "name": "Joshua Van",
-        "record": "18-2-0",
-        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/5120301.png",
-        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/mya.png",
-        "country": "Myanmar"
-      }
-    },
-    {
-      "id": "espn-ufc-401930620",
-      "sport": "UFC",
-      "league": "UFC 336",
-      "eventTitle": "UFC 336",
-      "date": "2027-01-31T01:00Z",
-      "timeTba": false,
-      "timeNote": "asosiy karta boshlanishi",
-      "status": "scheduled",
-      "winner": null,
-      "resultMethod": "",
-      "resultDetails": "",
-      "weightTitle": "UFC 336 • Yarim o'rta vazn",
-      "venue": "Scotiabank Arena, Toronto, Canada • Paramount+",
-      "sourceLabel": "espn.com",
-      "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062191/league/ufc",
-      "featured": false,
-      "fighterA": {
-        "name": "Carlos Prates",
-        "record": "24-7-0",
-        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/4294832.png",
-        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/bra.png",
-        "country": "Brazil"
-      },
-      "fighterB": {
-        "name": "Michael Morales",
-        "record": "19-0-0",
-        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/4869426.png",
-        "flagUrl": "https://a.espncdn.com/i/teamlogos/countries/500/ecu.png",
-        "country": "Ecuador"
-      }
-    },
-    {
       "id": "espn-ufc-401936458",
       "sport": "UFC",
       "league": "UFC 336",
@@ -660,13 +596,15 @@
         "name": "Joshua Van",
         "record": "18-2-0",
         "country": "MM",
-        "flag": "🇲🇲"
+        "flag": "🇲🇲",
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/5120301.png"
       },
       "fighterB": {
         "name": "Manel Kape",
         "record": "23-7-0",
         "country": "PT",
-        "flag": "🇵🇹"
+        "flag": "🇵🇹",
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/4236504.png"
       }
     },
     {
@@ -687,13 +625,15 @@
         "name": "Carlos Prates",
         "record": "24-7-0",
         "country": "BR",
-        "flag": "🇧🇷"
+        "flag": "🇧🇷",
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/4294832.png"
       },
       "fighterB": {
         "name": "Michael Morales",
         "record": "19-0-0",
         "country": "EC",
-        "flag": "🇪🇨"
+        "flag": "🇪🇨",
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/4869426.png"
       }
     },
     {

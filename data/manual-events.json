@@ -18,7 +18,8 @@
         "name": "Amanda Serrano",
         "record": "50-4-1",
         "country": "PR",
-        "flag": "🇵🇷"
+        "flag": "🇵🇷",
+        "photo": "https://r2.thesportsdb.com/images/media/player/cutout/l3x3ay1767691711.png"
       },
       "fighterB": {
         "name": "Skye Falzon",
@@ -72,13 +73,15 @@
         "name": "Daniel Dubois",
         "record": "24-3-0",
         "country": "GB",
-        "flag": "🇬🇧"
+        "flag": "🇬🇧",
+        "photo": "https://r2.thesportsdb.com/images/media/player/cutout/ooajud1703879434.png"
       },
       "fighterB": {
         "name": "Joseph Parker",
         "record": "36-4-0",
         "country": "NZ",
-        "flag": "🇳🇿"
+        "flag": "🇳🇿",
+        "photo": "https://r2.thesportsdb.com/images/media/player/cutout/m3e9ck1703181381.png"
       }
     },
     {
@@ -99,13 +102,15 @@
         "name": "Joshua Van",
         "record": "18-2-0",
         "country": "MM",
-        "flag": "🇲🇲"
+        "flag": "🇲🇲",
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/5120301.png"
       },
       "fighterB": {
         "name": "Manel Kape",
         "record": "23-7-0",
         "country": "PT",
-        "flag": "🇵🇹"
+        "flag": "🇵🇹",
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/4236504.png"
       }
     },
     {
@@ -126,13 +131,15 @@
         "name": "Carlos Prates",
         "record": "24-7-0",
         "country": "BR",
-        "flag": "🇧🇷"
+        "flag": "🇧🇷",
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/4294832.png"
       },
       "fighterB": {
         "name": "Michael Morales",
         "record": "19-0-0",
         "country": "EC",
-        "flag": "🇪🇨"
+        "flag": "🇪🇨",
+        "photo": "https://a.espncdn.com/i/headshots/mma/players/full/4869426.png"
       }
     }
   ],
