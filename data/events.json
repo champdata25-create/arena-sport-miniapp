@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-30T18:52:43.023Z",
+    "updatedAt": "2026-12-30T22:41:33.636Z",
     "mode": "live",
     "sources": [
       "ESPN Public API",
@@ -12,7 +12,7 @@
       "fights": 34,
       "football": 32,
       "news": 76,
-      "videos": 74
+      "videos": 78
     }
   },
   "fights": [
@@ -155,7 +155,7 @@
       "status": "finished",
       "winner": "B",
       "resultMethod": "KO • 6-raund",
-      "resultDetails": "Dubaydagi Coca-Cola Arenada Sedrik Dumbe Jeyk Polni oltinchi raundda nokaut bilan mag'lub etdi. GLORY kikboksing bo'yicha sobiq jahon chempioni kreyser vazn toifasidagi bahsni kuchli chap kanca bilan yakunlab, Polga ketma-ket ikkinchi mag'lubiyatini taqdim etdi. Asosiy bahsda Chantelle Kameron Mikaela Mayer ustidan bir ovozdan g'alaba qozonib, supero'rta vazn toifasida jahon chempioni unvonini saqlab qoldi, Alister Overeem esa beshinchi raundda Errol Zimmermanni nokautga uchratdi.",
+      "resultDetails": "Cédric Doumbé defeated Jake Paul by sixth-round knockout at Coca-Cola Arena in Dubai. The former GLORY kickboxing world champion ended the cruiserweight contest with a powerful left hook, handing Paul his second consecutive defeat. In the co-main event, Chantelle Cameron retained her unified super welterweight world titles with a unanimous decision victory over Mikaela Mayer, while Alistair Overeem knocked out Errol Zimmerman in the fifth round.",
       "weightTitle": "Professional boks jangi",
       "venue": "Coca-Cola Arena, Dubai, United Arab Emirates",
       "sourceLabel": "thesportsdb.com",
@@ -1179,8 +1179,8 @@
       "league": "Premier League",
       "leagueCode": "eng.1",
       "date": "2026-12-30T19:30Z",
-      "status": "scheduled",
-      "statusText": "",
+      "status": "finished",
+      "statusText": "Tugadi",
       "venue": "Coventry Building Society Arena, Coventry",
       "sourceUrl": "https://www.espn.com/soccer/match/_/gameId/401878730/brentford-coventry-city",
       "home": {
@@ -1188,25 +1188,31 @@
         "short": "CO",
         "color": "#87cced",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
-        "score": null
+        "score": 1
       },
       "away": {
         "name": "Brentford",
         "short": "BR",
         "color": "#f42727",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
-        "score": null
+        "score": 3
       },
-      "scorersHome": [],
-      "scorersAway": []
+      "scorersHome": [
+        "J. Rudoni 27'"
+      ],
+      "scorersAway": [
+        "J. Anthony 5'",
+        "I. Thiago 45' (P)",
+        "F. Carvalho 87'"
+      ]
     },
     {
       "id": "espn-eng.1-401879193",
       "league": "Premier League",
       "leagueCode": "eng.1",
       "date": "2026-12-30T19:30Z",
-      "status": "scheduled",
-      "statusText": "",
+      "status": "finished",
+      "statusText": "Tugadi",
       "venue": "Selhurst Park, London",
       "sourceUrl": "https://www.espn.com/soccer/match/_/gameId/401879193/afc-bournemouth-crystal-palace",
       "home": {
@@ -1214,25 +1220,28 @@
         "short": "CR",
         "color": "#0202fb",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
-        "score": null
+        "score": 0
       },
       "away": {
         "name": "Bournemouth",
         "short": "BO",
         "color": "#f42727",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
-        "score": null
+        "score": 2
       },
       "scorersHome": [],
-      "scorersAway": []
+      "scorersAway": [
+        "D. Brooks 72'",
+        "J. Kluivert 90'+2' (P)"
+      ]
     },
     {
       "id": "espn-eng.1-401879191",
       "league": "Premier League",
       "leagueCode": "eng.1",
       "date": "2026-12-30T19:30Z",
-      "status": "scheduled",
-      "statusText": "",
+      "status": "finished",
+      "statusText": "Tugadi",
       "venue": "Craven Cottage, London",
       "sourceUrl": "https://www.espn.com/soccer/match/_/gameId/401879191/arsenal-fulham",
       "home": {
@@ -1240,25 +1249,30 @@
         "short": "FU",
         "color": "#ffffff",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
-        "score": null
+        "score": 1
       },
       "away": {
         "name": "Arsenal",
         "short": "AR",
         "color": "#e20520",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
-        "score": null
+        "score": 2
       },
-      "scorersHome": [],
-      "scorersAway": []
+      "scorersHome": [
+        "C. Bassey 12'"
+      ],
+      "scorersAway": [
+        "P. Hincapié 20'",
+        "C. Tzolis 41'"
+      ]
     },
     {
       "id": "espn-eng.1-401879188",
       "league": "Premier League",
       "leagueCode": "eng.1",
       "date": "2026-12-30T19:30Z",
-      "status": "scheduled",
-      "statusText": "",
+      "status": "finished",
+      "statusText": "Tugadi",
       "venue": "Old Trafford, Manchester",
       "sourceUrl": "https://www.espn.com/soccer/match/_/gameId/401879188/sunderland-manchester-united",
       "home": {
@@ -1266,16 +1280,19 @@
         "short": "MA",
         "color": "#da020e",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
-        "score": null
+        "score": 2
       },
       "away": {
         "name": "Sunderland",
         "short": "SU",
         "color": "#EB172B",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
-        "score": null
+        "score": 0
       },
-      "scorersHome": [],
+      "scorersHome": [
+        "M. Rashford 2'",
+        "B. Fernandes 67'"
+      ],
       "scorersAway": []
     },
     {
@@ -1283,8 +1300,8 @@
       "league": "Premier League",
       "leagueCode": "eng.1",
       "date": "2026-12-30T19:30Z",
-      "status": "scheduled",
-      "statusText": "",
+      "status": "finished",
+      "statusText": "Tugadi",
       "venue": "St. James' Park, Newcastle-upon-Tyne",
       "sourceUrl": "https://www.espn.com/soccer/match/_/gameId/401879187/nottingham-forest-newcastle-united",
       "home": {
@@ -1292,69 +1309,87 @@
         "short": "NE",
         "color": "#000000",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
-        "score": null
+        "score": 2
       },
       "away": {
         "name": "Nottm Forest",
         "short": "NF",
         "color": "#c8102e",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png",
-        "score": null
+        "score": 2
       },
-      "scorersHome": [],
-      "scorersAway": []
+      "scorersHome": [
+        "H. Barnes 10'",
+        "H. Barnes 20'"
+      ],
+      "scorersAway": [
+        "L. Delap 49'",
+        "M. Gibbs-White 62'"
+      ]
     },
     {
       "id": "espn-eng.1-401879194",
       "league": "Premier League",
       "leagueCode": "eng.1",
       "date": "2026-12-30T20:15Z",
-      "status": "scheduled",
-      "statusText": "",
+      "status": "live",
+      "statusText": "Jonli • 81'",
       "venue": "Villa Park, Birmingham",
-      "sourceUrl": "https://www.espn.com/soccer/match/_/gameId/401879194/liverpool-aston-villa",
+      "sourceUrl": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
       "home": {
         "name": "Aston Villa",
         "short": "AV",
         "color": "#660e36",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
-        "score": null
+        "score": 2
       },
       "away": {
         "name": "Liverpool",
         "short": "LI",
         "color": "#d11317",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
-        "score": null
+        "score": 3
       },
-      "scorersHome": [],
-      "scorersAway": []
+      "scorersHome": [
+        "P. Torres 21'",
+        "J. McGinn 26' (P)"
+      ],
+      "scorersAway": [
+        "T. Nyoni 45'+8'",
+        "A. Mac Allister 62'",
+        "F. Chiesa 71'"
+      ]
     },
     {
       "id": "espn-eng.1-401879189",
       "league": "Premier League",
       "leagueCode": "eng.1",
       "date": "2026-12-30T20:15Z",
-      "status": "scheduled",
-      "statusText": "",
+      "status": "live",
+      "statusText": "Jonli • 89'",
       "venue": "Portman Road, Ipswich",
-      "sourceUrl": "https://www.espn.com/soccer/match/_/gameId/401879189/chelsea-ipswich-town",
+      "sourceUrl": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
       "home": {
         "name": "Ipswich",
         "short": "IP",
         "color": "#0000fa",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
-        "score": null
+        "score": 0
       },
       "away": {
         "name": "Chelsea",
         "short": "CH",
         "color": "#144992",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
-        "score": null
+        "score": 4
       },
       "scorersHome": [],
-      "scorersAway": []
+      "scorersAway": [
+        "M. Caicedo 37'",
+        "M. Caicedo 50'",
+        "M. Rogers 78'",
+        "João Pedro 83'"
+      ]
     },
     {
       "id": "espn-eng.1-401879182",
