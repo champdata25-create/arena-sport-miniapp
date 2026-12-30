@@ -342,7 +342,7 @@ export function renderHomeView(state) {
 
       <div class="hero-headline-row">
         <div>
-          <div class="hero-brand-kicker"><span class="hero-live-dot"></span> ARENA SPORT • 24/7</div>
+          <div class="hero-brand-kicker"><span class="hero-live-dot"></span> SPORT ARENA • 24/7</div>
           <h1 class="hero-title">${state.homeSport === "Futbol" ? "Futbol Markazi" : state.homeSport === "Hammasi" ? "Yaqin Voqealar" : `${escapeHtml(state.homeSport)} Arenasi`}</h1>
           <p class="hero-subtitle">${escapeHtml(syncLabel)}</p>
         </div>
@@ -418,7 +418,7 @@ function renderSubHeader({ title, meta, refreshing, searchValue, searchPlacehold
   return `
     <header class="page-header">
       <div class="brand-bar">
-        <div class="brand-wordmark"><span class="brand-dot"></span>ARENA</div>
+        <div class="brand-wordmark"><span class="brand-dot"></span>SPORT ARENA</div>
         <div class="header-right-actions">
           <span class="sync-meta-pill">
             <span class="sync-dot ${meta?.mode === "live" ? "" : "seed"}"></span>

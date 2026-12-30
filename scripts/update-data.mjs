@@ -32,14 +32,26 @@ const SOCCER_LEAGUES = [
 ];
 
 const YOUTUBE_FEEDS = [
+  // UFC (4 official channels)
   { sport: "UFC", channel: "UFC Official", id: "UCvgfXK4nTYKudb0rFR6noLA", tag: "UFC" },
-  { sport: "UFC", channel: "ESPN MMA", id: "UCO4AcsPKEkIqDmbeiZLfd1A", tag: "Sharh" },
-  { sport: "Boks", channel: "DAZN Boxing", id: "UCurvRE5fGcdUgCYWgh-BDsg", tag: "Boks" },
+  { sport: "UFC", channel: "ESPN MMA", id: "UCO4AcsPKEkIqDmbeiZLfd1A", tag: "ESPN" },
+  { sport: "UFC", channel: "MMA Fighting", id: "UC4f1JueVgo5t9HSmobCRPug", tag: "Intervyu" },
+  { sport: "UFC", channel: "Submission Radio", id: "UCNrEHIf8QmKK-cAag4YxIXQ", tag: "Sharh" },
+  // Boks (4 official promoters & broadcasters)
+  { sport: "Boks", channel: "DAZN Boxing", id: "UCurvRE5fGcdUgCYWgh-BDsg", tag: "DAZN" },
   { sport: "Boks", channel: "Matchroom Boxing", id: "UC7LReVje9aPB4B6XAsXX8WQ", tag: "Matchroom" },
+  { sport: "Boks", channel: "Top Rank Boxing", id: "UCbzRzJNHx7ZLlJML9BjZQVQ", tag: "Top Rank" },
+  { sport: "Boks", channel: "Queensberry", id: "UCP3MOjimNiqqkhBcuXzO0RA", tag: "Queensberry" },
+  // MMA (2 global promotions)
   { sport: "MMA", channel: "ONE Championship", id: "UCiormkBf3jm6mfb7k0yPbKA", tag: "ONE" },
   { sport: "MMA", channel: "PFL MMA", id: "UCPrONRG9hO1f-OrxW-WH-xg", tag: "PFL" },
+  // Futbol (6 top global football channels — exciting highlights, analysis & transfer buzz)
   { sport: "Futbol", channel: "CBS Sports Golazo", id: "UCET00YnetHT7tOpu12v8jxg", tag: "Golazo" },
   { sport: "Futbol", channel: "ESPN FC", id: "UC6c1z7bA__85CIWZ_jpCK-Q", tag: "ESPN FC" },
+  { sport: "Futbol", channel: "TNT Sports Football", id: "UC4i_9WvfPRTuRWEaWyfKuFw", tag: "TNT" },
+  { sport: "Futbol", channel: "Sky Sports Football", id: "UCZ7wY7MRDSygp63HIEfdQZA", tag: "Sky" },
+  { sport: "Futbol", channel: "Serie A", id: "UCBJeMCIeLQos7wacox4hmLQ", tag: "Serie A" },
+  { sport: "Futbol", channel: "The Athletic FC", id: "UC6ZMmQaL9wZYo4iLw8n8xiA", tag: "Taktika" },
 ];
 
 const NEWS_RSS_FEEDS = [
@@ -47,14 +59,20 @@ const NEWS_RSS_FEEDS = [
   { sport: "Boks", source: "Sky Sports Boxing", url: "https://www.skysports.com/rss/12183" },
   { sport: "Boks", source: "World Boxing News", url: "https://www.worldboxingnews.net/feed/" },
   { sport: "Boks", source: "Boxing News 24", url: "https://www.boxingnews24.com/feed/" },
-  { sport: "Boks", source: "The Guardian Boxing", url: "https://www.theguardian.com/sport/boxing/rss" },
-  // MMA / UFC (3 global sources)
+  { sport: "Boks", source: "Boxing Insider", url: "https://boxinginsider.com/feed/" },
+  // MMA / UFC (4 global sources)
   { sport: "MMA", source: "Bloody Elbow", url: "https://bloodyelbow.com/feed/" },
   { sport: "MMA", source: "LowKick MMA", url: "https://www.lowkickmma.com/feed/" },
   { sport: "MMA", source: "Sherdog", url: "https://www.sherdog.com/rss/news.xml" },
-  // Futbol (2 additional global sources besides ESPN API)
+  { sport: "MMA", source: "Cageside Press", url: "https://cagesidepress.com/feed/" },
+  // Futbol (7 top global football news sources!)
   { sport: "Futbol", source: "BBC Sport Football", url: "https://feeds.bbci.co.uk/sport/football/rss.xml" },
   { sport: "Futbol", source: "Sky Sports Football", url: "https://www.skysports.com/rss/12040" },
+  { sport: "Futbol", source: "FourFourTwo", url: "https://www.fourfourtwo.com/feeds/all" },
+  { sport: "Futbol", source: "Football365", url: "https://www.football365.com/feed" },
+  { sport: "Futbol", source: "TEAMtalk", url: "https://www.teamtalk.com/feed" },
+  { sport: "Futbol", source: "90min", url: "https://www.90min.com/posts.rss" },
+  { sport: "Futbol", source: "CaughtOffside", url: "https://www.caughtoffside.com/feed/" },
 ];
 
 const NEWS_MAX_AGE_MS = 3 * 24 * 60 * 60 * 1000; // Strict 3-day rolling window!
@@ -760,9 +778,11 @@ async function fetchRssNewsFeed(feed) {
 
 async function fetchNews(videos = []) {
   const espnFeeds = [
-    { sport: "UFC", url: "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/news?limit=8", source: "ESPN UFC" },
-    { sport: "Futbol", url: "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/news?limit=8", source: "ESPN Premier League" },
-    { sport: "Futbol", url: "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/news?limit=6", source: "ESPN La Liga" },
+    { sport: "UFC", url: "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/news?limit=10", source: "ESPN UFC" },
+    { sport: "Futbol", url: "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/news?limit=10", source: "ESPN Premier League" },
+    { sport: "Futbol", url: "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/news?limit=8", source: "ESPN La Liga" },
+    { sport: "Futbol", url: "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/news?limit=8", source: "ESPN Serie A" },
+    { sport: "Futbol", url: "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/news?limit=8", source: "ESPN Bundesliga" },
     { sport: "Futbol", url: "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/news?limit=6", source: "ESPN UCL" },
   ];
 
@@ -811,28 +831,32 @@ async function fetchNews(videos = []) {
     uniqueRaw.push(item);
   }
 
-  // Enforce rolling 3-day freshness window per sport (fallback to newest 4 if quiet day)
+  // Enforce rolling 3-day freshness window per sport (fallback to newest if quiet day)
   const cutoffMs = Date.now() - NEWS_MAX_AGE_MS;
-  const sportsOrder = ["UFC", "Boks", "MMA", "Futbol"];
+  const sportsLimits = { Futbol: 20, UFC: 12, Boks: 12, MMA: 10 };
+  const sportsOrder = ["Futbol", "UFC", "Boks", "MMA"];
   const selected = [];
 
   for (const sp of sportsOrder) {
     const spAll = uniqueRaw.filter((i) => i.sport === sp);
     const spFresh = spAll.filter((i) => Date.parse(i.date) >= cutoffMs);
-    const pool = spFresh.length >= 4 ? spFresh : spAll;
-    // Prefer items with images first when tie-breaking freshness
-    const picked = pool.slice(0, 7);
-    console.log(`[News] Selected ${sp}: ${picked.length} (${spFresh.length} within 72h)`);
+    const pool = spFresh.length >= 6 ? spFresh : spAll;
+    // Prefer items with crisp images first, keeping newest order
+    const withImg = pool.filter((i) => Boolean(i.image));
+    const noImg = pool.filter((i) => !i.image);
+    const orderedPool = [...withImg, ...noImg];
+    const picked = orderedPool.slice(0, sportsLimits[sp] || 10);
+    console.log(`[News] Selected ${sp}: ${picked.length} (${spFresh.length} within 72h, ${withImg.length} with images)`);
     selected.push(...picked);
   }
 
   // Sort strictly newest first (oldest automatically rolls off!)
   selected.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
-  const capped = selected.slice(0, 28);
+  const capped = selected.slice(0, 54);
 
   console.log(`[News] Fetching full stories & translating ${capped.length} articles to Uzbek...`);
-  for (let i = 0; i < capped.length; i += 4) {
-    const batch = capped.slice(i, i + 4);
+  for (let i = 0; i < capped.length; i += 6) {
+    const batch = capped.slice(i, i + 6);
     await Promise.all(
       batch.map(async (item) => {
         const origTitle = item.title;
@@ -845,11 +869,12 @@ async function fetchNews(videos = []) {
         const [uzTitle, uzSummary, uzBody] = await Promise.all([
           translateToUz(origTitle),
           origSummary ? translateToUz(origSummary) : Promise.resolve(""),
-          bodySource ? translateToUz(bodySource) : Promise.resolve(""),
+          bodySource && bodySource !== origSummary ? translateToUz(bodySource) : Promise.resolve(""),
         ]);
         item.title = uzTitle;
         item.summary = uzSummary || (uzBody.split(/\n{2,}/)[0] || "");
-        item.body = uzBody
+        const finalBody = uzBody || item.summary;
+        item.body = finalBody
           .split(/\n{2,}/)
           .map((p) => p.trim())
           .filter(Boolean);
@@ -860,10 +885,10 @@ async function fetchNews(videos = []) {
     );
   }
 
-  // Mix 2 newest video-news items per sport right into the news feed (like a lively TG channel!)
+  // Mix 3 newest video-news items per sport right into the news feed (like a lively TG channel!)
   const videoNewsItems = [];
   for (const sp of sportsOrder) {
-    const spVids = videos.filter((v) => v.sport === sp).slice(0, 2);
+    const spVids = videos.filter((v) => v.sport === sp).slice(0, 3);
     for (const v of spVids) {
       videoNewsItems.push({
         id: `vnews-${v.videoId}`,
@@ -884,7 +909,7 @@ async function fetchNews(videos = []) {
   }
 
   const combined = [...capped, ...videoNewsItems].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
-  return combined.slice(0, 36);
+  return combined.slice(0, 66);
 }
 
 function formatViewsUz(count) {
@@ -897,53 +922,59 @@ function formatViewsUz(count) {
 
 async function fetchVideos() {
   const collected = [];
-  for (const feed of YOUTUBE_FEEDS) {
-    try {
-      const xml = await fetchText(`https://www.youtube.com/feeds/videos.xml?channel_id=${feed.id}`, 9000);
-      const entries = xml.match(/<entry>[\s\S]*?<\/entry>/g) || [];
-      let added = 0;
-      for (const entry of entries.slice(0, 5)) {
-        const videoId = entry.match(/<yt:videoId>([^<]+)<\/yt:videoId>/)?.[1]?.trim();
-        const titleRaw = decodeEntities(entry.match(/<title>([^<]+)<\/title>/)?.[1] || "").trim();
-        const published = entry.match(/<published>([^<]+)<\/published>/)?.[1]?.trim() || new Date().toISOString();
-        const viewsRaw = entry.match(/views="(\d+)"/)?.[1] || "";
-        if (!videoId || !titleRaw) continue;
-        // Skip shorts-only noise if title is ultra-short? Keep all real ones!
-        collected.push({
-          id: `yt-${videoId}`,
-          videoId,
-          sport: feed.sport,
-          title: titleRaw,
-          channel: feed.channel,
-          date: published,
-          views: formatViewsUz(viewsRaw),
-          thumbnail: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
-          embedUrl: `https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1&playsinline=1`,
-          url: `https://www.youtube.com/watch?v=${videoId}`,
-          tag: feed.tag,
-        });
-        added += 1;
+  const seenVid = new Set();
+  await Promise.all(
+    YOUTUBE_FEEDS.map(async (feed) => {
+      try {
+        const xml = await fetchText(`https://www.youtube.com/feeds/videos.xml?channel_id=${feed.id}`, 9000);
+        const entries = xml.match(/<entry>[\s\S]*?<\/entry>/g) || [];
+        let added = 0;
+        for (const entry of entries.slice(0, 9)) {
+          const videoId = entry.match(/<yt:videoId>([^<]+)<\/yt:videoId>/)?.[1]?.trim();
+          const titleRaw = decodeEntities(entry.match(/<title>([^<]+)<\/title>/)?.[1] || "").trim();
+          const published = entry.match(/<published>([^<]+)<\/published>/)?.[1]?.trim() || new Date().toISOString();
+          const viewsRaw = entry.match(/views="(\d+)"/)?.[1] || "";
+          if (!videoId || !titleRaw || seenVid.has(videoId)) continue;
+          // Skip low-signal holiday greetings or tiny repost captions
+          if (/merry christmas|happy holidays|happy new year|instagram|@|via /i.test(titleRaw) && titleRaw.length < 48) continue;
+          seenVid.add(videoId);
+          collected.push({
+            id: `yt-${videoId}`,
+            videoId,
+            sport: feed.sport,
+            title: titleRaw,
+            channel: feed.channel,
+            date: published,
+            views: formatViewsUz(viewsRaw),
+            thumbnail: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
+            embedUrl: `https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1&playsinline=1`,
+            url: `https://www.youtube.com/watch?v=${videoId}`,
+            tag: feed.tag,
+          });
+          added += 1;
+        }
+        console.log(`[Videos] ${feed.channel}: fetched ${added} videos`);
+      } catch (err) {
+        console.warn(`[Videos] ${feed.channel} failed: ${err.message}`);
       }
-      console.log(`[Videos] ${feed.channel}: fetched ${added} videos`);
-    } catch (err) {
-      console.warn(`[Videos] ${feed.channel} failed: ${err.message}`);
-    }
-  }
+    })
+  );
 
-  // Sort newest first, keep balanced top 24 (6 per sport max where possible)
+  // Sort newest first, keep rich balanced 64 videos (Futbol: 20, Boks: 16, UFC: 16, MMA: 12)
   collected.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+  const caps = { Futbol: 20, Boks: 16, UFC: 16, MMA: 12 };
   const counts = {};
   const balanced = [];
   for (const v of collected) {
-    counts[v.sport] = (counts[v.sport] || 0);
-    if (counts[v.sport] >= 7) continue;
+    counts[v.sport] = counts[v.sport] || 0;
+    if (counts[v.sport] >= (caps[v.sport] || 12)) continue;
     counts[v.sport] += 1;
     balanced.push(v);
   }
 
   console.log(`[Videos] Translating ${balanced.length} video titles to Uzbek...`);
-  for (let i = 0; i < balanced.length; i += 4) {
-    const batch = balanced.slice(i, i + 4);
+  for (let i = 0; i < balanced.length; i += 8) {
+    const batch = balanced.slice(i, i + 8);
     await Promise.all(
       batch.map(async (v) => {
         v.title = await translateToUz(v.title);

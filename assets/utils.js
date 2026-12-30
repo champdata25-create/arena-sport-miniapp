@@ -200,24 +200,24 @@ export function initialsFromName(name = "") {
 
 export function sportIconSvg(sport = "") {
   const s = String(sport || "").toLowerCase();
-  // All sports / trophy grid
+  // All sports — Championship Trophy Emblem
   if (s === "hammasi" || s === "all") {
-    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>`;
+    return `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3h12v2h2.5a1 1 0 0 1 1 1v2.5A4.5 4.5 0 0 1 17 13h-.35A5.01 5.01 0 0 1 13 16.9V19h3.5a1 1 0 1 1 0 2h-9a1 1 0 1 1 0-2H11v-2.1A5.01 5.01 0 0 1 7.35 13H7A4.5 4.5 0 0 1 2.5 8.5V6a1 1 0 0 1 1-1H6V3zm0 4H4.5v1.5A2.5 2.5 0 0 0 7 11V7H6zm12 0h-1v4a2.5 2.5 0 0 0 2.5-2.5V7H18z"/></svg>`;
   }
-  // Boxing glove silhouette (sleek athletic vector)
+  // Boxing — Bold sculpted Boxing Glove Emblem
   if (s.includes("boks") || s.includes("box")) {
-    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V8a5 5 0 0 0-5-5H9a4 4 0 0 0-4 4v5a6 6 0 0 0 6 6h2a5 5 0 0 0 5-5v-2z"/><path d="M5 10.5a2 2 0 0 1 2-2h1v4H7a2 2 0 0 1-2-2z"/><path d="M8 18v2.5a.5.5 0 0 0 .5.5h7a.5.5 0 0 0 .5-.5V18"/><path d="M11 8h4"/></svg>`;
+    return `<svg viewBox="0 0 28 24" fill="currentColor" aria-hidden="true"><path d="M22.2 10.6c0-3.9-2.8-6.6-6.9-6.6H9.8C6.6 4 4.2 6.2 4.2 9.4v1.8c0 .5.3.9.8.9h1.2V9.3c0-1 .8-1.8 1.8-1.8s1.8.8 1.8 1.8v3.9c0 1.4 1.1 2.5 2.5 2.5h4.3c3.3 0 5.6-2 5.6-5.1z"/><path d="M7.6 17.2h10.8c.7 0 1.2.5 1.2 1.2v1.9c0 .7-.5 1.2-1.2 1.2H7.6c-.7 0-1.2-.5-1.2-1.2v-1.9c0-.7.5-1.2 1.2-1.2z"/><rect x="11.4" y="18.6" width="3.2" height="1.5" rx=".75" fill="#fff" opacity=".82"/></svg>`;
   }
-  // UFC / Octagon crest
+  // UFC — Official-style bold italic geometric wordmark
   if (s.includes("ufc")) {
-    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="8.2 2.5 15.8 2.5 21.5 8.2 21.5 15.8 15.8 21.5 8.2 21.5 2.5 15.8 2.5 8.2"/><path d="M8 9.5v3a4 4 0 0 0 8 0v-3"/><path d="M12 16.5V19"/></svg>`;
+    return `<svg viewBox="0 0 44 20" fill="currentColor" aria-hidden="true"><path d="M4.2 3h3.9L6.4 12.1c-.2 1.1.3 1.7 1.5 1.7h1.6c1.2 0 1.9-.6 2.1-1.7L13.3 3h3.9l-1.9 9.9c-.6 3-2.6 4.4-5.9 4.4H6.5c-3.3 0-4.9-1.4-4.3-4.4L4.2 3z"/><path d="M19.8 3h11.3l-.6 3.2h-7.4l-.5 2.5h6.5l-.6 3.1h-6.5L21 17h-3.9L19.8 3z"/><path d="M37.4 3h5.1l-.7 3.5h-4.1c-1.5 0-2.4.9-2.8 2.9l-.2 1c-.4 2 .2 3.1 1.7 3.1h4.2l-.7 3.5h-4.9c-3.6 0-5.1-2-4.3-6.1l.4-2C32 4.9 34 3 37.4 3z"/></svg>`;
   }
-  // MMA crossed gloves / shield
+  // MMA — Bold athletic Shield Crest
   if (s.includes("mma")) {
-    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 3.5v5.5c0 5-3.4 8.8-8 10-4.6-1.2-8-5-8-10V6l8-3.5z"/><path d="M9 9.5l6 6M15 9.5l-6 6"/></svg>`;
+    return `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L4 5.4v5.3c0 5.3 3.4 9.7 8 11.3 4.6-1.6 8-6 8-11.3V5.4L12 2zm3.7 8.4l-4.5 4.5a1 1 0 0 1-1.4 0L7.3 12.4a1 1 0 0 1 1.4-1.4l1.8 1.8 3.8-3.8a1 1 0 1 1 1.4 1.4z"/></svg>`;
   }
-  // Football / Soccer ball
-  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l3.7 2.7-1.4 4.3H9.7l-1.4-4.3L12 7.5z"/><path d="M12 3v4.5M20.6 9.3l-4.9.9M17.3 19.3l-3-4.8M6.7 19.3l3-4.8M3.4 9.3l4.9.9"/></svg>`;
+  // Football — High-contrast Classic Panel Soccer Ball Emblem
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.3" fill="currentColor" fill-opacity=".1"/><path d="M12 7.2l3.8 2.75-1.45 4.45h-4.7L8.2 9.95 12 7.2z" fill="currentColor" stroke="none"/><path d="M12 2.8v4.4M20.8 9.2l-5 .75M17.4 19.4l-3.05-5M6.6 19.4l3.05-5M3.2 9.2l5 .75" stroke-linecap="round"/><path d="M9.1 3.2L12 4.6l2.9-1.4M21 12.5l-2-.3-1.4 2.8M3 12.5l2-.3 1.4 2.8" stroke-linecap="round" stroke-width="1.5" opacity=".75"/></svg>`;
 }
 
 export function sportClass(sport = "") {
