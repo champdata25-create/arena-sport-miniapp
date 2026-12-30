@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1562a6" />
+  <meta name="description" content="ARENA Sport — Boks, UFC, MMA va Futbol janglari hamda o'yinlari vaqti va natijalari Telegram Mini App" />
+  <title>ARENA Sport — Boks, UFC, MMA &amp; Futbol</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Telegram Mini App SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Dynamic Tab Content Container -->
+    <main class="view-container" id="viewContainer" aria-live="polite">
+      <!-- Rendered by assets/app.js -->
+      <div class="loading-state">
+        <div class="spinner"></div>
+        <p>Ma'lumotlar yuklanmoqda...</p>
+      </div>
+    </main>
+
+    <!-- Floating Frosted White Bottom Navigation -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="Asosiy menyu">
+      <button class="nav-item active" data-tab="home" type="button" aria-label="Bosh sahifa">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5" />
+          </svg>
+        </span>
+        <span class="nav-label">Bosh</span>
+      </button>
+
+      <button class="nav-item" data-tab="fights" type="button" aria-label="Janglar">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.5 17.5L3 6V3h3l11.5 11.5" />
+            <path d="M13 19l6-6" />
+            <path d="M16 16l4 4" />
+            <path d="M19 21l2-2" />
+            <path d="M9.5 17.5L21 6V3h-3L6.5 14.5" />
+            <path d="M11 19l-6-6" />
+            <path d="M8 16l-4 4" />
+            <path d="M5 21l-2-2" />
+          </svg>
+        </span>
+        <span class="nav-label">Janglar</span>
+      </button>
+
+      <button class="nav-item" data-tab="football" type="button" aria-label="Futbol">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7.5l3.8 2.8-1.5 4.4H9.7l-1.5-4.4L12 7.5z" />
+            <path d="M12 3v4.5M20.6 9.3l-4.8 1M17.3 19.3l-3-4.6M6.7 19.3l3-4.6M3.4 9.3l4.8 1" />
+          </svg>
+        </span>
+        <span class="nav-label">Futbol</span>
+      </button>
+
+      <button class="nav-item" data-tab="video" type="button" aria-label="Video">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2.5" y="5" width="19" height="14" rx="4" />
+            <path d="M10 9.5l5.5 2.5-5.5 2.5v-5z" fill="currentColor" stroke="none" />
+          </svg>
+        </span>
+        <span class="nav-label">Video</span>
+      </button>
+
+      <button class="nav-item" data-tab="news" type="button" aria-label="Yangiliklar">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 5a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2V5z" />
+            <path d="M17 8h2a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2" />
+            <path d="M8 8h5M8 12h5M8 16h3" />
+          </svg>
+        </span>
+        <span class="nav-label">Yangilik</span>
+      </button>
+    </nav>
+
+    <!-- Bottom Sheet Detail Modal -->
+    <div class="sheet-backdrop" id="sheetBackdrop" hidden>
+      <div class="sheet-panel" id="sheetPanel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+        <div class="sheet-handle"></div>
+        <div class="sheet-content" id="sheetContent"></div>
+      </div>
+    </div>
+
+    <!-- Subtle Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <script type="module" src="./assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "ARENA Sport — Boks, UFC, MMA & Futbol",
+  "short_name": "ARENA Sport",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#edf4fb",
+  "theme_color": "#1562a6",
+  "description": "Boks, UFC, MMA va Futbol janglari va o'yinlari vaqtlari hamda natijalari"
+}

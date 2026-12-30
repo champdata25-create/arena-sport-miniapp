@@ -1,0 +1,55 @@
+{
+  "updatedAt": "2026-12-30T16:30:00Z",
+  "items": [
+    {
+      "id": "vid-1",
+      "sport": "UFC",
+      "title": "UFC 336 Official Preview: Joshua Van vs Manel Kape",
+      "channel": "UFC Official",
+      "duration": "08:42",
+      "views": "412K",
+      "url": "https://www.youtube.com/results?search_query=UFC+highlights",
+      "tag": "Promo"
+    },
+    {
+      "id": "vid-2",
+      "sport": "Boks",
+      "title": "Daniel Dubois vs Joseph Parker: Eng yaxshi nokautlar jamlanmasi",
+      "channel": "DAZN Boxing",
+      "duration": "12:15",
+      "views": "890K",
+      "url": "https://www.youtube.com/results?search_query=DAZN+boxing+highlights",
+      "tag": "Highlights"
+    },
+    {
+      "id": "vid-3",
+      "sport": "Futbol",
+      "title": "Liverpool 2:1 Tottenham — O'yin sharhi va barcha gollar",
+      "channel": "Premier League",
+      "duration": "05:31",
+      "views": "1.2M",
+      "url": "https://www.youtube.com/results?search_query=Premier+League+highlights",
+      "tag": "Sharh"
+    },
+    {
+      "id": "vid-4",
+      "sport": "MMA",
+      "title": "Nursulton Ruziboev: UFC dagi eng yorqin lahzalar",
+      "channel": "ARENA Video",
+      "duration": "06:54",
+      "views": "265K",
+      "url": "https://www.youtube.com/results?search_query=Nursulton+Ruziboev+highlights",
+      "tag": "Top 10"
+    },
+    {
+      "id": "vid-5",
+      "sport": "Futbol",
+      "title": "Manchester City 2:1 Hull City — Haaland dubli",
+      "channel": "Premier League",
+      "duration": "04:18",
+      "views": "640K",
+      "url": "https://www.youtube.com/results?search_query=Erling+Haaland+goals+highlights",
+      "tag": "Gollar"
+    }
+  ]
+}

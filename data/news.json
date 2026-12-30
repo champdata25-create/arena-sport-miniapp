@@ -1,0 +1,50 @@
+{
+  "updatedAt": "2026-12-30T16:30:00Z",
+  "items": [
+    {
+      "id": "news-1",
+      "sport": "Boks",
+      "title": "Daniel Dubois va Joseph Parker WBO og'ir vazn chempionligi uchun ringga ko'tariladi",
+      "summary": "Manchesterdagi Co-op Live arenasida o'tadigan super jang 31-yanvar kuni O'zbekiston vaqti bilan 04:00 da boshlanishi kutilmoqda.",
+      "date": "2026-12-30T11:00:00Z",
+      "source": "Matchroom Boxing",
+      "url": "https://www.matchroomboxing.com/"
+    },
+    {
+      "id": "news-2",
+      "sport": "UFC",
+      "title": "UFC 336 asosiy janglari rasman tasdiqlandi: Van vs Kape va Prates vs Morales",
+      "summary": "Torontodagi Scotiabank Arenada bir kechada ikkita chempionlik jangi bo'lib o'tadi. Asosiy karta Toshkent vaqti bilan 07:00 da start oladi.",
+      "date": "2026-12-29T18:20:00Z",
+      "source": "UFC.com",
+      "url": "https://www.ufc.com/news"
+    },
+    {
+      "id": "news-3",
+      "sport": "Futbol",
+      "title": "Premier League qishki marafoni: Liverpool va Manchester City muhim ochkolarni qo'lga kiritdi",
+      "summary": "Gakpo dubli Liverpoolga Tottenham ustidan g'alaba keltirdi, Haaland esa Manchester City uchun ikkita hal qiluvchi gol urdi.",
+      "date": "2026-12-28T21:10:00Z",
+      "source": "ESPN Soccer",
+      "url": "https://www.espn.com/soccer/"
+    },
+    {
+      "id": "news-4",
+      "sport": "MMA",
+      "title": "PFL va ONE Championship yanvar oyi asosiy turnirlari jadvali e'lon qilindi",
+      "summary": "Ar-Riyod va Dohada og'ir vazn toifasidagi yirik to'qnashuvlar muxlislarni kutmoqda.",
+      "date": "2026-12-28T09:40:00Z",
+      "source": "ESPN MMA",
+      "url": "https://www.espn.com/mma/"
+    },
+    {
+      "id": "news-5",
+      "sport": "Boks",
+      "title": "O'zbek boks maktabi: 2027-yilning birinchi choragida yangi titul janglari kutilmoqda",
+      "summary": "Bakhodir Jalolov, Murodjon Akhmadaliev va Israil Madrimovning navbatdagi raqiblari bo'yicha muzokaralar davom etmoqda.",
+      "date": "2026-12-27T14:00:00Z",
+      "source": "ARENA Sport",
+      "url": "https://www.espn.com/boxing/"
+    }
+  ]
+}

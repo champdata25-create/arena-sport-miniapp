@@ -1,0 +1,456 @@
+/**
+ * ARENA Sport Mini App — 24/7 Live Data Updater
+ * Runs via GitHub Actions (Node.js 20+, zero dependencies).
+ * Fetches upcoming & finished events from ESPN Public API + TheSportsDB,
+ * merges curated events from data/manual-events.json, and writes:
+ *   - data/events.json
+ *   - data/news.json
+ */
+
+import fs from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, "..");
+const DATA_DIR = path.join(ROOT, "data");
+
+const HEADERS = {
+  "User-Agent": "Mozilla/5.0 (compatible; ARENA-Sport-MiniApp/1.0; +https://github.com/)",
+  Accept: "application/json",
+};
+
+const SOCCER_LEAGUES = [
+  { code: "eng.1", name: "Premier League" },
+  { code: "esp.1", name: "La Liga" },
+  { code: "ita.1", name: "Serie A" },
+  { code: "ger.1", name: "Bundesliga" },
+  { code: "fra.1", name: "Ligue 1" },
+  { code: "uefa.champions", name: "Champions League" },
+];
+
+const FALLBACK_COLORS = [
+  "#1e4fa3", "#0284c7", "#0f766e", "#1d4ed8", "#0369a1",
+  "#4338ca", "#15803d", "#a61c2b", "#7a2c4f", "#b45309",
+];
+
+function pad2(n) {
+  return String(n).padStart(2, "0");
+}
+
+function fmtDateParam(dateObj) {
+  return `${dateObj.getUTCFullYear()}${pad2(dateObj.getUTCMonth() + 1)}${pad2(dateObj.getUTCDate())}`;
+}
+
+function colorFromName(name = "") {
+  let hash = 0;
+  for (let i = 0; i < name.length; i += 1) {
+    hash = (hash * 31 + name.charCodeAt(i)) | 0;
+  }
+  return FALLBACK_COLORS[Math.abs(hash) % FALLBACK_COLORS.length];
+}
+
+function normalizeColor(hex, fallbackName) {
+  if (!hex || typeof hex !== "string") return colorFromName(fallbackName);
+  const clean = hex.replace(/^#/, "").trim();
+  if (/^[0-9a-fA-F]{6}$/.test(clean)) return `#${clean}`;
+  return colorFromName(fallbackName);
+}
+
+function shortCode(team = {}) {
+  const abbr = (team.abbreviation || "").trim().toUpperCase();
+  if (abbr && abbr.length >= 2 && abbr.length <= 3) return abbr.slice(0, 2);
+  const words = (team.shortDisplayName || team.displayName || "FC").split(/\s+/);
+  if (words.length >= 2) return `${words[0][0]}${words[1][0]}`.toUpperCase();
+  return (words[0] || "FC").slice(0, 2).toUpperCase();
+}
+
+async function fetchJson(url, timeoutMs = 12000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, { headers: HEADERS, signal: controller.signal });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function readJsonSafe(filePath, fallback) {
+  try {
+    const raw = await fs.readFile(filePath, "utf8");
+    return JSON.parse(raw);
+  } catch {
+    return fallback;
+  }
+}
+
+function parseFootballStatus(comp, eventDateIso) {
+  const state = comp?.status?.type?.state;
+  const detail = comp?.status?.type?.shortDetail || "";
+  if (state === "in") {
+    const clock = comp?.status?.displayClock || "";
+    return { status: "live", statusText: clock ? `Jonli • ${clock}` : "Jonli" };
+  }
+  if (state === "post") {
+    const desc = (comp?.status?.type?.name || "").toLowerCase();
+    if (desc.includes("postpon")) return { status: "pending", statusText: "Qoldirildi" };
+    return { status: "finished", statusText: "Tugadi" };
+  }
+  const eventTime = Date.parse(eventDateIso);
+  if (Number.isFinite(eventTime) && eventTime < Date.now() - 3 * 3600 * 1000) {
+    return { status: "pending", statusText: "Natija kutilmoqda" };
+  }
+  return { status: "scheduled", statusText: detail && detail.includes("PM") ? "" : "" };
+}
+
+function extractGoalScorers(comp, homeId, awayId) {
+  const home = [];
+  const away = [];
+  const details = Array.isArray(comp?.details) ? comp.details : [];
+  for (const d of details) {
+    const isScore = d?.scoringPlay === true || /goal/i.test(d?.type?.text || "");
+    if (!isScore) continue;
+    const min = d?.clock?.displayValue || "";
+    const player =
+      d?.athletesInvolved?.[0]?.shortName ||
+      d?.athletesInvolved?.[0]?.displayName ||
+      "";
+    if (!player) continue;
+    const label = `${player}${min ? " " + min : ""}${d?.penaltyKick ? " (P)" : ""}${d?.ownGoal ? " (AG)" : ""}`;
+    if (String(d?.team?.id) === String(homeId)) home.push(label);
+    else if (String(d?.team?.id) === String(awayId)) away.push(label);
+  }
+  return { home, away };
+}
+
+async function fetchFootball() {
+  const now = new Date();
+  const from = new Date(now.getTime() - 4 * 86400000);
+  const to = new Date(now.getTime() + 10 * 86400000);
+  const range = `${fmtDateParam(from)}-${fmtDateParam(to)}`;
+  const matches = [];
+
+  for (const league of SOCCER_LEAGUES) {
+    const url = `https://site.api.espn.com/apis/site/v2/sports/soccer/${league.code}/scoreboard?dates=${range}&limit=60`;
+    try {
+      const data = await fetchJson(url);
+      const events = Array.isArray(data?.events) ? data.events : [];
+      for (const ev of events) {
+        const comp = ev?.competitions?.[0];
+        const competitors = Array.isArray(comp?.competitors) ? comp.competitors : [];
+        if (competitors.length < 2) continue;
+        const home = competitors.find((c) => c.homeAway === "home") || competitors[0];
+        const away = competitors.find((c) => c.homeAway === "away") || competitors[1];
+        const dateIso = ev.date || comp.date;
+        const { status, statusText } = parseFootballStatus(comp, dateIso);
+        const scorers = extractGoalScorers(comp, home?.team?.id, away?.team?.id);
+        const scoreNum = (c) => {
+          if (status === "scheduled" || status === "pending") return null;
+          const n = Number(c?.score);
+          return Number.isFinite(n) ? n : null;
+        };
+        const venueObj = comp?.venue;
+        const venue = [venueObj?.fullName, venueObj?.address?.city].filter(Boolean).join(", ");
+        const sourceUrl =
+          ev?.links?.find((l) => l.rel?.includes("summary"))?.href ||
+          `https://www.espn.com/soccer/scoreboard/_/league/${league.code}`;
+
+        matches.push({
+          id: `espn-${league.code}-${ev.id}`,
+          league: league.name,
+          leagueCode: league.code,
+          date: dateIso,
+          status,
+          statusText,
+          venue: venue || league.name,
+          sourceUrl,
+          home: {
+            name: home?.team?.shortDisplayName || home?.team?.displayName || "Home",
+            short: shortCode(home?.team),
+            color: normalizeColor(home?.team?.color, home?.team?.displayName),
+            logo: home?.team?.logo || null,
+            score: scoreNum(home),
+          },
+          away: {
+            name: away?.team?.shortDisplayName || away?.team?.displayName || "Away",
+            short: shortCode(away?.team),
+            color: normalizeColor(away?.team?.color, away?.team?.displayName),
+            logo: away?.team?.logo || null,
+            score: scoreNum(away),
+          },
+          scorersHome: scorers.home,
+          scorersAway: scorers.away,
+        });
+      }
+      console.log(`[Football] ${league.name}: fetched ${events.length} events`);
+    } catch (err) {
+      console.warn(`[Football] ${league.name} failed: ${err.message}`);
+    }
+  }
+  return matches;
+}
+
+function parseEspnMmaEvent(ev, sportLabel, defaultLeague) {
+  const results = [];
+  const competitions = Array.isArray(ev?.competitions) ? ev.competitions : [];
+  if (competitions.length === 0) return results;
+
+  // Pick main card top bouts (up to 4 per card to keep UI clean & crisp)
+  const sortedComps = [...competitions].reverse().slice(0, 4);
+  for (const comp of sortedComps) {
+    const competitors = Array.isArray(comp?.competitors) ? comp.competitors : [];
+    if (competitors.length < 2) continue;
+    const a = competitors[0];
+    const b = competitors[1];
+    const nameA = a?.athlete?.displayName || a?.athlete?.shortName;
+    const nameB = b?.athlete?.displayName || b?.athlete?.shortName;
+    if (!nameA || !nameB) continue;
+
+    const state = comp?.status?.type?.state || ev?.status?.type?.state;
+    const status = state === "post" ? "finished" : state === "in" ? "live" : "scheduled";
+    let winner = null;
+    if (status === "finished") {
+      if (a?.winner === true) winner = "A";
+      else if (b?.winner === true) winner = "B";
+    }
+    const methodText =
+      comp?.status?.type?.detail ||
+      comp?.status?.result?.displayName ||
+      (status === "finished" ? "Yakunlangan" : "");
+    const recA = a?.records?.[0]?.summary || "";
+    const recB = b?.records?.[0]?.summary || "";
+    const venueObj = comp?.venue || ev?.competitions?.[0]?.venue;
+    const venue = [venueObj?.fullName, venueObj?.address?.city, venueObj?.address?.country]
+      .filter(Boolean)
+      .join(", ");
+    const broadcast = comp?.broadcasts?.[0]?.names?.[0] || ev?.competitions?.[0]?.broadcasts?.[0]?.names?.[0];
+    const fullVenue = [venue || "TBA", broadcast].filter(Boolean).join(" • ");
+    const weight = comp?.type?.abbreviation || comp?.type?.text || "";
+    const evName = ev?.shortName || ev?.name || defaultLeague;
+
+    results.push({
+      id: `espn-${sportLabel.toLowerCase()}-${comp.id || ev.id}`,
+      sport: sportLabel,
+      league: defaultLeague,
+      eventTitle: evName,
+      date: comp.date || ev.date,
+      timeTba: !comp.date && !ev.date,
+      timeNote: status === "finished" ? "yakunlangan jang" : "asosiy karta boshlanishi",
+      status,
+      winner,
+      resultMethod: status === "finished" ? methodText : "",
+      weightTitle: [evName, weight].filter(Boolean).join(" • "),
+      venue: fullVenue,
+      sourceLabel: "espn.com",
+      sourceUrl: ev?.links?.[0]?.href || `https://www.espn.com/mma/`,
+      featured: comp === sortedComps[0],
+      fighterA: {
+        name: nameA,
+        record: recA,
+        country: "",
+        flag: sportLabel === "UFC" ? "🥋" : "🥊",
+      },
+      fighterB: {
+        name: nameB,
+        record: recB,
+        country: "",
+        flag: sportLabel === "UFC" ? "🥋" : "🥊",
+      },
+    });
+  }
+  return results;
+}
+
+async function fetchEspnMma(slug, sportLabel, defaultLeague) {
+  const now = new Date();
+  const from = new Date(now.getTime() - 14 * 86400000);
+  const to = new Date(now.getTime() + 60 * 86400000);
+  const range = `${fmtDateParam(from)}-${fmtDateParam(to)}`;
+  const url = `https://site.api.espn.com/apis/site/v2/sports/mma/${slug}/scoreboard?dates=${range}&limit=20`;
+  try {
+    const data = await fetchJson(url);
+    const events = Array.isArray(data?.events) ? data.events : [];
+    const parsed = events.flatMap((ev) => parseEspnMmaEvent(ev, sportLabel, defaultLeague));
+    console.log(`[${sportLabel}] ${slug}: parsed ${parsed.length} bouts from ${events.length} cards`);
+    return parsed;
+  } catch (err) {
+    console.warn(`[${sportLabel}] ${slug} failed: ${err.message}`);
+    return [];
+  }
+}
+
+async function fetchTheSportsDbBoxing() {
+  const urls = [
+    { url: "https://www.thesportsdb.com/api/v1/json/3/eventsnextleague.php?id=4445", status: "scheduled" },
+    { url: "https://www.thesportsdb.com/api/v1/json/3/eventspastleague.php?id=4445", status: "finished" },
+  ];
+  const fights = [];
+  for (const target of urls) {
+    try {
+      const data = await fetchJson(target.url);
+      const events = Array.isArray(data?.events) ? data.events : [];
+      for (const ev of events.slice(0, 12)) {
+        const title = ev.strEvent || "";
+        const parts = title.split(/\s+vs\.?\s+/i);
+        const fA = ev.strHomeTeam || parts[0]?.trim();
+        const fB = ev.strAwayTeam || parts[1]?.trim();
+        if (!fA || !fB) continue;
+        const dateStr = ev.strTimestamp
+          ? (ev.strTimestamp.endsWith("Z") ? ev.strTimestamp : `${ev.strTimestamp}Z`)
+          : ev.dateEvent
+          ? `${ev.dateEvent}T${ev.strTime || "20:00:00"}Z`
+          : null;
+        if (!dateStr || Number.isNaN(Date.parse(dateStr))) continue;
+
+        fights.push({
+          id: `tsdb-boxing-${ev.idEvent}`,
+          sport: "Boks",
+          league: "Boxing",
+          eventTitle: title,
+          date: new Date(dateStr).toISOString(),
+          timeTba: !ev.strTime || ev.strTime === "00:00:00",
+          timeNote: target.status === "finished" ? "yakunlangan jang" : "taxminiy chiqish vaqti",
+          status: target.status,
+          winner: null,
+          resultMethod: target.status === "finished" ? (ev.strResult || "Yakunlangan") : "",
+          weightTitle: ev.strLeague || "Professional boks jangi",
+          venue: [ev.strVenue, ev.strCity, ev.strCountry].filter(Boolean).join(", ") || "TBA",
+          sourceLabel: "thesportsdb.com",
+          sourceUrl: "https://www.thesportsdb.com/league/4445-boxing",
+          featured: false,
+          fighterA: { name: fA, record: "", country: "", flag: "🥊" },
+          fighterB: { name: fB, record: "", country: "", flag: "🥊" },
+        });
+      }
+      console.log(`[Boks] TheSportsDB (${target.status}): fetched ${events.length} events`);
+    } catch (err) {
+      console.warn(`[Boks] TheSportsDB (${target.status}) failed: ${err.message}`);
+    }
+  }
+  return fights;
+}
+
+async function fetchNews() {
+  const feeds = [
+    { sport: "UFC", url: "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/news?limit=6", source: "ESPN MMA" },
+    { sport: "Boks", url: "https://site.api.espn.com/apis/site/v2/sports/boxing/news?limit=6", source: "ESPN Boxing" },
+    { sport: "Futbol", url: "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/news?limit=6", source: "ESPN Soccer" },
+    { sport: "Futbol", url: "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/news?limit=4", source: "ESPN UCL" },
+  ];
+  const items = [];
+  for (const feed of feeds) {
+    try {
+      const data = await fetchJson(feed.url);
+      const articles = Array.isArray(data?.articles) ? data.articles : [];
+      for (const a of articles) {
+        if (!a?.headline) continue;
+        items.push({
+          id: `news-${feed.sport.toLowerCase()}-${a.dataSourceIdentifier || a.id || Math.random().toString(36).slice(2, 8)}`,
+          sport: feed.sport,
+          title: a.headline,
+          summary: a.description || "",
+          date: a.published || new Date().toISOString(),
+          source: feed.source,
+          url: a.links?.web?.href || "https://www.espn.com/",
+          image: a.images?.[0]?.url || null,
+        });
+      }
+      console.log(`[News] ${feed.source}: fetched ${articles.length} articles`);
+    } catch (err) {
+      console.warn(`[News] ${feed.source} failed: ${err.message}`);
+    }
+  }
+  return items.sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 24);
+}
+
+function mergeById(primary, secondary) {
+  const map = new Map();
+  for (const item of secondary) {
+    if (item?.id) map.set(item.id, item);
+  }
+  for (const item of primary) {
+    if (item?.id) map.set(item.id, item);
+  }
+  return Array.from(map.values());
+}
+
+async function main() {
+  const existingEvents = await readJsonSafe(path.join(DATA_DIR, "events.json"), {
+    meta: {},
+    fights: [],
+    football: [],
+  });
+  const manual = await readJsonSafe(path.join(DATA_DIR, "manual-events.json"), {
+    fights: [],
+    football: [],
+  });
+  const existingNews = await readJsonSafe(path.join(DATA_DIR, "news.json"), {
+    updatedAt: new Date().toISOString(),
+    items: [],
+  });
+
+  const [football, ufc, pfl, boxing, news] = await Promise.all([
+    fetchFootball(),
+    fetchEspnMma("ufc", "UFC", "UFC"),
+    fetchEspnMma("pfl", "MMA", "PFL"),
+    fetchTheSportsDbBoxing(),
+    fetchNews(),
+  ]);
+
+  const fetchedFights = [...ufc, ...pfl, ...boxing];
+  const anyLive = football.length > 0 || fetchedFights.length > 0;
+
+  // Keep manual/curated fights always included, plus live fetched fights
+  const mergedFights = (
+    fetchedFights.length > 0
+      ? mergeById(fetchedFights, manual.fights || [])
+      : mergeById(manual.fights || [], existingEvents.fights || [])
+  ).sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+
+  const mergedFootball = (
+    football.length > 0
+      ? mergeById(football, manual.football || [])
+      : mergeById(manual.football || [], existingEvents.football || [])
+  ).sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+
+  const outputEvents = {
+    meta: {
+      updatedAt: new Date().toISOString(),
+      mode: anyLive ? "live" : existingEvents.meta?.mode || "seed",
+      sources: ["ESPN Public API", "TheSportsDB", "ARENA Curated"],
+      counts: {
+        fights: mergedFights.length,
+        football: mergedFootball.length,
+      },
+    },
+    fights: mergedFights,
+    football: mergedFootball,
+  };
+
+  await fs.writeFile(
+    path.join(DATA_DIR, "events.json"),
+    JSON.stringify(outputEvents, null, 2) + "\n",
+    "utf8"
+  );
+
+  if (news.length > 0) {
+    await fs.writeFile(
+      path.join(DATA_DIR, "news.json"),
+      JSON.stringify({ updatedAt: new Date().toISOString(), items: news }, null, 2) + "\n",
+      "utf8"
+    );
+  } else if (!existingNews.items?.length) {
+    console.warn("[News] No live articles returned; keeping existing news.json");
+  }
+
+  console.log(
+    `Done! Mode=${outputEvents.meta.mode} | Fights=${mergedFights.length} | Football=${mergedFootball.length} | News=${news.length}`
+  );
+}
+
+main().catch((err) => {
+  console.error("Fatal updater error:", err);
+  process.exit(1);
+});

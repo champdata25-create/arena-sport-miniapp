@@ -1,0 +1,140 @@
+{
+  "fights": [
+    {
+      "id": "boxing-serrano-falzon-20270109",
+      "sport": "Boks",
+      "league": "WBA • WBO",
+      "eventTitle": "Serrano vs Falzon",
+      "date": "2027-01-09T20:00:00Z",
+      "timeTba": true,
+      "timeNote": "Vaqti e'lon qilinmagan",
+      "status": "scheduled",
+      "weightTitle": "WBA va WBO featherweight tituli",
+      "venue": "Coliseo de Puerto Rico, San-Xuan • DAZN",
+      "sourceLabel": "espn.com.sg",
+      "sourceUrl": "https://www.espn.com/boxing/",
+      "featured": false,
+      "fighterA": {
+        "name": "Amanda Serrano",
+        "record": "50-4-1",
+        "country": "PR",
+        "flag": "🇵🇷"
+      },
+      "fighterB": {
+        "name": "Skye Falzon",
+        "record": "12-2-0",
+        "country": "AU",
+        "flag": "🇦🇺"
+      }
+    },
+    {
+      "id": "boxing-bank-alimkhanuly-20270123",
+      "sport": "Boks",
+      "league": "WBO",
+      "eventTitle": "Bank vs Alimkhanuly",
+      "date": "2027-01-23T16:00:00Z",
+      "timeTba": false,
+      "timeNote": "karta boshlanishi",
+      "status": "scheduled",
+      "weightTitle": "Bo'sh WBO super o'rta vazn tituli",
+      "venue": "Horsens, Daniya • DAZN",
+      "sourceLabel": "matchroomboxing.com",
+      "sourceUrl": "https://www.matchroomboxing.com/",
+      "featured": false,
+      "fighterA": {
+        "name": "Jacob Bank",
+        "record": "20-0-0",
+        "country": "DK",
+        "flag": "🇩🇰"
+      },
+      "fighterB": {
+        "name": "Janibek Alimkhanuly",
+        "record": "17-0-0",
+        "country": "KZ",
+        "flag": "🇰🇿"
+      }
+    },
+    {
+      "id": "boxing-dubois-parker-20270131",
+      "sport": "Boks",
+      "league": "WBO Heavyweight",
+      "eventTitle": "Dubois vs Parker",
+      "date": "2027-01-30T23:00:00Z",
+      "timeTba": false,
+      "timeNote": "taxminiy chiqish vaqti",
+      "status": "scheduled",
+      "weightTitle": "WBO og'ir vazn tituli",
+      "venue": "Co-op Live, Manchester, Angliya • DAZN",
+      "sourceLabel": "matchroomboxing.com",
+      "sourceUrl": "https://www.matchroomboxing.com/",
+      "featured": true,
+      "fighterA": {
+        "name": "Daniel Dubois",
+        "record": "24-3-0",
+        "country": "GB",
+        "flag": "🇬🇧"
+      },
+      "fighterB": {
+        "name": "Joseph Parker",
+        "record": "36-4-0",
+        "country": "NZ",
+        "flag": "🇳🇿"
+      }
+    },
+    {
+      "id": "ufc-336-van-kape-20270131",
+      "sport": "UFC",
+      "league": "UFC 336",
+      "eventTitle": "UFC 336: Van vs Kape",
+      "date": "2027-01-31T02:00:00Z",
+      "timeTba": false,
+      "timeNote": "asosiy karta boshlanishi",
+      "status": "scheduled",
+      "weightTitle": "UFC 336 • Flyweight tituli",
+      "venue": "Scotiabank Arena, Toronto • Paramount+",
+      "sourceLabel": "ufc.com",
+      "sourceUrl": "https://www.ufc.com/events",
+      "featured": true,
+      "fighterA": {
+        "name": "Joshua Van",
+        "record": "18-2-0",
+        "country": "MM",
+        "flag": "🇲🇲"
+      },
+      "fighterB": {
+        "name": "Manel Kape",
+        "record": "23-7-0",
+        "country": "PT",
+        "flag": "🇵🇹"
+      }
+    },
+    {
+      "id": "ufc-336-prates-morales-20270131",
+      "sport": "UFC",
+      "league": "UFC 336",
+      "eventTitle": "UFC 336: Prates vs Morales",
+      "date": "2027-01-31T02:00:00Z",
+      "timeTba": false,
+      "timeNote": "asosiy karta boshlanishi",
+      "status": "scheduled",
+      "weightTitle": "UFC 336 • Vaqtinchalik welterweight tituli",
+      "venue": "Scotiabank Arena, Toronto • Paramount+",
+      "sourceLabel": "ufc.com",
+      "sourceUrl": "https://www.ufc.com/events",
+      "featured": false,
+      "fighterA": {
+        "name": "Carlos Prates",
+        "record": "24-7-0",
+        "country": "BR",
+        "flag": "🇧🇷"
+      },
+      "fighterB": {
+        "name": "Michael Morales",
+        "record": "19-0-0",
+        "country": "EC",
+        "flag": "🇪🇨"
+      }
+    }
+  ],
+  "football": []
+}
