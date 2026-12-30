@@ -164,6 +164,32 @@ export function parseRecord(recordStr = "") {
   return { wins, losses, draws, total, winRate };
 }
 
+export function formatShortResult(rawText = "") {
+  const raw = String(rawText || "").trim();
+  if (!raw || /^final$/i.test(raw) || /^full\s*time$/i.test(raw)) return "Yakunlandi";
+  if (raw.length <= 28) return raw;
+
+  const first = raw.split(/(?<=[.!?])\s+/)[0] || raw;
+  const low = first.toLowerCase();
+  const numM = first.match(/\b(?:round|rd|r)\s*\.?\s*(\d{1,2})\b/i);
+  const ordM = first.match(/\b(\d{1,2})(?:st|nd|rd|th)[\s-]*round\b/i);
+  const wMap = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9, tenth: 10, eleventh: 11, twelfth: 12 };
+  const wordM = first.match(/\b(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth)[\s-]*round\b/i);
+  const rnd = numM ? numM[1] : ordM ? ordM[1] : wordM ? wMap[wordM[1].toLowerCase()] : null;
+  const rTxt = rnd ? ` • ${rnd}-raund` : "";
+
+  if (/\b(draw|durang)\b/i.test(low)) return "Durang";
+  if (/\bno contest\b/i.test(low)) return "No Contest";
+  if (/\btko\b|technical knockout/i.test(low)) return `TKO${rTxt}`;
+  if (/\bko\b|knockout|knocked out/i.test(low)) return `KO${rTxt}`;
+  if (/\bsub\b|submission|submitted/i.test(low)) return `Sub${rTxt}`;
+  if (/unanimous decision|\bud\b/i.test(low)) return "Qaror (UD)";
+  if (/split decision|\bsd\b/i.test(low)) return "Qaror (SD)";
+  if (/majority decision|\bmd\b/i.test(low)) return "Qaror (MD)";
+  if (/decision|outpointed|points/i.test(low)) return "Ochkolar qarori";
+  return "Yakunlandi";
+}
+
 export function sportClass(sport = "") {
   const s = sport.toLowerCase();
   if (s.includes("ufc")) return "ufc";

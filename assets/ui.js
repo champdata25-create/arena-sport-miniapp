@@ -8,6 +8,7 @@ import {
   formatGroupDateHeader,
   formatRelativeTime,
   formatShortCountdown,
+  formatShortResult,
   formatTimeUz,
   getCountdownInfo,
   getDateKey,
@@ -35,9 +36,10 @@ export function renderFightCard(fight, isSaved) {
   const isFinished = fight.status === "finished";
   const isLive = fight.status === "live";
 
+  const shortResult = formatShortResult(fight.resultMethod);
   const centerHtml = isFinished
     ? `<div class="vs-label">NATIJA</div>
-       <div class="fight-result-pill">${escapeHtml(fight.resultMethod || "Tugadi")}</div>
+       <div class="fight-result-pill">${escapeHtml(shortResult)}</div>
        <div class="fight-tz-note">${escapeHtml(formatTimeUz(fight.date))} • UZ</div>`
     : fight.timeTba
     ? `<div class="vs-label">VS</div>
@@ -604,7 +606,10 @@ export function renderNewsView(state) {
             </div>
             <div class="news-body">
               <div class="news-top-row">
-                <span class="sport-badge ${sportClass(n.sport)}">${escapeHtml(n.sport)}</span>
+                <div style="display:flex;align-items:center;gap:6px">
+                  <span class="sport-badge ${sportClass(n.sport)}">${escapeHtml(n.sport)}</span>
+                  ${n.lang === "uz" ? `<span class="uz-chip">UZ</span>` : ""}
+                </div>
                 <span class="card-date-text">${escapeHtml(formatRelativeTime(n.date))}</span>
               </div>
               <h3 class="news-title">${escapeHtml(n.title)}</h3>
@@ -649,11 +654,12 @@ export function renderFightDetailSheet(fight, isSaved) {
       </div>
     </div>
 
-    ${fight.status === "finished" && fight.resultMethod ? `
+    ${fight.status === "finished" ? `
       <div class="sheet-info-item mb-6" style="background:var(--teal-100);border-color:#a5e5df">
         <span style="color:var(--teal-700)">Yakuniy natija</span>
-        <strong style="color:var(--teal-700)">${escapeHtml(fight.winner === "A" ? fight.fighterA.name : fight.winner === "B" ? fight.fighterB.name : "")} • ${escapeHtml(fight.resultMethod)}</strong>
-      </div>` : ""}
+        <strong style="color:var(--teal-700)">${escapeHtml(fight.winner === "A" ? `${fight.fighterA.name} g'olib • ` : fight.winner === "B" ? `${fight.fighterB.name} g'olib • ` : "")}${escapeHtml(formatShortResult(fight.resultMethod))}</strong>
+      </div>
+      ${fight.resultDetails ? `<div class="sheet-result-note">${escapeHtml(fight.resultDetails)}</div>` : ""}` : ""}
 
     ${(recA.total > 0 || recB.total > 0) ? `
       <div class="tape-row">
@@ -746,15 +752,41 @@ export function renderFootballDetailSheet(match, isSaved) {
 }
 
 export function renderNewsDetailSheet(item) {
+  const hasOriginal = item.titleOriginal && item.titleOriginal !== item.title;
   return `
     <div class="sheet-hero-box">
-      <span class="sport-badge" style="background:rgba(255,255,255,0.22);color:#fff">${escapeHtml(item.sport)} • ${escapeHtml(item.source || "ARENA")}</span>
-      <h2 class="sheet-hero-title" id="sheetTitle" style="font-size:16.5px;line-height:1.3">${escapeHtml(item.title)}</h2>
+      <div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap">
+        <span class="sport-badge" style="background:rgba(255,255,255,0.22);color:#fff">${escapeHtml(item.sport)} • ${escapeHtml(item.source || "ARENA")}</span>
+        ${item.lang === "uz" ? `<span class="sport-badge" style="background:#ffffff;color:#0f3f72">O'zbekcha</span>` : ""}
+      </div>
+      <h2 class="sheet-hero-title" id="sheetTitle" style="font-size:16.5px;line-height:1.35">${escapeHtml(item.title)}</h2>
       <div class="sheet-hero-sub">${escapeHtml(formatDateUz(item.date, true))}</div>
     </div>
-    <p style="font-size:14px;line-height:1.6;color:var(--text-secondary);margin:0 0 18px">
+
+    ${item.image ? `<img class="sheet-news-img" src="${escapeHtml(item.image)}" alt="" loading="lazy" onerror="this.style.display='none'" />` : ""}
+
+    <p class="sheet-news-body">
       ${escapeHtml(item.summary || "To'liq maqolani manba sahifasida o'qishingiz mumkin.")}
     </p>
+
+    ${hasOriginal ? `
+      <details class="orig-toggle">
+        <summary>Asl inglizcha matnni ko'rish</summary>
+        <div class="orig-box">
+          <strong>${escapeHtml(item.titleOriginal)}</strong>
+          ${item.summaryOriginal ? `<p>${escapeHtml(item.summaryOriginal)}</p>` : ""}
+        </div>
+      </details>` : ""}
+
+    <div class="sheet-actions-row">
+      <button class="btn-secondary-pill" type="button" data-share-news="${escapeHtml(item.id)}">
+        ↗ Ulashish
+      </button>
+      <button class="btn-secondary-pill" type="button" data-close-sheet="1">
+        Yopish
+      </button>
+    </div>
+
     ${item.url ? `
       <button class="btn-cta-pill" type="button" data-external-link="${escapeHtml(item.url)}">
         <span class="btn-cta-icon">📰</span>

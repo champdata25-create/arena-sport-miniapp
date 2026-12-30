@@ -266,6 +266,20 @@ document.addEventListener("click", (e) => {
     return;
   }
 
+  const shareNewsBtn = e.target.closest("[data-share-news]");
+  if (shareNewsBtn) {
+    const n = state.news.find((x) => x.id === shareNewsBtn.dataset.shareNews);
+    if (n) {
+      shareToTelegram(`📰 ${n.sport}\n${n.title}\n\n${n.summary || ""}`);
+    }
+    return;
+  }
+
+  if (e.target.closest("[data-close-sheet]")) {
+    closeSheet();
+    return;
+  }
+
   // Refresh button
   if (e.target.closest("[data-refresh]")) {
     refreshData();

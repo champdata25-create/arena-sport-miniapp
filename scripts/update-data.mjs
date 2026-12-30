@@ -65,6 +65,115 @@ function shortCode(team = {}) {
   return (words[0] || "FC").slice(0, 2).toUpperCase();
 }
 
+const ORD_WORDS = {
+  first: 1, second: 2, third: 3, fourth: 4, fifth: 5,
+  sixth: 6, seventh: 7, eighth: 8, ninth: 9, tenth: 10,
+  eleventh: 11, twelfth: 12,
+};
+
+function normName(str = "") {
+  return String(str)
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9\s]/g, " ")
+    .trim();
+}
+
+function extractRound(text = "") {
+  const mNum = text.match(/\b(?:round|rd|r)\s*\.?\s*(\d{1,2})\b/i);
+  if (mNum) return Number(mNum[1]);
+  const mOrd = text.match(/\b(\d{1,2})(?:st|nd|rd|th)[\s-]*round\b/i);
+  if (mOrd) return Number(mOrd[1]);
+  const mWord = text.match(/\b(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth)[\s-]*round\b/i);
+  if (mWord) return ORD_WORDS[mWord[1].toLowerCase()] || null;
+  return null;
+}
+
+function parseFightResult(rawText = "", nameA = "", nameB = "") {
+  const raw = String(rawText || "").trim();
+  if (!raw || /^final$/i.test(raw) || /^full\s*time$/i.test(raw)) {
+    return { winner: null, method: "Yakunlandi", details: "" };
+  }
+  if (/^postponed$/i.test(raw)) {
+    return { winner: null, method: "Qoldirildi", details: "" };
+  }
+  if (/^cancel/i.test(raw)) {
+    return { winner: null, method: "Bekor qilingan", details: "" };
+  }
+
+  // Only inspect first sentence for winner/method (avoids co-main event confusion!)
+  const firstSentence = raw.split(/(?<=[.!?])\s+/)[0] || raw;
+  const low = firstSentence.toLowerCase();
+
+  let winner = null;
+  const verbMatch = firstSentence.match(/\b(defeated|def\.?|beat|knocked out|stopped|submitted|outpointed)\b/i);
+  if (verbMatch) {
+    const beforeVerb = normName(firstSentence.slice(0, verbMatch.index));
+    const nA = normName(nameA);
+    const nB = normName(nameB);
+    const lastA = nA.split(/\s+/).pop() || "";
+    const lastB = nB.split(/\s+/).pop() || "";
+    if (nA && (beforeVerb.includes(nA) || (lastA.length > 2 && beforeVerb.includes(lastA)))) {
+      winner = "A";
+    } else if (nB && (beforeVerb.includes(nB) || (lastB.length > 2 && beforeVerb.includes(lastB)))) {
+      winner = "B";
+    }
+  }
+
+  const rnd = extractRound(firstSentence);
+  const rndSuffix = rnd ? ` • ${rnd}-raund` : "";
+  let method = "Yakunlandi";
+
+  if (/\b(draw|majority draw|split draw|durang)\b/i.test(low)) {
+    method = "Durang";
+  } else if (/\bno contest\b/i.test(low)) {
+    method = "No Contest";
+  } else if (/\btechnical knockout\b|\btko\b/i.test(low)) {
+    method = `TKO${rndSuffix}`;
+  } else if (/\bknockout\b|\bknocked out\b|\bko\b/i.test(low)) {
+    method = `KO${rndSuffix}`;
+  } else if (/\bsubmission\b|\bsubmitted\b|\bsub\b/i.test(low)) {
+    method = `Sub${rndSuffix}`;
+  } else if (/\bunanimous decision\b|\bud\b/i.test(low)) {
+    method = "Qaror (UD)";
+  } else if (/\bsplit decision\b|\bsd\b/i.test(low)) {
+    method = "Qaror (SD)";
+  } else if (/\bmajority decision\b|\bmd\b/i.test(low)) {
+    method = "Qaror (MD)";
+  } else if (/\bdecision\b|\boutpointed\b|\bpoints\b/i.test(low)) {
+    method = "Ochkolar qarori";
+  } else if (raw.length <= 28) {
+    method = raw;
+  }
+
+  return {
+    winner,
+    method,
+    details: raw.length > 28 ? raw : "",
+  };
+}
+
+const translateCache = new Map();
+async function translateToUz(text = "") {
+  const clean = String(text || "").trim();
+  if (!clean) return "";
+  if (translateCache.has(clean)) return translateCache.get(clean);
+
+  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=uz&dt=t&q=${encodeURIComponent(clean)}`;
+  try {
+    const res = await fetchJson(url, 8000);
+    const translated = Array.isArray(res?.[0])
+      ? res[0].map((part) => part?.[0] || "").join("").trim()
+      : "";
+    const out = translated || clean;
+    translateCache.set(clean, out);
+    return out;
+  } catch {
+    return clean;
+  }
+}
+
 async function fetchJson(url, timeoutMs = 12000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -224,10 +333,15 @@ function parseEspnMmaEvent(ev, sportLabel, defaultLeague) {
       if (a?.winner === true) winner = "A";
       else if (b?.winner === true) winner = "B";
     }
-    const methodText =
-      comp?.status?.type?.detail ||
+    const rawMethod =
       comp?.status?.result?.displayName ||
-      (status === "finished" ? "Yakunlangan" : "");
+      comp?.status?.type?.detail ||
+      "";
+    const parsedResult = status === "finished"
+      ? parseFightResult(rawMethod, nameA, nameB)
+      : { winner: null, method: "", details: "" };
+    if (!winner && parsedResult.winner) winner = parsedResult.winner;
+
     const recA = a?.records?.[0]?.summary || "";
     const recB = b?.records?.[0]?.summary || "";
     const venueObj = comp?.venue || ev?.competitions?.[0]?.venue;
@@ -249,7 +363,8 @@ function parseEspnMmaEvent(ev, sportLabel, defaultLeague) {
       timeNote: status === "finished" ? "yakunlangan jang" : "asosiy karta boshlanishi",
       status,
       winner,
-      resultMethod: status === "finished" ? methodText : "",
+      resultMethod: status === "finished" ? parsedResult.method : "",
+      resultDetails: status === "finished" ? parsedResult.details : "",
       weightTitle: [evName, weight].filter(Boolean).join(" • "),
       venue: fullVenue,
       sourceLabel: "espn.com",
@@ -313,18 +428,31 @@ async function fetchTheSportsDbBoxing() {
           : null;
         if (!dateStr || Number.isNaN(Date.parse(dateStr))) continue;
 
+        const parsedResult = target.status === "finished"
+          ? parseFightResult(ev.strResult || "", fA, fB)
+          : { winner: null, method: "", details: "" };
+        const detailsUz = parsedResult.details
+          ? await translateToUz(parsedResult.details)
+          : "";
+        const rawLeagueLabel = (ev.strLeague || "").trim();
+        const niceWeightTitle = !rawLeagueLabel || /^boxing$/i.test(rawLeagueLabel)
+          ? "Professional boks jangi"
+          : rawLeagueLabel;
+
         fights.push({
           id: `tsdb-boxing-${ev.idEvent}`,
           sport: "Boks",
-          league: "Boxing",
+          league: "Boks",
           eventTitle: title,
           date: new Date(dateStr).toISOString(),
           timeTba: !ev.strTime || ev.strTime === "00:00:00",
           timeNote: target.status === "finished" ? "yakunlangan jang" : "taxminiy chiqish vaqti",
           status: target.status,
-          winner: null,
-          resultMethod: target.status === "finished" ? (ev.strResult || "Yakunlangan") : "",
-          weightTitle: ev.strLeague || "Professional boks jangi",
+          winner: parsedResult.winner,
+          resultMethod: target.status === "finished" ? parsedResult.method : "",
+          resultDetails: detailsUz,
+          resultDetailsOriginal: parsedResult.details || "",
+          weightTitle: niceWeightTitle,
           venue: [ev.strVenue, ev.strCity, ev.strCountry].filter(Boolean).join(", ") || "TBA",
           sourceLabel: "thesportsdb.com",
           sourceUrl: "https://www.thesportsdb.com/league/4445-boxing",
@@ -371,7 +499,28 @@ async function fetchNews() {
       console.warn(`[News] ${feed.source} failed: ${err.message}`);
     }
   }
-  return items.sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 24);
+  const sorted = items.sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 22);
+  console.log(`[News] Translating ${sorted.length} articles to Uzbek...`);
+  // Translate headlines & summaries in small batches to avoid rate limits
+  for (let i = 0; i < sorted.length; i += 4) {
+    const batch = sorted.slice(i, i + 4);
+    await Promise.all(
+      batch.map(async (item) => {
+        const origTitle = item.title;
+        const origSummary = item.summary;
+        const [uzTitle, uzSummary] = await Promise.all([
+          translateToUz(origTitle),
+          origSummary ? translateToUz(origSummary) : Promise.resolve(""),
+        ]);
+        item.titleOriginal = origTitle;
+        item.summaryOriginal = origSummary;
+        item.title = uzTitle;
+        item.summary = uzSummary;
+        item.lang = uzTitle !== origTitle ? "uz" : "en";
+      })
+    );
+  }
+  return sorted;
 }
 
 function mergeById(primary, secondary) {
