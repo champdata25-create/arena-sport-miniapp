@@ -73,10 +73,11 @@ export async function loadInitialData() {
  */
 export async function tryLiveEspnRefresh() {
   const now = new Date();
-  const range = `${fmtDateParam(new Date(now.getTime() - 2 * 86400000))}-${fmtDateParam(new Date(now.getTime() + 5 * 86400000))}`;
+  const today = fmtDateParam(now);
   const leagues = [
     { code: "eng.1", name: "Premier League" },
     { code: "esp.1", name: "La Liga" },
+    { code: "ita.1", name: "Serie A" },
     { code: "uefa.champions", name: "Champions League" },
   ];
 
@@ -84,7 +85,7 @@ export async function tryLiveEspnRefresh() {
   for (const l of leagues) {
     try {
       const data = await fetchJson(
-        `https://site.api.espn.com/apis/site/v2/sports/soccer/${l.code}/scoreboard?dates=${range}&limit=25`,
+        `https://site.api.espn.com/apis/site/v2/sports/soccer/${l.code}/scoreboard?dates=${today}&limit=25`,
         5500
       );
       const events = Array.isArray(data?.events) ? data.events : [];

@@ -127,17 +127,27 @@ function extractGoalScorers(comp, homeId, awayId) {
 
 async function fetchFootball() {
   const now = new Date();
-  const from = new Date(now.getTime() - 4 * 86400000);
-  const to = new Date(now.getTime() + 10 * 86400000);
-  const range = `${fmtDateParam(from)}-${fmtDateParam(to)}`;
+  // ESPN soccer scoreboard accepts single-day ?dates=YYYYMMDD (ranges return HTTP 400)
+  const dayOffsets = [-2, -1, 0, 1, 2, 3];
+  const seenIds = new Set();
   const matches = [];
 
   for (const league of SOCCER_LEAGUES) {
-    const url = `https://site.api.espn.com/apis/site/v2/sports/soccer/${league.code}/scoreboard?dates=${range}&limit=60`;
-    try {
-      const data = await fetchJson(url);
+    let leagueCount = 0;
+    const dayPromises = dayOffsets.map((offset) => {
+      const d = new Date(now.getTime() + offset * 86400000);
+      const url = `https://site.api.espn.com/apis/site/v2/sports/soccer/${league.code}/scoreboard?dates=${fmtDateParam(d)}&limit=40`;
+      return fetchJson(url).catch(() => null);
+    });
+    const responses = await Promise.all(dayPromises);
+
+    for (const data of responses) {
       const events = Array.isArray(data?.events) ? data.events : [];
       for (const ev of events) {
+        const uid = `espn-${league.code}-${ev.id}`;
+        if (seenIds.has(uid)) continue;
+        seenIds.add(uid);
+
         const comp = ev?.competitions?.[0];
         const competitors = Array.isArray(comp?.competitors) ? comp.competitors : [];
         if (competitors.length < 2) continue;
@@ -158,7 +168,7 @@ async function fetchFootball() {
           `https://www.espn.com/soccer/scoreboard/_/league/${league.code}`;
 
         matches.push({
-          id: `espn-${league.code}-${ev.id}`,
+          id: uid,
           league: league.name,
           leagueCode: league.code,
           date: dateIso,
@@ -183,11 +193,10 @@ async function fetchFootball() {
           scorersHome: scorers.home,
           scorersAway: scorers.away,
         });
+        leagueCount += 1;
       }
-      console.log(`[Football] ${league.name}: fetched ${events.length} events`);
-    } catch (err) {
-      console.warn(`[Football] ${league.name} failed: ${err.message}`);
     }
+    console.log(`[Football] ${league.name}: fetched ${leagueCount} events`);
   }
   return matches;
 }
@@ -283,8 +292,8 @@ async function fetchEspnMma(slug, sportLabel, defaultLeague) {
 
 async function fetchTheSportsDbBoxing() {
   const urls = [
-    { url: "https://www.thesportsdb.com/api/v1/json/3/eventsnextleague.php?id=4445", status: "scheduled" },
-    { url: "https://www.thesportsdb.com/api/v1/json/3/eventspastleague.php?id=4445", status: "finished" },
+    { url: "https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php?id=4445", status: "scheduled" },
+    { url: "https://www.thesportsdb.com/api/v1/json/123/eventspastleague.php?id=4445", status: "finished" },
   ];
   const fights = [];
   for (const target of urls) {
@@ -335,9 +344,9 @@ async function fetchTheSportsDbBoxing() {
 async function fetchNews() {
   const feeds = [
     { sport: "UFC", url: "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/news?limit=6", source: "ESPN MMA" },
-    { sport: "Boks", url: "https://site.api.espn.com/apis/site/v2/sports/boxing/news?limit=6", source: "ESPN Boxing" },
-    { sport: "Futbol", url: "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/news?limit=6", source: "ESPN Soccer" },
-    { sport: "Futbol", url: "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/news?limit=4", source: "ESPN UCL" },
+    { sport: "Futbol", url: "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/news?limit=6", source: "ESPN Premier League" },
+    { sport: "Futbol", url: "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/news?limit=5", source: "ESPN La Liga" },
+    { sport: "Futbol", url: "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/news?limit=5", source: "ESPN UCL" },
   ];
   const items = [];
   for (const feed of feeds) {

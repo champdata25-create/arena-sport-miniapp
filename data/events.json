@@ -1,67 +1,161 @@
 {
   "meta": {
-    "updatedAt": "2026-12-30T16:30:00Z",
-    "mode": "seed",
+    "updatedAt": "2026-12-30T16:55:54.996Z",
+    "mode": "live",
     "sources": [
       "ESPN Public API",
       "TheSportsDB",
-      "ARENA Curated Schedule"
+      "ARENA Curated"
     ],
-    "note": "Boshlang'ich jadval. GitHub Actions ishga tushganda avtomatik jonli yangilanadi."
+    "counts": {
+      "fights": 36,
+      "football": 32
+    }
   },
   "fights": [
     {
-      "id": "boxing-miller-yoka-20261230",
-      "sport": "Boks",
-      "league": "Heavyweight",
-      "eventTitle": "Miller vs Yoka",
-      "date": "2026-12-30T21:55:00Z",
-      "timeTba": false,
-      "timeNote": "taxminiy chiqish vaqti",
-      "status": "scheduled",
-      "weightTitle": "Og'ir vazn, titulsiz • 12 raund",
-      "venue": "Grand Arena, Akkra, Gana • DAZN",
-      "sourceLabel": "matchroomboxing.com",
-      "sourceUrl": "https://www.matchroomboxing.com/",
-      "featured": true,
-      "fighterA": {
-        "name": "Jarrell Miller",
-        "record": "28-1-2",
-        "country": "US",
-        "flag": "🇺🇸"
-      },
-      "fighterB": {
-        "name": "Tony Yoka",
-        "record": "16-3-0",
-        "country": "FR",
-        "flag": "🇫🇷"
-      }
-    },
-    {
-      "id": "mma-pfl-nemkov-ferreira-20270102",
+      "id": "espn-mma-401914115",
       "sport": "MMA",
-      "league": "PFL Global",
-      "eventTitle": "PFL Super Fight",
-      "date": "2027-01-02T17:00:00Z",
+      "league": "PFL",
+      "eventTitle": "PFL Lyon",
+      "date": "2026-12-19T20:00Z",
       "timeTba": false,
-      "timeNote": "asosiy karta boshlanishi",
-      "status": "scheduled",
-      "weightTitle": "PFL • Og'ir vazn chempionligi",
-      "venue": "Kingdom Arena, Ar-Riyod • ESPN+",
-      "sourceLabel": "pflmma.com",
-      "sourceUrl": "https://www.pflmma.com/",
+      "timeNote": "yakunlangan jang",
+      "status": "finished",
+      "winner": "A",
+      "resultMethod": "Final",
+      "weightTitle": "PFL Lyon • Bantamweight",
+      "venue": "LDLC Arena, Lyon, France • ESPN+",
+      "sourceLabel": "espn.com",
+      "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600061422/league/pfl",
       "featured": true,
       "fighterA": {
-        "name": "Vadim Nemkov",
-        "record": "18-2-0",
-        "country": "RU",
+        "name": "Taylor Lapilus",
+        "record": "26-4-0",
+        "country": "",
         "flag": "🥊"
       },
       "fighterB": {
-        "name": "Renan Ferreira",
-        "record": "13-4-0",
-        "country": "BR",
-        "flag": "🇧🇷"
+        "name": "Mitch McKee",
+        "record": "11-1-0",
+        "country": "",
+        "flag": "🥊"
+      }
+    },
+    {
+      "id": "espn-mma-401919662",
+      "sport": "MMA",
+      "league": "PFL",
+      "eventTitle": "PFL Lyon",
+      "date": "2026-12-19T20:00Z",
+      "timeTba": false,
+      "timeNote": "yakunlangan jang",
+      "status": "finished",
+      "winner": "A",
+      "resultMethod": "Final",
+      "weightTitle": "PFL Lyon • Middleweight",
+      "venue": "LDLC Arena, Lyon, France • ESPN+",
+      "sourceLabel": "espn.com",
+      "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600061422/league/pfl",
+      "featured": false,
+      "fighterA": {
+        "name": "Bryan Battle",
+        "record": "14-3-0",
+        "country": "",
+        "flag": "🥊"
+      },
+      "fighterB": {
+        "name": "Boris Mbarga Atangana",
+        "record": "9-1-0",
+        "country": "",
+        "flag": "🥊"
+      }
+    },
+    {
+      "id": "espn-mma-401924503",
+      "sport": "MMA",
+      "league": "PFL",
+      "eventTitle": "PFL Lyon",
+      "date": "2026-12-19T20:00Z",
+      "timeTba": false,
+      "timeNote": "yakunlangan jang",
+      "status": "finished",
+      "winner": "A",
+      "resultMethod": "Final",
+      "weightTitle": "PFL Lyon • Welterweight",
+      "venue": "LDLC Arena, Lyon, France • ESPN+",
+      "sourceLabel": "espn.com",
+      "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600061422/league/pfl",
+      "featured": false,
+      "fighterA": {
+        "name": "Abdoul Abdouraguimov",
+        "record": "21-1-0",
+        "country": "",
+        "flag": "🥊"
+      },
+      "fighterB": {
+        "name": "Andreeas Binder",
+        "record": "12-3-0",
+        "country": "",
+        "flag": "🥊"
+      }
+    },
+    {
+      "id": "espn-mma-401935633",
+      "sport": "MMA",
+      "league": "PFL",
+      "eventTitle": "PFL Lyon",
+      "date": "2026-12-19T20:00Z",
+      "timeTba": false,
+      "timeNote": "yakunlangan jang",
+      "status": "finished",
+      "winner": "A",
+      "resultMethod": "Final",
+      "weightTitle": "PFL Lyon",
+      "venue": "LDLC Arena, Lyon, France • ESPN+",
+      "sourceLabel": "espn.com",
+      "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600061422/league/pfl",
+      "featured": false,
+      "fighterA": {
+        "name": "Alex Lohoré",
+        "record": "27-12-0",
+        "country": "",
+        "flag": "🥊"
+      },
+      "fighterB": {
+        "name": "Oualy Tandia",
+        "record": "6-1-0",
+        "country": "",
+        "flag": "🥊"
+      }
+    },
+    {
+      "id": "tsdb-boxing-2646698",
+      "sport": "Boks",
+      "league": "Boxing",
+      "eventTitle": "Jake Paul vs Cédric Doumbé",
+      "date": "2026-12-24T12:30:00.000Z",
+      "timeTba": false,
+      "timeNote": "yakunlangan jang",
+      "status": "finished",
+      "winner": null,
+      "resultMethod": "Cédric Doumbé defeated Jake Paul by sixth-round knockout at Coca-Cola Arena in Dubai. The former GLORY kickboxing world champion ended the cruiserweight contest with a powerful left hook, handing Paul his second consecutive defeat. In the co-main event, Chantelle Cameron retained her unified super welterweight world titles with a unanimous decision victory over Mikaela Mayer, while Alistair Overeem knocked out Errol Zimmerman in the fifth round.",
+      "weightTitle": "Boxing",
+      "venue": "Coca-Cola Arena, Dubai, United Arab Emirates",
+      "sourceLabel": "thesportsdb.com",
+      "sourceUrl": "https://www.thesportsdb.com/league/4445-boxing",
+      "featured": false,
+      "fighterA": {
+        "name": "Jake Paul",
+        "record": "",
+        "country": "",
+        "flag": "🥊"
+      },
+      "fighterB": {
+        "name": "Cédric Doumbé",
+        "record": "",
+        "country": "",
+        "flag": "🥊"
       }
     },
     {
@@ -92,57 +186,119 @@
       }
     },
     {
-      "id": "ufc-fn-imavov-borralho-20270116",
+      "id": "espn-ufc-401932014",
       "sport": "UFC",
-      "league": "UFC Fight Night",
-      "eventTitle": "UFC Fight Night: Vegas",
-      "date": "2027-01-16T22:00:00Z",
+      "league": "UFC",
+      "eventTitle": "UFC Fight Night",
+      "date": "2027-01-17T01:00Z",
       "timeTba": false,
       "timeNote": "asosiy karta boshlanishi",
       "status": "scheduled",
-      "weightTitle": "UFC • Middleweight asosiy jangi",
-      "venue": "T-Mobile Arena, Las-Vegas • ESPN+",
-      "sourceLabel": "ufc.com",
-      "sourceUrl": "https://www.ufc.com/events",
-      "featured": false,
+      "winner": null,
+      "resultMethod": "",
+      "weightTitle": "UFC Fight Night • Featherweight",
+      "venue": "American Airlines Center, Dallas, USA • Paramount+",
+      "sourceLabel": "espn.com",
+      "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062421/league/ufc",
+      "featured": true,
       "fighterA": {
-        "name": "Nassourdine Imavov",
-        "record": "16-4-0",
-        "country": "FR",
-        "flag": "🇫🇷"
+        "name": "Steve Garcia",
+        "record": "19-6-0",
+        "country": "",
+        "flag": "🥋"
       },
       "fighterB": {
-        "name": "Caio Borralho",
-        "record": "17-1-0",
-        "country": "BR",
-        "flag": "🇧🇷"
+        "name": "Yair Rodriguez",
+        "record": "21-5-0",
+        "country": "",
+        "flag": "🥋"
       }
     },
     {
-      "id": "mma-one-malykhin-reug-20270117",
-      "sport": "MMA",
-      "league": "ONE Championship",
-      "eventTitle": "ONE 174: Doha",
-      "date": "2027-01-17T14:30:00Z",
+      "id": "espn-ufc-401934435",
+      "sport": "UFC",
+      "league": "UFC",
+      "eventTitle": "UFC Fight Night",
+      "date": "2027-01-17T01:00Z",
       "timeTba": false,
       "timeNote": "asosiy karta boshlanishi",
       "status": "scheduled",
-      "weightTitle": "ONE • Og'ir vazn revansh jangi",
-      "venue": "Lusail Arena, Doha • YouTube Live",
-      "sourceLabel": "onefc.com",
-      "sourceUrl": "https://www.onefc.com/events/",
+      "winner": null,
+      "resultMethod": "",
+      "weightTitle": "UFC Fight Night • Welterweight",
+      "venue": "American Airlines Center, Dallas, USA • Paramount+",
+      "sourceLabel": "espn.com",
+      "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062421/league/ufc",
       "featured": false,
       "fighterA": {
-        "name": "Anatoly Malykhin",
-        "record": "14-1-0",
-        "country": "RU",
-        "flag": "🥊"
+        "name": "Roberto Soldić",
+        "record": "22-4-0",
+        "country": "",
+        "flag": "🥋"
       },
       "fighterB": {
-        "name": "Oumar Kane",
-        "record": "7-1-0",
-        "country": "SN",
-        "flag": "🇸🇳"
+        "name": "Daniel Rodriguez",
+        "record": "20-6-0",
+        "country": "",
+        "flag": "🥋"
+      }
+    },
+    {
+      "id": "espn-ufc-401934436",
+      "sport": "UFC",
+      "league": "UFC",
+      "eventTitle": "UFC Fight Night",
+      "date": "2027-01-17T01:00Z",
+      "timeTba": false,
+      "timeNote": "asosiy karta boshlanishi",
+      "status": "scheduled",
+      "winner": null,
+      "resultMethod": "",
+      "weightTitle": "UFC Fight Night • Welterweight",
+      "venue": "American Airlines Center, Dallas, USA • Paramount+",
+      "sourceLabel": "espn.com",
+      "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062421/league/ufc",
+      "featured": false,
+      "fighterA": {
+        "name": "Chidi Njokuani",
+        "record": "26-12-0",
+        "country": "",
+        "flag": "🥋"
+      },
+      "fighterB": {
+        "name": "Ignacio Bahamondes",
+        "record": "18-7-0",
+        "country": "",
+        "flag": "🥋"
+      }
+    },
+    {
+      "id": "espn-ufc-401936033",
+      "sport": "UFC",
+      "league": "UFC",
+      "eventTitle": "UFC Fight Night",
+      "date": "2027-01-17T01:00Z",
+      "timeTba": false,
+      "timeNote": "asosiy karta boshlanishi",
+      "status": "scheduled",
+      "winner": null,
+      "resultMethod": "",
+      "weightTitle": "UFC Fight Night • Welterweight",
+      "venue": "American Airlines Center, Dallas, USA • Paramount+",
+      "sourceLabel": "espn.com",
+      "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062421/league/ufc",
+      "featured": false,
+      "fighterA": {
+        "name": "Chris Curtis",
+        "record": "32-13-0",
+        "country": "",
+        "flag": "🥋"
+      },
+      "fighterB": {
+        "name": "Geoff Neal",
+        "record": "16-8-0",
+        "country": "",
+        "flag": "🥋"
       }
     },
     {
@@ -173,6 +329,122 @@
       }
     },
     {
+      "id": "espn-ufc-401934437",
+      "sport": "UFC",
+      "league": "UFC",
+      "eventTitle": "UFC Fight Night",
+      "date": "2027-01-24T01:00Z",
+      "timeTba": false,
+      "timeNote": "asosiy karta boshlanishi",
+      "status": "scheduled",
+      "winner": null,
+      "resultMethod": "",
+      "weightTitle": "UFC Fight Night • Welterweight",
+      "venue": "Meta APEX, Las Vegas, USA • Paramount+",
+      "sourceLabel": "espn.com",
+      "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062900/league/ufc",
+      "featured": true,
+      "fighterA": {
+        "name": "Sean Brady",
+        "record": "19-2-0",
+        "country": "",
+        "flag": "🥋"
+      },
+      "fighterB": {
+        "name": "Gabriel Bonfim",
+        "record": "20-1-0",
+        "country": "",
+        "flag": "🥋"
+      }
+    },
+    {
+      "id": "espn-ufc-401937493",
+      "sport": "UFC",
+      "league": "UFC",
+      "eventTitle": "UFC Fight Night",
+      "date": "2027-01-24T01:00Z",
+      "timeTba": false,
+      "timeNote": "asosiy karta boshlanishi",
+      "status": "scheduled",
+      "winner": null,
+      "resultMethod": "",
+      "weightTitle": "UFC Fight Night • Featherweight",
+      "venue": "Meta APEX, Las Vegas, USA • Paramount+",
+      "sourceLabel": "espn.com",
+      "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062900/league/ufc",
+      "featured": false,
+      "fighterA": {
+        "name": "Pat Sabatini",
+        "record": "22-5-0",
+        "country": "",
+        "flag": "🥋"
+      },
+      "fighterB": {
+        "name": "Vinicius Oliveira",
+        "record": "24-4-0",
+        "country": "",
+        "flag": "🥋"
+      }
+    },
+    {
+      "id": "espn-ufc-401937494",
+      "sport": "UFC",
+      "league": "UFC",
+      "eventTitle": "UFC Fight Night",
+      "date": "2027-01-24T01:00Z",
+      "timeTba": false,
+      "timeNote": "asosiy karta boshlanishi",
+      "status": "scheduled",
+      "winner": null,
+      "resultMethod": "",
+      "weightTitle": "UFC Fight Night • Welterweight",
+      "venue": "Meta APEX, Las Vegas, USA • Paramount+",
+      "sourceLabel": "espn.com",
+      "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062900/league/ufc",
+      "featured": false,
+      "fighterA": {
+        "name": "Neil Magny",
+        "record": "32-15-0",
+        "country": "",
+        "flag": "🥋"
+      },
+      "fighterB": {
+        "name": "Daniil Donchenko",
+        "record": "16-2-0",
+        "country": "",
+        "flag": "🥋"
+      }
+    },
+    {
+      "id": "espn-ufc-401954268",
+      "sport": "UFC",
+      "league": "UFC",
+      "eventTitle": "UFC Fight Night",
+      "date": "2027-01-24T01:00Z",
+      "timeTba": false,
+      "timeNote": "asosiy karta boshlanishi",
+      "status": "scheduled",
+      "winner": null,
+      "resultMethod": "",
+      "weightTitle": "UFC Fight Night • Heavyweight",
+      "venue": "Meta APEX, Las Vegas, USA • Paramount+",
+      "sourceLabel": "espn.com",
+      "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062900/league/ufc",
+      "featured": false,
+      "fighterA": {
+        "name": "Curtis Blaydes",
+        "record": "20-6-0",
+        "country": "",
+        "flag": "🥋"
+      },
+      "fighterB": {
+        "name": "Tyrell Fortune",
+        "record": "18-4-0",
+        "country": "",
+        "flag": "🥋"
+      }
+    },
+    {
       "id": "boxing-dubois-parker-20270131",
       "sport": "Boks",
       "league": "WBO Heavyweight",
@@ -197,6 +469,122 @@
         "record": "36-4-0",
         "country": "NZ",
         "flag": "🇳🇿"
+      }
+    },
+    {
+      "id": "espn-ufc-401931631",
+      "sport": "UFC",
+      "league": "UFC",
+      "eventTitle": "UFC 336",
+      "date": "2027-01-31T01:00Z",
+      "timeTba": false,
+      "timeNote": "asosiy karta boshlanishi",
+      "status": "scheduled",
+      "winner": null,
+      "resultMethod": "",
+      "weightTitle": "UFC 336 • Flyweight",
+      "venue": "Scotiabank Arena, Toronto, Canada • Paramount+",
+      "sourceLabel": "espn.com",
+      "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062191/league/ufc",
+      "featured": true,
+      "fighterA": {
+        "name": "Manel Kape",
+        "record": "23-7-0",
+        "country": "",
+        "flag": "🥋"
+      },
+      "fighterB": {
+        "name": "Joshua Van",
+        "record": "18-2-0",
+        "country": "",
+        "flag": "🥋"
+      }
+    },
+    {
+      "id": "espn-ufc-401930620",
+      "sport": "UFC",
+      "league": "UFC",
+      "eventTitle": "UFC 336",
+      "date": "2027-01-31T01:00Z",
+      "timeTba": false,
+      "timeNote": "asosiy karta boshlanishi",
+      "status": "scheduled",
+      "winner": null,
+      "resultMethod": "",
+      "weightTitle": "UFC 336 • Welterweight",
+      "venue": "Scotiabank Arena, Toronto, Canada • Paramount+",
+      "sourceLabel": "espn.com",
+      "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062191/league/ufc",
+      "featured": false,
+      "fighterA": {
+        "name": "Carlos Prates",
+        "record": "24-7-0",
+        "country": "",
+        "flag": "🥋"
+      },
+      "fighterB": {
+        "name": "Michael Morales",
+        "record": "19-0-0",
+        "country": "",
+        "flag": "🥋"
+      }
+    },
+    {
+      "id": "espn-ufc-401936458",
+      "sport": "UFC",
+      "league": "UFC",
+      "eventTitle": "UFC 336",
+      "date": "2027-01-31T01:00Z",
+      "timeTba": false,
+      "timeNote": "asosiy karta boshlanishi",
+      "status": "scheduled",
+      "winner": null,
+      "resultMethod": "",
+      "weightTitle": "UFC 336 • Heavyweight",
+      "venue": "Scotiabank Arena, Toronto, Canada • Paramount+",
+      "sourceLabel": "espn.com",
+      "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062191/league/ufc",
+      "featured": false,
+      "fighterA": {
+        "name": "Gable Steveson",
+        "record": "4-1-0",
+        "country": "",
+        "flag": "🥋"
+      },
+      "fighterB": {
+        "name": "Terrance Chatman",
+        "record": "5-2-0",
+        "country": "",
+        "flag": "🥋"
+      }
+    },
+    {
+      "id": "espn-ufc-401930621",
+      "sport": "UFC",
+      "league": "UFC",
+      "eventTitle": "UFC 336",
+      "date": "2027-01-31T01:00Z",
+      "timeTba": false,
+      "timeNote": "asosiy karta boshlanishi",
+      "status": "scheduled",
+      "winner": null,
+      "resultMethod": "",
+      "weightTitle": "UFC 336 • Lightweight",
+      "venue": "Scotiabank Arena, Toronto, Canada • Paramount+",
+      "sourceLabel": "espn.com",
+      "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062191/league/ufc",
+      "featured": false,
+      "fighterA": {
+        "name": "Michael Johnson",
+        "record": "25-20-0",
+        "country": "",
+        "flag": "🥋"
+      },
+      "fighterB": {
+        "name": "Lance Gibson Jr.",
+        "record": "10-2-0",
+        "country": "",
+        "flag": "🥋"
       }
     },
     {
@@ -254,381 +642,1254 @@
       }
     },
     {
-      "id": "boxing-bivol-beterbiev-arch-20261220",
-      "sport": "Boks",
-      "league": "Undisputed",
-      "eventTitle": "Jalolov vs Hrgovic",
-      "date": "2026-12-20T20:30:00Z",
-      "timeTba": false,
-      "timeNote": "yakunlangan jang",
-      "status": "finished",
-      "winner": "A",
-      "resultMethod": "KO • 6-raund (2:14)",
-      "weightTitle": "Og'ir vazn • WBA saralash jangi",
-      "venue": "Humo Arena, Toshkent • Sport TV",
-      "sourceLabel": "boxrec.com",
-      "sourceUrl": "https://boxrec.com/",
-      "featured": false,
-      "fighterA": {
-        "name": "Bakhodir Jalolov",
-        "record": "15-0-0",
-        "country": "UZ",
-        "flag": "🇺🇿"
-      },
-      "fighterB": {
-        "name": "Filip Hrgovic",
-        "record": "17-2-0",
-        "country": "HR",
-        "flag": "🇭🇷"
-      }
-    },
-    {
-      "id": "ufc-335-topuria-volk-arch-20261219",
+      "id": "espn-ufc-401932036",
       "sport": "UFC",
-      "league": "UFC 335",
-      "eventTitle": "UFC 335: Topuria vs Evloev",
-      "date": "2026-12-19T03:00:00Z",
+      "league": "UFC",
+      "eventTitle": "UFC Fight Night",
+      "date": "2027-02-06T22:00Z",
       "timeTba": false,
-      "timeNote": "yakunlangan jang",
-      "status": "finished",
-      "winner": "A",
-      "resultMethod": "TKO • 3-raund (4:02)",
-      "weightTitle": "UFC 335 • Featherweight tituli",
-      "venue": "Las-Vegas, AQSh • ESPN+",
-      "sourceLabel": "ufc.com",
-      "sourceUrl": "https://www.ufc.com/events",
-      "featured": false,
+      "timeNote": "asosiy karta boshlanishi",
+      "status": "scheduled",
+      "winner": null,
+      "resultMethod": "",
+      "weightTitle": "UFC Fight Night • Lightweight",
+      "venue": "Afterpay Arena, Sydney, Australia • Paramount+",
+      "sourceLabel": "espn.com",
+      "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062420/league/ufc",
+      "featured": true,
       "fighterA": {
-        "name": "Ilia Topuria",
-        "record": "17-0-0",
-        "country": "GE",
-        "flag": "🇬🇪"
+        "name": "Benoît Saint Denis",
+        "record": "17-4-0",
+        "country": "",
+        "flag": "🥋"
       },
       "fighterB": {
-        "name": "Movsar Evloev",
-        "record": "19-1-0",
-        "country": "RU",
-        "flag": "🥊"
+        "name": "Quillan Salkilld",
+        "record": "13-1-0",
+        "country": "",
+        "flag": "🥋"
       }
     },
     {
-      "id": "mma-ruziboev-arch-20261214",
-      "sport": "MMA",
-      "league": "UFC Fight Night",
-      "eventTitle": "Ruziboev vs Kopylov",
-      "date": "2026-12-14T02:00:00Z",
+      "id": "espn-ufc-401932975",
+      "sport": "UFC",
+      "league": "UFC",
+      "eventTitle": "UFC Fight Night",
+      "date": "2027-02-06T22:00Z",
       "timeTba": false,
-      "timeNote": "yakunlangan jang",
-      "status": "finished",
-      "winner": "A",
-      "resultMethod": "UD • 3 raund (29-28, 29-28, 30-27)",
-      "weightTitle": "Middleweight • Asosiy karta",
-      "venue": "APEX, Las-Vegas • ESPN+",
+      "timeNote": "asosiy karta boshlanishi",
+      "status": "scheduled",
+      "winner": null,
+      "resultMethod": "",
+      "weightTitle": "UFC Fight Night • Light Heavyweight",
+      "venue": "Afterpay Arena, Sydney, Australia • Paramount+",
       "sourceLabel": "espn.com",
-      "sourceUrl": "https://www.espn.com/mma/",
+      "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062420/league/ufc",
       "featured": false,
       "fighterA": {
-        "name": "Nursulton Ruziboev",
-        "record": "36-9-2",
-        "country": "UZ",
-        "flag": "🇺🇿"
+        "name": "Robert Whittaker",
+        "record": "28-9-0",
+        "country": "",
+        "flag": "🥋"
       },
       "fighterB": {
-        "name": "Roman Kopylov",
-        "record": "13-4-0",
-        "country": "RU",
-        "flag": "🥊"
+        "name": "Bogdan Guskov",
+        "record": "18-4-1",
+        "country": "",
+        "flag": "🥋"
+      }
+    },
+    {
+      "id": "espn-ufc-401933123",
+      "sport": "UFC",
+      "league": "UFC",
+      "eventTitle": "UFC Fight Night",
+      "date": "2027-02-06T22:00Z",
+      "timeTba": false,
+      "timeNote": "asosiy karta boshlanishi",
+      "status": "scheduled",
+      "winner": null,
+      "resultMethod": "",
+      "weightTitle": "UFC Fight Night • Featherweight",
+      "venue": "Afterpay Arena, Sydney, Australia • Paramount+",
+      "sourceLabel": "espn.com",
+      "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062420/league/ufc",
+      "featured": false,
+      "fighterA": {
+        "name": "JooSang Yoo",
+        "record": "9-2-0",
+        "country": "",
+        "flag": "🥋"
+      },
+      "fighterB": {
+        "name": "Marwan Rahiki",
+        "record": "9-1-0",
+        "country": "",
+        "flag": "🥋"
+      }
+    },
+    {
+      "id": "espn-ufc-401933122",
+      "sport": "UFC",
+      "league": "UFC",
+      "eventTitle": "UFC Fight Night",
+      "date": "2027-02-06T22:00Z",
+      "timeTba": false,
+      "timeNote": "asosiy karta boshlanishi",
+      "status": "scheduled",
+      "winner": null,
+      "resultMethod": "",
+      "weightTitle": "UFC Fight Night • Featherweight",
+      "venue": "Afterpay Arena, Sydney, Australia • Paramount+",
+      "sourceLabel": "espn.com",
+      "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062420/league/ufc",
+      "featured": false,
+      "fighterA": {
+        "name": "Joanderson Brito",
+        "record": "20-5-1",
+        "country": "",
+        "flag": "🥋"
+      },
+      "fighterB": {
+        "name": "Kaan Ofli",
+        "record": "15-4-1",
+        "country": "",
+        "flag": "🥋"
+      }
+    },
+    {
+      "id": "espn-ufc-401934439",
+      "sport": "UFC",
+      "league": "UFC",
+      "eventTitle": "UFC Fight Night",
+      "date": "2027-02-14T01:00Z",
+      "timeTba": false,
+      "timeNote": "asosiy karta boshlanishi",
+      "status": "scheduled",
+      "winner": null,
+      "resultMethod": "",
+      "weightTitle": "UFC Fight Night • Middleweight",
+      "venue": "Rocket Arena, Cleveland, USA • Paramount+",
+      "sourceLabel": "espn.com",
+      "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062901/league/ufc",
+      "featured": true,
+      "fighterA": {
+        "name": "Joe Pyfer",
+        "record": "16-3-0",
+        "country": "",
+        "flag": "🥋"
+      },
+      "fighterB": {
+        "name": "Bo Nickal",
+        "record": "9-1-0",
+        "country": "",
+        "flag": "🥋"
+      }
+    },
+    {
+      "id": "espn-ufc-401940407",
+      "sport": "UFC",
+      "league": "UFC",
+      "eventTitle": "UFC Fight Night",
+      "date": "2027-02-14T01:00Z",
+      "timeTba": false,
+      "timeNote": "asosiy karta boshlanishi",
+      "status": "scheduled",
+      "winner": null,
+      "resultMethod": "",
+      "weightTitle": "UFC Fight Night • Bantamweight",
+      "venue": "Rocket Arena, Cleveland, USA • Paramount+",
+      "sourceLabel": "espn.com",
+      "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062901/league/ufc",
+      "featured": false,
+      "fighterA": {
+        "name": "Cody Garbrandt",
+        "record": "15-8-0",
+        "country": "",
+        "flag": "🥋"
+      },
+      "fighterB": {
+        "name": "Carlos Vera",
+        "record": "12-4-0",
+        "country": "",
+        "flag": "🥋"
+      }
+    },
+    {
+      "id": "espn-ufc-401940408",
+      "sport": "UFC",
+      "league": "UFC",
+      "eventTitle": "UFC Fight Night",
+      "date": "2027-02-14T01:00Z",
+      "timeTba": false,
+      "timeNote": "asosiy karta boshlanishi",
+      "status": "scheduled",
+      "winner": null,
+      "resultMethod": "",
+      "weightTitle": "UFC Fight Night • Heavyweight",
+      "venue": "Rocket Arena, Cleveland, USA • Paramount+",
+      "sourceLabel": "espn.com",
+      "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062901/league/ufc",
+      "featured": false,
+      "fighterA": {
+        "name": "Thomas Petersen",
+        "record": "12-5-0",
+        "country": "",
+        "flag": "🥋"
+      },
+      "fighterB": {
+        "name": "Jovan Leka",
+        "record": "14-2-0",
+        "country": "",
+        "flag": "🥋"
+      }
+    },
+    {
+      "id": "espn-ufc-401944368",
+      "sport": "UFC",
+      "league": "UFC",
+      "eventTitle": "UFC Fight Night",
+      "date": "2027-02-14T01:00Z",
+      "timeTba": false,
+      "timeNote": "asosiy karta boshlanishi",
+      "status": "scheduled",
+      "winner": null,
+      "resultMethod": "",
+      "weightTitle": "UFC Fight Night • W Flyweight",
+      "venue": "Rocket Arena, Cleveland, USA • Paramount+",
+      "sourceLabel": "espn.com",
+      "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062901/league/ufc",
+      "featured": false,
+      "fighterA": {
+        "name": "Wang Cong",
+        "record": "10-2-0",
+        "country": "",
+        "flag": "🥋"
+      },
+      "fighterB": {
+        "name": "Manon Fiorot",
+        "record": "13-3-0",
+        "country": "",
+        "flag": "🥋"
+      }
+    },
+    {
+      "id": "espn-ufc-401934441",
+      "sport": "UFC",
+      "league": "UFC",
+      "eventTitle": "UFC 337",
+      "date": "2027-02-21T01:00Z",
+      "timeTba": false,
+      "timeNote": "asosiy karta boshlanishi",
+      "status": "scheduled",
+      "winner": null,
+      "resultMethod": "",
+      "weightTitle": "UFC 337 • Middleweight",
+      "venue": "Kia Center, Orlando, USA • Paramount+",
+      "sourceLabel": "espn.com",
+      "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062902/league/ufc",
+      "featured": true,
+      "fighterA": {
+        "name": "Sean Strickland",
+        "record": "31-7-0",
+        "country": "",
+        "flag": "🥋"
+      },
+      "fighterB": {
+        "name": "Nassourdine Imavov",
+        "record": "17-4-0",
+        "country": "",
+        "flag": "🥋"
+      }
+    },
+    {
+      "id": "espn-ufc-401942241",
+      "sport": "UFC",
+      "league": "UFC",
+      "eventTitle": "UFC 337",
+      "date": "2027-02-21T01:00Z",
+      "timeTba": false,
+      "timeNote": "asosiy karta boshlanishi",
+      "status": "scheduled",
+      "winner": null,
+      "resultMethod": "",
+      "weightTitle": "UFC 337 • Welterweight",
+      "venue": "Kia Center, Orlando, USA • Paramount+",
+      "sourceLabel": "espn.com",
+      "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062902/league/ufc",
+      "featured": false,
+      "fighterA": {
+        "name": "Jorge Masvidal",
+        "record": "35-17-0",
+        "country": "",
+        "flag": "🥋"
+      },
+      "fighterB": {
+        "name": "Mike Perry",
+        "record": "15-9-0",
+        "country": "",
+        "flag": "🥋"
+      }
+    },
+    {
+      "id": "espn-ufc-401944367",
+      "sport": "UFC",
+      "league": "UFC",
+      "eventTitle": "UFC 337",
+      "date": "2027-02-21T01:00Z",
+      "timeTba": false,
+      "timeNote": "asosiy karta boshlanishi",
+      "status": "scheduled",
+      "winner": null,
+      "resultMethod": "",
+      "weightTitle": "UFC 337 • Bantamweight",
+      "venue": "Kia Center, Orlando, USA • Paramount+",
+      "sourceLabel": "espn.com",
+      "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062902/league/ufc",
+      "featured": false,
+      "fighterA": {
+        "name": "Rob Font",
+        "record": "22-10-0",
+        "country": "",
+        "flag": "🥋"
+      },
+      "fighterB": {
+        "name": "Charles Jourdain",
+        "record": "18-9-1",
+        "country": "",
+        "flag": "🥋"
+      }
+    },
+    {
+      "id": "espn-ufc-401945369",
+      "sport": "UFC",
+      "league": "UFC",
+      "eventTitle": "UFC 337",
+      "date": "2027-02-21T01:00Z",
+      "timeTba": false,
+      "timeNote": "asosiy karta boshlanishi",
+      "status": "scheduled",
+      "winner": null,
+      "resultMethod": "",
+      "weightTitle": "UFC 337 • Middleweight",
+      "venue": "Kia Center, Orlando, USA • Paramount+",
+      "sourceLabel": "espn.com",
+      "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600062902/league/ufc",
+      "featured": false,
+      "fighterA": {
+        "name": "Gregory Rodrigues",
+        "record": "20-6-0",
+        "country": "",
+        "flag": "🥋"
+      },
+      "fighterB": {
+        "name": "Caio Borralho",
+        "record": "19-2-0",
+        "country": "",
+        "flag": "🥋"
+      }
+    },
+    {
+      "id": "espn-ufc-401942199",
+      "sport": "UFC",
+      "league": "UFC",
+      "eventTitle": "UFC Fight Night",
+      "date": "2027-02-27T22:00Z",
+      "timeTba": false,
+      "timeNote": "asosiy karta boshlanishi",
+      "status": "scheduled",
+      "winner": null,
+      "resultMethod": "",
+      "weightTitle": "UFC Fight Night",
+      "venue": "Meta APEX, Las Vegas, USA • Paramount+",
+      "sourceLabel": "espn.com",
+      "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600063620/league/ufc",
+      "featured": false,
+      "fighterA": {
+        "name": "TBA",
+        "record": "",
+        "country": "",
+        "flag": "🥋"
+      },
+      "fighterB": {
+        "name": "Opponent TBA",
+        "record": "",
+        "country": "",
+        "flag": "🥋"
+      }
+    },
+    {
+      "id": "espn-ufc-401942198",
+      "sport": "UFC",
+      "league": "UFC",
+      "eventTitle": "UFC Fight Night",
+      "date": "2027-02-28T01:00Z",
+      "timeTba": false,
+      "timeNote": "asosiy karta boshlanishi",
+      "status": "scheduled",
+      "winner": null,
+      "resultMethod": "",
+      "weightTitle": "UFC Fight Night • Lightweight",
+      "venue": "Meta APEX, Las Vegas, USA • Paramount+",
+      "sourceLabel": "espn.com",
+      "sourceUrl": "https://www.espn.com/mma/fightcenter/_/id/600063620/league/ufc",
+      "featured": true,
+      "fighterA": {
+        "name": "Rafael Fiziev",
+        "record": "14-5-0",
+        "country": "",
+        "flag": "🥋"
+      },
+      "fighterB": {
+        "name": "Esteban Ribovics",
+        "record": "17-3-0",
+        "country": "",
+        "flag": "🥋"
       }
     }
   ],
   "football": [
     {
-      "id": "epl-ars-mun-20261230",
+      "id": "espn-eng.1-401879190",
       "league": "Premier League",
       "leagueCode": "eng.1",
-      "date": "2026-12-30T16:30:00Z",
-      "status": "live",
-      "statusText": "Jonli • 72'",
-      "venue": "Emirates Stadium, London",
-      "sourceUrl": "https://www.espn.com/soccer/",
+      "date": "2026-12-29T19:30Z",
+      "status": "finished",
+      "statusText": "Tugadi",
+      "venue": "The MKM Stadium, Hull",
+      "sourceUrl": "https://www.espn.com/soccer/match/_/gameId/401879190/leeds-united-hull-city",
       "home": {
-        "name": "Arsenal",
-        "short": "AR",
-        "color": "#a61c2b",
-        "score": 2
+        "name": "Hull",
+        "short": "HU",
+        "color": "#f28800",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
+        "score": 0
       },
       "away": {
-        "name": "Manchester United",
-        "short": "MU",
-        "color": "#1d6878",
+        "name": "Leeds",
+        "short": "LE",
+        "color": "#ffffff",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
+        "score": 5
+      },
+      "scorersHome": [],
+      "scorersAway": [
+        "D. Calvert-Lewin 5' (P)",
+        "J. Justin 37'",
+        "N. Elvedi 40'",
+        "A. Stach 80'",
+        "A. Stach 87'"
+      ]
+    },
+    {
+      "id": "espn-eng.1-401879186",
+      "league": "Premier League",
+      "leagueCode": "eng.1",
+      "date": "2026-12-29T19:30Z",
+      "status": "finished",
+      "statusText": "Tugadi",
+      "venue": "Tottenham Hotspur Stadium, London",
+      "sourceUrl": "https://www.espn.com/soccer/match/_/gameId/401879186/brighton-hove-albion-tottenham-hotspur",
+      "home": {
+        "name": "Spurs",
+        "short": "TO",
+        "color": "#ffffff",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
         "score": 1
       },
-      "scorersHome": ["Saka 24'", "Havertz 61'"],
-      "scorersAway": ["Bruno 45+1'"]
-    },
-    {
-      "id": "epl-che-avl-20261230",
-      "league": "Premier League",
-      "leagueCode": "eng.1",
-      "date": "2026-12-30T20:00:00Z",
-      "status": "scheduled",
-      "statusText": "",
-      "venue": "Stamford Bridge, London",
-      "sourceUrl": "https://www.espn.com/soccer/",
-      "home": {
-        "name": "Chelsea",
-        "short": "CH",
-        "color": "#1e4fa3",
-        "score": null
-      },
       "away": {
-        "name": "Aston Villa",
-        "short": "AV",
-        "color": "#7a2c4f",
-        "score": null
-      },
-      "scorersHome": [],
-      "scorersAway": []
-    },
-    {
-      "id": "laliga-rma-bar-20261231",
-      "league": "La Liga",
-      "leagueCode": "esp.1",
-      "date": "2026-12-31T18:00:00Z",
-      "status": "scheduled",
-      "statusText": "",
-      "venue": "Santiago Bernabeu, Madrid",
-      "sourceUrl": "https://www.espn.com/soccer/",
-      "home": {
-        "name": "Real Madrid",
-        "short": "RM",
-        "color": "#1c4b8f",
-        "score": null
-      },
-      "away": {
-        "name": "Barcelona",
-        "short": "BC",
-        "color": "#8f1d42",
-        "score": null
-      },
-      "scorersHome": [],
-      "scorersAway": []
-    },
-    {
-      "id": "seriea-int-mil-20270102",
-      "league": "Serie A",
-      "leagueCode": "ita.1",
-      "date": "2027-01-02T19:45:00Z",
-      "status": "scheduled",
-      "statusText": "",
-      "venue": "San Siro, Milan",
-      "sourceUrl": "https://www.espn.com/soccer/",
-      "home": {
-        "name": "Inter Milan",
-        "short": "IN",
-        "color": "#0e4d92",
-        "score": null
-      },
-      "away": {
-        "name": "AC Milan",
-        "short": "AC",
-        "color": "#9b1f2e",
-        "score": null
-      },
-      "scorersHome": [],
-      "scorersAway": []
-    },
-    {
-      "id": "ucl-mci-psg-20270105",
-      "league": "Champions League",
-      "leagueCode": "uefa.champions",
-      "date": "2027-01-05T20:00:00Z",
-      "status": "scheduled",
-      "statusText": "",
-      "venue": "Etihad Stadium, Manchester",
-      "sourceUrl": "https://www.espn.com/soccer/",
-      "home": {
-        "name": "Manchester City",
-        "short": "MC",
-        "color": "#2f85c4",
-        "score": null
-      },
-      "away": {
-        "name": "PSG",
-        "short": "PS",
-        "color": "#1e3a6e",
-        "score": null
-      },
-      "scorersHome": [],
-      "scorersAway": []
-    },
-    {
-      "id": "epl-bri-ips-20261229",
-      "league": "Premier League",
-      "leagueCode": "eng.1",
-      "date": "2026-12-29T14:00:00Z",
-      "status": "pending",
-      "statusText": "Natija kutilmoqda",
-      "venue": "Amex Stadium, Brighton",
-      "sourceUrl": "https://www.espn.com/soccer/",
-      "home": {
         "name": "Brighton",
-        "short": "BR",
-        "color": "#0284c7",
-        "score": null
+        "short": "BH",
+        "color": "#0606fa",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
+        "score": 1
       },
-      "away": {
-        "name": "Ipswich Town",
-        "short": "IT",
-        "color": "#1d4ed8",
-        "score": null
-      },
-      "scorersHome": [],
-      "scorersAway": []
+      "scorersHome": [
+        "O. Marmoush 4'"
+      ],
+      "scorersAway": [
+        "C. Kostoulas 33'"
+      ]
     },
     {
-      "id": "epl-nfo-eve-20261229",
+      "id": "espn-eng.1-401879192",
       "league": "Premier League",
       "leagueCode": "eng.1",
-      "date": "2026-12-29T14:00:00Z",
-      "status": "pending",
-      "statusText": "Natija kutilmoqda",
-      "venue": "City Ground, Nottingham",
-      "sourceUrl": "https://www.espn.com/soccer/",
+      "date": "2026-12-29T20:15Z",
+      "status": "finished",
+      "statusText": "Tugadi",
+      "venue": "Hill Dickinson Stadium, Liverpool",
+      "sourceUrl": "https://www.espn.com/soccer/match/_/gameId/401879192/manchester-city-everton",
       "home": {
-        "name": "Nottingham Forest",
-        "short": "NF",
-        "color": "#0f766e",
-        "score": null
-      },
-      "away": {
         "name": "Everton",
         "short": "EV",
-        "color": "#1e40af",
-        "score": null
-      },
-      "scorersHome": [],
-      "scorersAway": []
-    },
-    {
-      "id": "epl-sun-cry-20261229",
-      "league": "Premier League",
-      "leagueCode": "eng.1",
-      "date": "2026-12-29T14:00:00Z",
-      "status": "pending",
-      "statusText": "Natija kutilmoqda",
-      "venue": "Stadium of Light, Sunderland",
-      "sourceUrl": "https://www.espn.com/soccer/",
-      "home": {
-        "name": "Sunderland",
-        "short": "SU",
-        "color": "#0369a1",
-        "score": null
+        "color": "#0606fa",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
+        "score": 0
       },
       "away": {
-        "name": "Crystal Palace",
-        "short": "CP",
-        "color": "#15803d",
-        "score": null
-      },
-      "scorersHome": [],
-      "scorersAway": []
-    },
-    {
-      "id": "epl-liv-tot-20261227",
-      "league": "Premier League",
-      "leagueCode": "eng.1",
-      "date": "2026-12-27T17:30:00Z",
-      "status": "finished",
-      "statusText": "Tugadi",
-      "venue": "Anfield, Liverpool",
-      "sourceUrl": "https://www.espn.com/soccer/",
-      "home": {
-        "name": "Liverpool",
-        "short": "LI",
-        "color": "#16a34a",
-        "score": 2
-      },
-      "away": {
-        "name": "Tottenham",
-        "short": "TO",
-        "color": "#6d28d9",
-        "score": 1
-      },
-      "scorersHome": ["Gakpo 37', 83'"],
-      "scorersAway": ["Maddison 55'"]
-    },
-    {
-      "id": "epl-bou-cov-20261227",
-      "league": "Premier League",
-      "leagueCode": "eng.1",
-      "date": "2026-12-27T15:00:00Z",
-      "status": "finished",
-      "statusText": "Tugadi",
-      "venue": "Vitality Stadium, Bournemouth",
-      "sourceUrl": "https://www.espn.com/soccer/",
-      "home": {
-        "name": "Bournemouth",
-        "short": "BO",
-        "color": "#0d9488",
-        "score": 1
-      },
-      "away": {
-        "name": "Coventry City",
-        "short": "CC",
-        "color": "#be123c",
-        "score": 1
-      },
-      "scorersHome": [],
-      "scorersAway": []
-    },
-    {
-      "id": "epl-lee-ful-20261227",
-      "league": "Premier League",
-      "leagueCode": "eng.1",
-      "date": "2026-12-27T15:00:00Z",
-      "status": "finished",
-      "statusText": "Tugadi",
-      "venue": "Elland Road, Leeds",
-      "sourceUrl": "https://www.espn.com/soccer/",
-      "home": {
-        "name": "Leeds United",
-        "short": "LU",
-        "color": "#b45309",
-        "score": 3
-      },
-      "away": {
-        "name": "Fulham",
-        "short": "FU",
-        "color": "#4d7c0f",
+        "name": "Man City",
+        "short": "MN",
+        "color": "#99c5ea",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
         "score": 0
       },
       "scorersHome": [],
       "scorersAway": []
     },
     {
-      "id": "epl-mci-hul-20261227",
+      "id": "espn-eng.1-401878730",
       "league": "Premier League",
       "leagueCode": "eng.1",
-      "date": "2026-12-27T15:00:00Z",
-      "status": "finished",
-      "statusText": "Tugadi",
-      "venue": "Etihad Stadium, Manchester",
-      "sourceUrl": "https://www.espn.com/soccer/",
+      "date": "2026-12-30T19:30Z",
+      "status": "scheduled",
+      "statusText": "",
+      "venue": "Coventry Building Society Arena, Coventry",
+      "sourceUrl": "https://www.espn.com/soccer/match/_/gameId/401878730/brentford-coventry-city",
       "home": {
-        "name": "Manchester City",
-        "short": "MC",
-        "color": "#1d4ed8",
-        "score": 2
+        "name": "Coventry",
+        "short": "CO",
+        "color": "#87cced",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
+        "score": null
       },
       "away": {
-        "name": "Hull City",
-        "short": "HC",
-        "color": "#4338ca",
-        "score": 1
+        "name": "Brentford",
+        "short": "BR",
+        "color": "#f42727",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
+        "score": null
       },
-      "scorersHome": ["Haaland 42', 76'"],
-      "scorersAway": ["Ansah 86'"]
+      "scorersHome": [],
+      "scorersAway": []
+    },
+    {
+      "id": "espn-eng.1-401879193",
+      "league": "Premier League",
+      "leagueCode": "eng.1",
+      "date": "2026-12-30T19:30Z",
+      "status": "scheduled",
+      "statusText": "",
+      "venue": "Selhurst Park, London",
+      "sourceUrl": "https://www.espn.com/soccer/match/_/gameId/401879193/afc-bournemouth-crystal-palace",
+      "home": {
+        "name": "C Palace",
+        "short": "CR",
+        "color": "#0202fb",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
+        "score": null
+      },
+      "away": {
+        "name": "Bournemouth",
+        "short": "BO",
+        "color": "#f42727",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
+        "score": null
+      },
+      "scorersHome": [],
+      "scorersAway": []
+    },
+    {
+      "id": "espn-eng.1-401879191",
+      "league": "Premier League",
+      "leagueCode": "eng.1",
+      "date": "2026-12-30T19:30Z",
+      "status": "scheduled",
+      "statusText": "",
+      "venue": "Craven Cottage, London",
+      "sourceUrl": "https://www.espn.com/soccer/match/_/gameId/401879191/arsenal-fulham",
+      "home": {
+        "name": "Fulham",
+        "short": "FU",
+        "color": "#ffffff",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
+        "score": null
+      },
+      "away": {
+        "name": "Arsenal",
+        "short": "AR",
+        "color": "#e20520",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
+        "score": null
+      },
+      "scorersHome": [],
+      "scorersAway": []
+    },
+    {
+      "id": "espn-eng.1-401879188",
+      "league": "Premier League",
+      "leagueCode": "eng.1",
+      "date": "2026-12-30T19:30Z",
+      "status": "scheduled",
+      "statusText": "",
+      "venue": "Old Trafford, Manchester",
+      "sourceUrl": "https://www.espn.com/soccer/match/_/gameId/401879188/sunderland-manchester-united",
+      "home": {
+        "name": "Man Utd",
+        "short": "MA",
+        "color": "#da020e",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
+        "score": null
+      },
+      "away": {
+        "name": "Sunderland",
+        "short": "SU",
+        "color": "#EB172B",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
+        "score": null
+      },
+      "scorersHome": [],
+      "scorersAway": []
+    },
+    {
+      "id": "espn-eng.1-401879187",
+      "league": "Premier League",
+      "leagueCode": "eng.1",
+      "date": "2026-12-30T19:30Z",
+      "status": "scheduled",
+      "statusText": "",
+      "venue": "St. James' Park, Newcastle-upon-Tyne",
+      "sourceUrl": "https://www.espn.com/soccer/match/_/gameId/401879187/nottingham-forest-newcastle-united",
+      "home": {
+        "name": "Newcastle",
+        "short": "NE",
+        "color": "#000000",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
+        "score": null
+      },
+      "away": {
+        "name": "Nottm Forest",
+        "short": "NF",
+        "color": "#c8102e",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png",
+        "score": null
+      },
+      "scorersHome": [],
+      "scorersAway": []
+    },
+    {
+      "id": "espn-eng.1-401879194",
+      "league": "Premier League",
+      "leagueCode": "eng.1",
+      "date": "2026-12-30T20:15Z",
+      "status": "scheduled",
+      "statusText": "",
+      "venue": "Villa Park, Birmingham",
+      "sourceUrl": "https://www.espn.com/soccer/match/_/gameId/401879194/liverpool-aston-villa",
+      "home": {
+        "name": "Aston Villa",
+        "short": "AV",
+        "color": "#660e36",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+        "score": null
+      },
+      "away": {
+        "name": "Liverpool",
+        "short": "LI",
+        "color": "#d11317",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+        "score": null
+      },
+      "scorersHome": [],
+      "scorersAway": []
+    },
+    {
+      "id": "espn-eng.1-401879189",
+      "league": "Premier League",
+      "leagueCode": "eng.1",
+      "date": "2026-12-30T20:15Z",
+      "status": "scheduled",
+      "statusText": "",
+      "venue": "Portman Road, Ipswich",
+      "sourceUrl": "https://www.espn.com/soccer/match/_/gameId/401879189/chelsea-ipswich-town",
+      "home": {
+        "name": "Ipswich",
+        "short": "IP",
+        "color": "#0000fa",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
+        "score": null
+      },
+      "away": {
+        "name": "Chelsea",
+        "short": "CH",
+        "color": "#144992",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
+        "score": null
+      },
+      "scorersHome": [],
+      "scorersAway": []
+    },
+    {
+      "id": "espn-eng.1-401879182",
+      "league": "Premier League",
+      "leagueCode": "eng.1",
+      "date": "2027-01-01T20:00Z",
+      "status": "scheduled",
+      "statusText": "",
+      "venue": "Elland Road, Leeds",
+      "sourceUrl": "https://www.espn.com/soccer/match/_/gameId/401879182/everton-leeds-united",
+      "home": {
+        "name": "Leeds",
+        "short": "LE",
+        "color": "#ffffff",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
+        "score": null
+      },
+      "away": {
+        "name": "Everton",
+        "short": "EV",
+        "color": "#0606fa",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
+        "score": null
+      },
+      "scorersHome": [],
+      "scorersAway": []
+    },
+    {
+      "id": "espn-ita.1-401875057",
+      "league": "Serie A",
+      "leagueCode": "ita.1",
+      "date": "2027-01-02T11:30Z",
+      "status": "scheduled",
+      "statusText": "",
+      "venue": "Unipol Domus, Cagliari",
+      "sourceUrl": "https://www.espn.com/soccer/match/_/gameId/401875057/genoa-cagliari",
+      "home": {
+        "name": "Cagliari",
+        "short": "CA",
+        "color": "#282846",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2925.png",
+        "score": null
+      },
+      "away": {
+        "name": "Genoa",
+        "short": "GE",
+        "color": "#08305d",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3263.png",
+        "score": null
+      },
+      "scorersHome": [],
+      "scorersAway": []
+    },
+    {
+      "id": "espn-eng.1-401878728",
+      "league": "Premier League",
+      "leagueCode": "eng.1",
+      "date": "2027-01-02T12:30Z",
+      "status": "scheduled",
+      "statusText": "",
+      "venue": "American Express Stadium, Falmer",
+      "sourceUrl": "https://www.espn.com/soccer/match/_/gameId/401878728/manchester-united-brighton-hove-albion",
+      "home": {
+        "name": "Brighton",
+        "short": "BH",
+        "color": "#0606fa",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
+        "score": null
+      },
+      "away": {
+        "name": "Man Utd",
+        "short": "MA",
+        "color": "#da020e",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
+        "score": null
+      },
+      "scorersHome": [],
+      "scorersAway": []
+    },
+    {
+      "id": "espn-esp.1-401882750",
+      "league": "La Liga",
+      "leagueCode": "esp.1",
+      "date": "2027-01-02T13:00Z",
+      "status": "scheduled",
+      "statusText": "",
+      "venue": "Estadio de Vallecas, Madrid",
+      "sourceUrl": "https://www.espn.com/soccer/match/_/gameId/401882750/atletico-madrid-rayo-vallecano",
+      "home": {
+        "name": "Rayo",
+        "short": "RA",
+        "color": "#ffffff",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/101.png",
+        "score": null
+      },
+      "away": {
+        "name": "Atlético",
+        "short": "AT",
+        "color": "#ca3624",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
+        "score": null
+      },
+      "scorersHome": [],
+      "scorersAway": []
+    },
+    {
+      "id": "espn-ita.1-401875014",
+      "league": "Serie A",
+      "leagueCode": "ita.1",
+      "date": "2027-01-02T14:00Z",
+      "status": "scheduled",
+      "statusText": "",
+      "venue": "Stadio Artemio Franchi, Firenze",
+      "sourceUrl": "https://www.espn.com/soccer/match/_/gameId/401875014/lazio-fiorentina",
+      "home": {
+        "name": "Fiorentina",
+        "short": "FI",
+        "color": "#4c1d84",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/109.png",
+        "score": null
+      },
+      "away": {
+        "name": "Lazio",
+        "short": "LA",
+        "color": "#74bde7",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
+        "score": null
+      },
+      "scorersHome": [],
+      "scorersAway": []
+    },
+    {
+      "id": "espn-ita.1-401875042",
+      "league": "Serie A",
+      "leagueCode": "ita.1",
+      "date": "2027-01-02T14:00Z",
+      "status": "scheduled",
+      "statusText": "",
+      "venue": "Stadio Olimpico Grande Torino, Torino",
+      "sourceUrl": "https://www.espn.com/soccer/match/_/gameId/401875042/venezia-torino",
+      "home": {
+        "name": "Torino",
+        "short": "TO",
+        "color": "#9f0000",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/239.png",
+        "score": null
+      },
+      "away": {
+        "name": "Venezia",
+        "short": "VE",
+        "color": "#000000",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17530.png",
+        "score": null
+      },
+      "scorersHome": [],
+      "scorersAway": []
+    },
+    {
+      "id": "espn-eng.1-401879185",
+      "league": "Premier League",
+      "leagueCode": "eng.1",
+      "date": "2027-01-02T15:00Z",
+      "status": "scheduled",
+      "statusText": "",
+      "venue": "Emirates Stadium, London",
+      "sourceUrl": "https://www.espn.com/soccer/match/_/gameId/401879185/ipswich-town-arsenal",
+      "home": {
+        "name": "Arsenal",
+        "short": "AR",
+        "color": "#e20520",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
+        "score": null
+      },
+      "away": {
+        "name": "Ipswich",
+        "short": "IP",
+        "color": "#0000fa",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
+        "score": null
+      },
+      "scorersHome": [],
+      "scorersAway": []
+    },
+    {
+      "id": "espn-eng.1-401879184",
+      "league": "Premier League",
+      "leagueCode": "eng.1",
+      "date": "2027-01-02T15:00Z",
+      "status": "scheduled",
+      "statusText": "",
+      "venue": "Gtech Community Stadium, Brentford",
+      "sourceUrl": "https://www.espn.com/soccer/match/_/gameId/401879184/crystal-palace-brentford",
+      "home": {
+        "name": "Brentford",
+        "short": "BR",
+        "color": "#f42727",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
+        "score": null
+      },
+      "away": {
+        "name": "C Palace",
+        "short": "CR",
+        "color": "#0202fb",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
+        "score": null
+      },
+      "scorersHome": [],
+      "scorersAway": []
+    },
+    {
+      "id": "espn-eng.1-401879181",
+      "league": "Premier League",
+      "leagueCode": "eng.1",
+      "date": "2027-01-02T15:00Z",
+      "status": "scheduled",
+      "statusText": "",
+      "venue": "Anfield, Liverpool",
+      "sourceUrl": "https://www.espn.com/soccer/match/_/gameId/401879181/coventry-city-liverpool",
+      "home": {
+        "name": "Liverpool",
+        "short": "LI",
+        "color": "#d11317",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+        "score": null
+      },
+      "away": {
+        "name": "Coventry",
+        "short": "CO",
+        "color": "#87cced",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
+        "score": null
+      },
+      "scorersHome": [],
+      "scorersAway": []
+    },
+    {
+      "id": "espn-eng.1-401879179",
+      "league": "Premier League",
+      "leagueCode": "eng.1",
+      "date": "2027-01-02T15:00Z",
+      "status": "scheduled",
+      "statusText": "",
+      "venue": "The City Ground, Nottingham",
+      "sourceUrl": "https://www.espn.com/soccer/match/_/gameId/401879179/fulham-nottingham-forest",
+      "home": {
+        "name": "Nottm Forest",
+        "short": "NF",
+        "color": "#c8102e",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png",
+        "score": null
+      },
+      "away": {
+        "name": "Fulham",
+        "short": "FU",
+        "color": "#ffffff",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
+        "score": null
+      },
+      "scorersHome": [],
+      "scorersAway": []
+    },
+    {
+      "id": "espn-eng.1-401879178",
+      "league": "Premier League",
+      "leagueCode": "eng.1",
+      "date": "2027-01-02T15:00Z",
+      "status": "scheduled",
+      "statusText": "",
+      "venue": "Stadium of Light, Sunderland",
+      "sourceUrl": "https://www.espn.com/soccer/match/_/gameId/401879178/hull-city-sunderland",
+      "home": {
+        "name": "Sunderland",
+        "short": "SU",
+        "color": "#EB172B",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
+        "score": null
+      },
+      "away": {
+        "name": "Hull",
+        "short": "HU",
+        "color": "#f28800",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
+        "score": null
+      },
+      "scorersHome": [],
+      "scorersAway": []
+    },
+    {
+      "id": "espn-esp.1-401882753",
+      "league": "La Liga",
+      "leagueCode": "esp.1",
+      "date": "2027-01-02T15:15Z",
+      "status": "scheduled",
+      "statusText": "",
+      "venue": "Estadi Ciutat de València, Manises",
+      "sourceUrl": "https://www.espn.com/soccer/match/_/gameId/401882753/valencia-levante",
+      "home": {
+        "name": "Levante",
+        "short": "LE",
+        "color": "#C8142F",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1538.png",
+        "score": null
+      },
+      "away": {
+        "name": "Valencia",
+        "short": "VA",
+        "color": "#ffffff",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/94.png",
+        "score": null
+      },
+      "scorersHome": [],
+      "scorersAway": []
+    },
+    {
+      "id": "espn-fra.1-401876367",
+      "league": "Ligue 1",
+      "leagueCode": "fra.1",
+      "date": "2027-01-02T16:00Z",
+      "status": "scheduled",
+      "statusText": "",
+      "venue": "Stade Francis-Le Blé, Brest",
+      "sourceUrl": "https://www.espn.com/soccer/match/_/gameId/401876367/marseille-brest",
+      "home": {
+        "name": "Brest",
+        "short": "BR",
+        "color": "#ef2f24",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6997.png",
+        "score": null
+      },
+      "away": {
+        "name": "Marseille",
+        "short": "OL",
+        "color": "#ffffff",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/176.png",
+        "score": null
+      },
+      "scorersHome": [],
+      "scorersAway": []
+    },
+    {
+      "id": "espn-ita.1-401875076",
+      "league": "Serie A",
+      "leagueCode": "ita.1",
+      "date": "2027-01-02T17:00Z",
+      "status": "scheduled",
+      "statusText": "",
+      "venue": "Olimpico, Roma",
+      "sourceUrl": "https://www.espn.com/soccer/match/_/gameId/401875076/frosinone-as-roma",
+      "home": {
+        "name": "AS Roma",
+        "short": "AR",
+        "color": "#990a2c",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/104.png",
+        "score": null
+      },
+      "away": {
+        "name": "Frosinone",
+        "short": "FR",
+        "color": "#FACF08",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4057.png",
+        "score": null
+      },
+      "scorersHome": [],
+      "scorersAway": []
+    },
+    {
+      "id": "espn-eng.1-401878729",
+      "league": "Premier League",
+      "leagueCode": "eng.1",
+      "date": "2027-01-02T17:30Z",
+      "status": "scheduled",
+      "statusText": "",
+      "venue": "Vitality Stadium, Bournemouth",
+      "sourceUrl": "https://www.espn.com/soccer/match/_/gameId/401878729/aston-villa-afc-bournemouth",
+      "home": {
+        "name": "Bournemouth",
+        "short": "BO",
+        "color": "#f42727",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
+        "score": null
+      },
+      "away": {
+        "name": "Aston Villa",
+        "short": "AV",
+        "color": "#660e36",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+        "score": null
+      },
+      "scorersHome": [],
+      "scorersAway": []
+    },
+    {
+      "id": "espn-esp.1-401882748",
+      "league": "La Liga",
+      "leagueCode": "esp.1",
+      "date": "2027-01-02T17:30Z",
+      "status": "scheduled",
+      "statusText": "",
+      "venue": "Reale Arena, San Sebastian",
+      "sourceUrl": "https://www.espn.com/soccer/match/_/gameId/401882748/osasuna-real-sociedad",
+      "home": {
+        "name": "Real Sociedad",
+        "short": "RS",
+        "color": "#3366CC",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
+        "score": null
+      },
+      "away": {
+        "name": "Osasuna",
+        "short": "OS",
+        "color": "#cd0000",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/97.png",
+        "score": null
+      },
+      "scorersHome": [],
+      "scorersAway": []
+    },
+    {
+      "id": "espn-ita.1-401874986",
+      "league": "Serie A",
+      "leagueCode": "ita.1",
+      "date": "2027-01-02T19:45Z",
+      "status": "scheduled",
+      "statusText": "",
+      "venue": "U-Power Stadium, Monza",
+      "sourceUrl": "https://www.espn.com/soccer/match/_/gameId/401874986/ac-milan-monza",
+      "home": {
+        "name": "Monza",
+        "short": "MO",
+        "color": "#C8142F",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+        "score": null
+      },
+      "away": {
+        "name": "Milan",
+        "short": "MI",
+        "color": "#e4002b",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
+        "score": null
+      },
+      "scorersHome": [],
+      "scorersAway": []
+    },
+    {
+      "id": "espn-esp.1-401882754",
+      "league": "La Liga",
+      "leagueCode": "esp.1",
+      "date": "2027-01-02T20:00Z",
+      "status": "scheduled",
+      "statusText": "",
+      "venue": "RCDE Stadium, Barcelona",
+      "sourceUrl": "https://www.espn.com/soccer/match/_/gameId/401882754/barcelona-espanyol",
+      "home": {
+        "name": "Espanyol",
+        "short": "ES",
+        "color": "#3366CC",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/88.png",
+        "score": null
+      },
+      "away": {
+        "name": "Barcelona",
+        "short": "BA",
+        "color": "#990000",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
+        "score": null
+      },
+      "scorersHome": [],
+      "scorersAway": []
+    },
+    {
+      "id": "espn-fra.1-401876363",
+      "league": "Ligue 1",
+      "leagueCode": "fra.1",
+      "date": "2027-01-02T20:00Z",
+      "status": "scheduled",
+      "statusText": "",
+      "venue": "Stade Louis II, Monaco",
+      "sourceUrl": "https://www.espn.com/soccer/match/_/gameId/401876363/nice-as-monaco",
+      "home": {
+        "name": "Monaco",
+        "short": "MO",
+        "color": "#E91514",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/174.png",
+        "score": null
+      },
+      "away": {
+        "name": "Nice",
+        "short": "NI",
+        "color": "#ef2f24",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2502.png",
+        "score": null
+      },
+      "scorersHome": [],
+      "scorersAway": []
+    },
+    {
+      "id": "espn-fra.1-401876364",
+      "league": "Ligue 1",
+      "leagueCode": "fra.1",
+      "date": "2027-01-02T20:00Z",
+      "status": "scheduled",
+      "statusText": "",
+      "venue": "Stade du Moustoir - Yves Allainmat, Lorient",
+      "sourceUrl": "https://www.espn.com/soccer/match/_/gameId/401876364/aj-auxerre-lorient",
+      "home": {
+        "name": "Lorient",
+        "short": "LO",
+        "color": "#f46100",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/273.png",
+        "score": null
+      },
+      "away": {
+        "name": "Auxerre",
+        "short": "AU",
+        "color": "#ffffff",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/172.png",
+        "score": null
+      },
+      "scorersHome": [],
+      "scorersAway": []
+    },
+    {
+      "id": "espn-fra.1-401876361",
+      "league": "Ligue 1",
+      "leagueCode": "fra.1",
+      "date": "2027-01-02T20:00Z",
+      "status": "scheduled",
+      "statusText": "",
+      "venue": "Stadium Municipal de Toulouse, Toulouse",
+      "sourceUrl": "https://www.espn.com/soccer/match/_/gameId/401876361/angers-toulouse",
+      "home": {
+        "name": "Toulouse",
+        "short": "TO",
+        "color": "#560080",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/179.png",
+        "score": null
+      },
+      "away": {
+        "name": "Angers",
+        "short": "AN",
+        "color": "#1a1a1a",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7868.png",
+        "score": null
+      },
+      "scorersHome": [],
+      "scorersAway": []
+    },
+    {
+      "id": "espn-fra.1-401876360",
+      "league": "Ligue 1",
+      "leagueCode": "fra.1",
+      "date": "2027-01-02T20:00Z",
+      "status": "scheduled",
+      "statusText": "",
+      "venue": "Stade de l'Aube, Paris",
+      "sourceUrl": "https://www.espn.com/soccer/match/_/gameId/401876360/stade-rennais-troyes",
+      "home": {
+        "name": "Troyes",
+        "short": "TR",
+        "color": "#0000bf",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/170.png",
+        "score": null
+      },
+      "away": {
+        "name": "Rennes",
+        "short": "RE",
+        "color": "#ef2f24",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/169.png",
+        "score": null
+      },
+      "scorersHome": [],
+      "scorersAway": []
     }
   ]
 }

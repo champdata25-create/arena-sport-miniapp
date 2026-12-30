@@ -1,50 +1,225 @@
 {
-  "updatedAt": "2026-12-30T16:30:00Z",
+  "updatedAt": "2026-12-30T16:55:54.997Z",
   "items": [
     {
-      "id": "news-1",
-      "sport": "Boks",
-      "title": "Daniel Dubois va Joseph Parker WBO og'ir vazn chempionligi uchun ringga ko'tariladi",
-      "summary": "Manchesterdagi Co-op Live arenasida o'tadigan super jang 31-yanvar kuni O'zbekiston vaqti bilan 04:00 da boshlanishi kutilmoqda.",
-      "date": "2026-12-30T11:00:00Z",
-      "source": "Matchroom Boxing",
-      "url": "https://www.matchroomboxing.com/"
-    },
-    {
-      "id": "news-2",
-      "sport": "UFC",
-      "title": "UFC 336 asosiy janglari rasman tasdiqlandi: Van vs Kape va Prates vs Morales",
-      "summary": "Torontodagi Scotiabank Arenada bir kechada ikkita chempionlik jangi bo'lib o'tadi. Asosiy karta Toshkent vaqti bilan 07:00 da start oladi.",
-      "date": "2026-12-29T18:20:00Z",
-      "source": "UFC.com",
-      "url": "https://www.ufc.com/news"
-    },
-    {
-      "id": "news-3",
+      "id": "news-futbol-c773f7959c064",
       "sport": "Futbol",
-      "title": "Premier League qishki marafoni: Liverpool va Manchester City muhim ochkolarni qo'lga kiritdi",
-      "summary": "Gakpo dubli Liverpoolga Tottenham ustidan g'alaba keltirdi, Haaland esa Manchester City uchun ikkita hal qiluvchi gol urdi.",
-      "date": "2026-12-28T21:10:00Z",
-      "source": "ESPN Soccer",
-      "url": "https://www.espn.com/soccer/"
+      "title": "Transfer rumors, news: PSG step up interest in Man United winger Amad Diallo",
+      "summary": "Manchester United winger Amad Diallo will be allowed to leave in January and could move to Paris Saint-Germain. Transfer Talk has the latest.",
+      "date": "2026-12-30T15:48:10Z",
+      "source": "ESPN Premier League",
+      "url": "https://www.espn.com/soccer/story/_/id/50918388/transfer-rumors-news-psg-manchester-united-amad-diallo",
+      "image": "https://a.espncdn.com/photo/2026/1108/r1743054_1296x729_16-9.jpg"
     },
     {
-      "id": "news-4",
-      "sport": "MMA",
-      "title": "PFL va ONE Championship yanvar oyi asosiy turnirlari jadvali e'lon qilindi",
-      "summary": "Ar-Riyod va Dohada og'ir vazn toifasidagi yirik to'qnashuvlar muxlislarni kutmoqda.",
-      "date": "2026-12-28T09:40:00Z",
+      "id": "news-ufc-c16fb33f2c885",
+      "sport": "UFC",
+      "title": "Which fighters will hold the 11 UFC championships at the end of 2027?",
+      "summary": "Jeff Wagenheim makes his annual predictions on the UFC stars who will end 2027 wearing gold.",
+      "date": "2026-12-30T13:14:12Z",
       "source": "ESPN MMA",
-      "url": "https://www.espn.com/mma/"
+      "url": "https://www.espn.com/mma/story/_/id/50902564/predicting-11-ufc-champions-end-2027",
+      "image": "https://a.espncdn.com/photo/2026/1228/r1765016_1296x729_16-9.jpg"
     },
     {
-      "id": "news-5",
-      "sport": "Boks",
-      "title": "O'zbek boks maktabi: 2027-yilning birinchi choragida yangi titul janglari kutilmoqda",
-      "summary": "Bakhodir Jalolov, Murodjon Akhmadaliev va Israil Madrimovning navbatdagi raqiblari bo'yicha muzokaralar davom etmoqda.",
-      "date": "2026-12-27T14:00:00Z",
-      "source": "ARENA Sport",
-      "url": "https://www.espn.com/boxing/"
+      "id": "news-futbol-0114f585ffe8e",
+      "sport": "Futbol",
+      "title": "Chelsea ban players and staff from Fantasy Premier League - sources",
+      "summary": "Chelsea have banned players and staff from playing Fantasy Premier League (FPL) amid concerns over team news leaks, sources have told ESPN.",
+      "date": "2026-12-30T13:04:22Z",
+      "source": "ESPN Premier League",
+      "url": "https://www.espn.com/soccer/story/_/id/50919438/chelsea-ban-players-fpl-joao-pedro-morgan-rogers",
+      "image": "https://a.espncdn.com/photo/2026/1230/r1765593_1296x729_16-9.jpg"
+    },
+    {
+      "id": "news-futbol-9c5af7ddf5240",
+      "sport": "Futbol",
+      "title": "ESPN ScoutCenter: Chelsea midfield targets for January transfer window",
+      "summary": "After Enzo Fernández's summer departure, Chelsea are looking for a new midfielder in January. What options are available, and who should the club target?",
+      "date": "2026-12-30T13:03:45Z",
+      "source": "ESPN Premier League",
+      "url": "https://www.espn.com/soccer/story/_/id/50859056/scoutcenter-chelsea-midfield-january-transfer-window",
+      "image": "https://a.espncdn.com/photo/2026/1226/r1764272_1296x729_16-9.jpg"
+    },
+    {
+      "id": "news-futbol-3fc46e7e1a57b",
+      "sport": "Futbol",
+      "title": "Dougie Freedman leaves role in Saudi Arabia amid links to Man United job",
+      "summary": "Dougie Freedman, who has been linked with taking on the vacant director of football job at Manchester United, has left his role at a club in Saudi Arabia.",
+      "date": "2026-12-30T12:31:15Z",
+      "source": "ESPN Premier League",
+      "url": "https://www.espn.com/soccer/story/_/id/50919207/dougie-freedman-saudi-arabia-manchester-united-director-football",
+      "image": "https://a.espncdn.com/photo/2026/1230/r1765582_1296x729_16-9.jpg"
+    },
+    {
+      "id": "news-futbol-c907c21929a1e",
+      "sport": "Futbol",
+      "title": "January transfer window preview: What do Europe's big clubs need?",
+      "summary": "The winter transfer window is set to open across Europe in January, so what are the top clubs planning? Who comes in? Who will go?",
+      "date": "2026-12-30T10:57:55Z",
+      "source": "ESPN Premier League",
+      "url": "https://www.espn.com/soccer/story/_/id/50643074/transfer-window-january-man-united-arsenal-barcelona",
+      "image": "https://a.espncdn.com/photo/2026/1130/r1753492_1296x729_16-9.jpg"
+    },
+    {
+      "id": "news-futbol-c907c21929a1e",
+      "sport": "Futbol",
+      "title": "January transfer window preview: What do Europe's big clubs need?",
+      "summary": "The winter transfer window is set to open across Europe in January, so what are the top clubs planning? Who comes in? Who will go?",
+      "date": "2026-12-30T10:57:55Z",
+      "source": "ESPN La Liga",
+      "url": "https://www.espn.com/soccer/story/_/id/50643074/transfer-window-january-man-united-arsenal-barcelona",
+      "image": "https://a.espncdn.com/photo/2026/1130/r1753492_1296x729_16-9.jpg"
+    },
+    {
+      "id": "news-futbol-18ef06c0ccc11",
+      "sport": "Futbol",
+      "title": "David Moyes warns Everton fans: 'Be careful what you wish for'",
+      "summary": "David Moyes has warned Everton fans to be \"careful what you wish for\" after coming under pressure in recent weeks.",
+      "date": "2026-12-30T10:44:56Z",
+      "source": "ESPN Premier League",
+      "url": "https://www.espn.com/soccer/story/_/id/50918952/david-moyes-everton-man-city-transfer-market",
+      "image": "https://a.espncdn.com/photo/2026/1230/r1765568_1296x729_16-9.jpg"
+    },
+    {
+      "id": "news-futbol-b4f83071a977a",
+      "sport": "Futbol",
+      "title": "Disney+ to show every LaLiga match in UK and Ireland",
+      "summary": "Disney+ will be the home of every LaLiga match in the UK and Ireland from January, with all games available to watch live on ESPN on Disney+ at no extra cost to subscribers.",
+      "date": "2026-12-30T10:42:12Z",
+      "source": "ESPN La Liga",
+      "url": "https://www.espn.com/soccer/story/_/id/50909074/disney-laliga-espn",
+      "image": "https://a.espncdn.com/photo/2026/1230/r1765554_1296x729_16-9.jpg"
+    },
+    {
+      "id": "news-ufc-dd14bb727fa7d",
+      "sport": "UFC",
+      "title": "Alex Pereira earns another KO win to rise in men's P4P top 10",
+      "summary": "How high did Alex Pereira rise in ESPN's P4P men's top 10 after earning his first UFC heavyweight win?",
+      "date": "2026-12-29T16:02:24Z",
+      "source": "ESPN MMA",
+      "url": "https://www.espn.com/mma/story/_/id/24067525/mma-pound-rankings-ko-win-alex-pereira",
+      "image": "https://a.espncdn.com/photo/2026/1216/r1760763_1296x729_16-9.jpg"
+    },
+    {
+      "id": "news-futbol-a4d9fb16517a5",
+      "sport": "Futbol",
+      "title": "Lamine Yamal will spend entire career at Barcelona - agent Jorge Mendes",
+      "summary": "Lamine Yamal will spend his whole career at Barcelona because the Spanish champions will never let him leave, the player's agent has said.",
+      "date": "2026-12-29T11:32:28Z",
+      "source": "ESPN La Liga",
+      "url": "https://www.espn.com/soccer/story/_/id/50908728/lamine-yamal-barcelona-jorge-mendes",
+      "image": "https://a.espncdn.com/photo/2026/1229/r1765214_1296x729_16-9.jpg"
+    },
+    {
+      "id": "news-futbol-e252cd23f5cad",
+      "sport": "Futbol",
+      "title": "Could Arsenal return to sign Vinícius Júnior in January?",
+      "summary": "James Olley assesses Arsenal's hopes in the January transfer window.",
+      "date": "2026-12-28T22:50:40Z",
+      "source": "ESPN La Liga",
+      "url": "https://www.espn.com/video/clip/_/id/50904180/could-arsenal-return-sign-vinicius-junior-january",
+      "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1228/dm_261228_COM_SOC_Analysis_Could_Arsenal_return_to_sign_Vinicius_Junior_in_January_20261228_GLOBAL/dm_261228_COM_SOC_Analysis_Could_Arsenal_return_to_sign_Vinicius_Junior_in_January_20261228_GLOBAL.jpg"
+    },
+    {
+      "id": "news-futbol-e252cd23f5cad",
+      "sport": "Futbol",
+      "title": "Could Arsenal return to sign Vinícius Júnior in January?",
+      "summary": "James Olley assesses Arsenal's hopes in the January transfer window.",
+      "date": "2026-12-28T22:50:40Z",
+      "source": "ESPN UCL",
+      "url": "https://www.espn.com/video/clip/_/id/50904180/could-arsenal-return-sign-vinicius-junior-january",
+      "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1228/dm_261228_COM_SOC_Analysis_Could_Arsenal_return_to_sign_Vinicius_Junior_in_January_20261228_GLOBAL/dm_261228_COM_SOC_Analysis_Could_Arsenal_return_to_sign_Vinicius_Junior_in_January_20261228_GLOBAL.jpg"
+    },
+    {
+      "id": "news-futbol-6e3dee1aa54e3",
+      "sport": "Futbol",
+      "title": "Ronaldo: 1,000 goals will be better than winning Ballon d'Or",
+      "summary": "Cristiano Ronaldo looks ahead to scoring the 1,000th competitive goal of his career.",
+      "date": "2026-12-28T21:19:40Z",
+      "source": "ESPN UCL",
+      "url": "https://www.espn.com/video/clip/_/id/50903442/1000-goals-better-winning-ballon-dor",
+      "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1228/dm_261228_COM_SOC_Interview_Ronaldo_1000_goals_will_be_better_than_winning_Ballon_dOr_20261228_GLOBAL/dm_261228_COM_SOC_Interview_Ronaldo_1000_goals_will_be_better_than_winning_Ballon_dOr_20261228_GLOBAL.jpg"
+    },
+    {
+      "id": "news-futbol-a8e32df597758",
+      "sport": "Futbol",
+      "title": "Real Madrid's Vinícius Júnior to join Barcelona? Why story isn't all it seems",
+      "summary": "One sensational transfer story in the Catalan press appears to claim that Vinícius Júnior has been offered to Real Madrid's bitter rivals, Barcelona. Surely it's too good to be true?",
+      "date": "2026-12-28T16:16:50Z",
+      "source": "ESPN La Liga",
+      "url": "https://www.espn.com/soccer/story/_/id/50900895/real-madrid-vinicius-junior-barcelona-prank",
+      "image": "https://a.espncdn.com/photo/2026/1228/r1764968_2_1296x729_16-9.jpg"
+    },
+    {
+      "id": "news-ufc-f910a72ddf1f9",
+      "sport": "UFC",
+      "title": "Retired UFC star Dustin Poirier says he has 'irreversible damage' to his brain",
+      "summary": "Retired UFC star Dustin Poirier says he has \"irreversible damage\" to his brain as a result of his MMA fighting career.",
+      "date": "2026-12-23T19:32:40Z",
+      "source": "ESPN MMA",
+      "url": "https://www.espn.com/mma/story/_/id/50867706/ex-ufc-star-poirier-says-irreversible-brain-damage",
+      "image": "https://a.espncdn.com/photo/2024/0605/r1342138_600x400_3-2.jpg"
+    },
+    {
+      "id": "news-futbol-da9b595f2bc1b",
+      "sport": "Futbol",
+      "title": "How Real Madrid look six months into José Mourinho's new reign at LaLiga giants",
+      "summary": "Real Madrid's decision to bring back José Mourinho was a controversial one. So, how has it worked out so far?",
+      "date": "2026-12-23T11:30:22Z",
+      "source": "ESPN UCL",
+      "url": "https://www.espn.com/soccer/story/_/id/50863477/real-madrid-jose-mourinho-coach-analysis-laliga",
+      "image": "https://a.espncdn.com/photo/2026/1223/r1763565_1206x678_16-9.jpg"
+    },
+    {
+      "id": "news-ufc-af3777a1806f5",
+      "sport": "UFC",
+      "title": "Dana White announces he has purchased international online casino, sportsbook",
+      "summary": "Dana White, president and CEO of the UFC, announced Monday that he has purchased Goated.com, an international online crypto casino and sportsbook.",
+      "date": "2026-12-22T02:01:12Z",
+      "source": "ESPN MMA",
+      "url": "https://www.espn.com/mma/story/_/id/50853372/ufc-ceo-dana-white-announces-purchased-online-casino",
+      "image": "https://a.espncdn.com/photo/2026/1222/r1763068_600x600_1-1.jpg"
+    },
+    {
+      "id": "news-futbol-b90f43788f0d5",
+      "sport": "Futbol",
+      "title": "Could Endrick leave Real Madrid in January?",
+      "summary": "Nedum Onuoha discusses the 'tricky' situation facing Endrick at Real Madrid as José Mourinho continues to limit his playing time.",
+      "date": "2026-12-22T00:18:19Z",
+      "source": "ESPN UCL",
+      "url": "https://www.espn.com/video/clip/_/id/50852684/could-endrick-leave-real-madrid-january",
+      "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1221/dm_261221_COM_SOC_ANALYSIS_Could_Endrick_leave_Real_Madrid_in_January_2026_12_22/dm_261221_COM_SOC_ANALYSIS_Could_Endrick_leave_Real_Madrid_in_January_2026_12_22.jpg"
+    },
+    {
+      "id": "news-ufc-8a7667f1ad838",
+      "sport": "UFC",
+      "title": "Justin Gaethje, Kayla Harrison headline ESPN's 2026 MMA Awards",
+      "summary": "The best fight, fighters, knockout, submission and more from MMA in 2026.",
+      "date": "2026-12-21T15:37:45Z",
+      "source": "ESPN MMA",
+      "url": "https://www.espn.com/mma/story/_/id/50842758/2026-mma-awards-justin-gaethje-kayla-harrison",
+      "image": "https://a.espncdn.com/photo/2026/1219/2026_mma_awards_1296x729.png"
+    },
+    {
+      "id": "news-futbol-842d034e21840",
+      "sport": "Futbol",
+      "title": "Maresca confident Man City's appeal won't affect January signings",
+      "summary": "Enzo Maresca speaks about the impact Man City's appeal could have on the January transfer window.",
+      "date": "2026-12-18T11:07:23Z",
+      "source": "ESPN UCL",
+      "url": "https://www.espn.com/video/clip/_/id/50817219/maresca-confident-man-city-appeal-affect-january-signings",
+      "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1218/dm_261218_COM_SOC_Presser_Maresca_confident_Man_Citys_appeal_wont_affect_January_signings_20261218_GLOBA/dm_261218_COM_SOC_Presser_Maresca_confident_Man_Citys_appeal_wont_affect_January_signings_20261218_GLOBA.jpg"
+    },
+    {
+      "id": "news-ufc-413ca52d28695",
+      "sport": "UFC",
+      "title": "UFC confirms return of London event at O2 Arena for 2027",
+      "summary": "The UFC has confirmed that its London event will return in March 2027 at The O2 Arena.",
+      "date": "2026-12-16T15:32:10Z",
+      "source": "ESPN MMA",
+      "url": "https://www.espn.com/ufc/story/_/id/50799271/ufc-london-mma-2027",
+      "image": "https://a.espncdn.com/photo/2026/1216/r1760716_1296x729_16-9.jpg"
     }
   ]
 }
