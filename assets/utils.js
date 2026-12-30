@@ -216,8 +216,8 @@ export function sportIconSvg(sport = "") {
   if (s.includes("mma")) {
     return `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L4 5.4v5.3c0 5.3 3.4 9.7 8 11.3 4.6-1.6 8-6 8-11.3V5.4L12 2zm3.7 8.4l-4.5 4.5a1 1 0 0 1-1.4 0L7.3 12.4a1 1 0 0 1 1.4-1.4l1.8 1.8 3.8-3.8a1 1 0 1 1 1.4 1.4z"/></svg>`;
   }
-  // Football — High-contrast Classic Panel Soccer Ball Emblem
-  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.3" fill="currentColor" fill-opacity=".1"/><path d="M12 7.2l3.8 2.75-1.45 4.45h-4.7L8.2 9.95 12 7.2z" fill="currentColor" stroke="none"/><path d="M12 2.8v4.4M20.8 9.2l-5 .75M17.4 19.4l-3.05-5M6.6 19.4l3.05-5M3.2 9.2l5 .75" stroke-linecap="round"/><path d="M9.1 3.2L12 4.6l2.9-1.4M21 12.5l-2-.3-1.4 2.8M3 12.5l2-.3 1.4 2.8" stroke-linecap="round" stroke-width="1.5" opacity=".75"/></svg>`;
+  // Football — Crisp Solid Classic Soccer Ball Emblem (matches trophy, glove & UFC!)
+  return `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 2.05c1.1 0 2.15.22 3.1.63l-.92 2.48-2.18 1.56-2.18-1.56-.92-2.48c.95-.41 2-.63 3.1-.63zM4.45 9.35l2.58.78.83 2.55-1.58 2.15-2.66-.07a7.95 7.95 0 0 1 .83-5.41zm15.1 0c.52 1 .82 2.13.82 3.33 0 .7-.1 1.38-.28 2.02l-2.62.12-1.58-2.15.83-2.55 2.83-.77zM12 10.1l2.15 1.56-.82 2.52h-2.66l-.82-2.52L12 10.1zm-4.18 6.4l2.06-.02 1.24 2.38-2.25 1.13a7.98 7.98 0 0 1-2.55-1.78l1.5-1.71zm8.36 0l1.5 1.71a7.98 7.98 0 0 1-2.55 1.78l-2.25-1.13 1.24-2.38 2.06.02z"/></svg>`;
 }
 
 export function sportClass(sport = "") {

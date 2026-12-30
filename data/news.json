@@ -1,6 +1,83 @@
 {
-  "updatedAt": "2026-12-30T18:37:39.145Z",
+  "updatedAt": "2026-12-30T18:52:43.024Z",
   "items": [
+    {
+      "id": "rss-futbol-6ricj5",
+      "sport": "Futbol",
+      "title": "Aston Villa - Liverpul o'yini jonli efirda!",
+      "summary": "",
+      "date": "2026-12-30T18:45:00.000Z",
+      "source": "Sky Sports Football",
+      "url": "https://www.skysports.com/football/aston-villa-vs-liverpool/live/559614",
+      "image": "https://e0.365dm.com/26/12/1920x1080/skysports-premier-league-aston-villa_7439141.jpg?20261221100056",
+      "type": "article",
+      "body": [],
+      "lang": "uz"
+    },
+    {
+      "id": "rss-futbol-u8he7b",
+      "sport": "Futbol",
+      "title": "\"Arsenal\", \"Liverpul\", \"Chelsi\" va \"Tottenxem\" Bundesligada 70 million evroga hujum qilishmoqda.",
+      "summary": "\"Chelsi\", \"Arsenal\", \"Liverpul\" va \"Tottenxem\" kelasi yili Evropaning eng ko'p terilgan yosh o'yinchilaridan biriga aylanishi mumkin bo'lgan \"Koln\" klubining yuqori baholangan hujumchisi Said El Malani diqqat bilan kuzatib borishmoqda.",
+      "date": "2026-12-30T18:41:58.000Z",
+      "source": "CaughtOffside",
+      "url": "https://www.caughtoffside.com/2026/12/30/arsenal-liverpool-chelsea-and-tottenham-eye-e70m-bundesliga-attacking-sensation/",
+      "image": "https://icdn.caughtoffside.com/2026/02/COS-FeaturedHero-Image-Templates-91-2.jpg",
+      "type": "article",
+      "body": [
+        "\"Chelsi\", \"Arsenal\", \"Liverpul\" va \"Tottenxem\" kelasi yili Evropaning eng ko'p terilgan yosh o'yinchilaridan biriga aylanishi mumkin bo'lgan \"Koln\" klubining yuqori baholangan hujumchisi Said El Malani diqqat bilan kuzatib borishmoqda.",
+        "20 yoshli futbolchi Germaniyadagi ajoyib o'yinlaridan so'ng katta e'tiborni tortdi, bir qancha Premer-liga klublari uning rivojlanishini potentsial transfer oldidan kuzatib borishdi.",
+        "Fussball News xabariga ko'ra, hozirda PSJ va Nyukasl Yunayted nemis futbolchisiga ayniqsa kuchli qiziqish bildirmoqda. Biroq, uning imzosi uchun raqobat kuchayishi mumkin, \"Chelsi\", \"Arsenal\", \"Liverpul\" va \"Tottenxem\" ham uning holatini kuzatib borishadi.",
+        "Ma'lumotlarga ko'ra, Koln o'zining qimmatbaho aktivlarini sotish uchun 60 milliondan 70 million yevrogacha talab qilmoqda, bu esa uni qiziquvchi klublar uchun qimmatga tushishi mumkin."
+      ],
+      "lang": "uz"
+    },
+    {
+      "id": "news-futbol-3ade1b9111bcb",
+      "sport": "Futbol",
+      "title": "Premer-liganing jonli yangiliklari: \"MYu\" \"Sanderlend\"ni qabul qiladi, \"Arsenal\" \"Fulxem\"ga tashrif buyuradi",
+      "summary": "2026 yilgi Premer-liganing so'nggi kunida \"Manchester Yunayted\" \"Sanderlend\"ni qabul qiladi, \"Arsenal\" \"Fulxem\"ni, \"Liverpul\" esa \"Aston Villa\"ni qabul qiladi.",
+      "date": "2026-12-30T18:40:21Z",
+      "source": "ESPN Premier League",
+      "url": "https://www.espn.com/soccer/story/_/id/50902353/premier-league-live-updates-manchester-united-arsenal",
+      "image": "https://a.espncdn.com/photo/2026/1228/r1765003_1296x729_16-9.jpg",
+      "type": "article",
+      "body": [
+        "Bu 2026 yilgi Premer-liganing so'nggi kuni, yangi yil oldidan yettita o'yin bo'lib o'tadi!",
+        "Dastlabki o'yinlarda \"Manchester Yunayted\" \"Sanderlend\"ni \"Old Trafford\"da qabul qiladi, liga peshqadami \"Arsenal\" esa London derbisida \"Fulxem\"ga qarshi uchrashuv uchun Kreyven Kottejga qisqa safar qiladi.",
+        "Boshqa o'yinlarda \"Nyukasl Yunayted\" \"Nottingem Forest\"ni, \"Kristal Pelas\" OFK \"Bornmut\"ni, \"Koventri Siti\" esa \"Brentford\"ni qabul qiladi. O'yinning so'nggi bosqichida \"Aston Villa\" \"Liverpul\"ni \"Villa Park\"da kutib oladi, \"Chelsi\" esa Portman Roudga \"Ipsvich Taun\"ni qabul qiladi.",
+        "Chorshanba kungi harakatlardan barcha soʻnggi yangilanishlar, maqsadlar, muhim voqealar va tahlillardan bahramand boʻling."
+      ],
+      "lang": "uz"
+    },
+    {
+      "id": "rss-futbol-pzvfpk",
+      "sport": "Futbol",
+      "title": "\"Real\" \"Bavariya\" yulduziga katta summa tikadigan bo'lyapti",
+      "summary": "Madrid klubi himoyachini kuzatmoqda",
+      "date": "2026-12-30T18:40:00.000Z",
+      "source": "Sports.uz",
+      "url": "https://sports.uz/news/view/real-bavariya-yulduziga-katta-summa-tikadigan-bo-lyapti",
+      "image": "https://media.sports.uz/thumbnails/6b18057d8a904_9e07a006_500x350.jpg",
+      "type": "article",
+      "body": [
+        "Madrid klubi himoyachini kuzatmoqda"
+      ],
+      "lang": "uz"
+    },
+    {
+      "id": "rss-futbol-p1i8ji",
+      "sport": "Futbol",
+      "title": "Darts bo'yicha jahon chempionati: Humphries kechki sessiyasi LIVE!",
+      "summary": "",
+      "date": "2026-12-30T18:40:00.000Z",
+      "source": "Sky Sports Football",
+      "url": "https://www.skysports.com/darts/live-blog/12040/13628306/world-darts-championship-latest-scores-highlights-with-martin-schindler-daryl-gurney-and-gary-anderson-in-action-at-alexandra-palace",
+      "image": "https://e2.365dm.com/26/12/1920x1080/skysports-darts-pdc-world-championship_7443502.jpg?20261229090327",
+      "type": "article",
+      "body": [],
+      "lang": "uz"
+    },
     {
       "id": "rss-futbol-f2fzh5",
       "sport": "Futbol",
@@ -16,6 +93,36 @@
         "21 yoshli futbolchi \"Boka Xuniors\"dagi ajoyib o'yinlaridan so'ng Argentinaning eng istiqbolli yosh yarim himoyachilaridan biri bo'lib chiqdi. Uning rivojlanishi 2027 yilgi transfer oynalari oldidan bir qancha Yevropa klublarining e'tiborini tortdi.",
         "TEAMtalk xabariga ko'ra, \"Everton\" va \"Aston Villa\" Premer-liga jamoalari qatorida Delgadoning rivojlanishini kuzatmoqdalar, \"Bornmut\" ham uning xizmatlarini ta'minlashdan manfaatdor.",
         "Yarim himoyachi 2026-yilgi Liga Professional kampaniyasida 29 ta o‘yinda maydonga tushdi va Argentina terma jamoasini 20 marta 20 yoshgacha himoya qilgan."
+      ],
+      "lang": "uz"
+    },
+    {
+      "id": "rss-futbol-ol5ic8",
+      "sport": "Futbol",
+      "title": "Endrikning fikricha, Rodrigo uning \"Real Madrid\"dan ketishi uchun kalit bo'lishi mumkin - COPE",
+      "summary": "\"Real\" hujumchisi Endrikning fikricha, vinger Rodrigo Goesning jarohatidan so'ng maydonga qaytishi uning \"Qirollik klubi\"dan ketishiga hissa qo'shishi mumkin.",
+      "date": "2026-12-30T18:32:31.000Z",
+      "source": "Championat.com",
+      "url": "https://www.championat.com/football/news-6760662-endrik-schitaet-chto-rodrigo-sposoben-stat-klyuchom-k-ego-uhodu-iz-reala-cope.html",
+      "image": "https://img.championat.com/news/big/j/f/endrik-schitaet-chto-rodrigo-sposoben-stat-klyuchom-k-ego-uhodu-iz-reala-cope_1798655544754378178.jpg",
+      "type": "article",
+      "body": [
+        "\"Real\" hujumchisi Endrikning fikricha, vinger Rodrigo Goesning jarohatidan so'ng maydonga qaytishi uning \"Qirollik klubi\"dan ketishiga hissa qo'shishi mumkin."
+      ],
+      "lang": "uz"
+    },
+    {
+      "id": "rss-futbol-k3f2wg",
+      "sport": "Futbol",
+      "title": "\"Barsa\" qidirgan himoyachisini Italiyadan topdi",
+      "summary": "A Seriya himoyachilari zo'r bo'ladi",
+      "date": "2026-12-30T18:30:00.000Z",
+      "source": "Sports.uz",
+      "url": "https://sports.uz/news/view/barsa-qidirgan-himoyachisini-italiyadan-topdi",
+      "image": "https://media.sports.uz/thumbnails/6b18064c45fe4_4e3da3da_500x350.jpg",
+      "type": "article",
+      "body": [
+        "A Seriya himoyachilari zo'r bo'ladi"
       ],
       "lang": "uz"
     },
@@ -56,7 +163,7 @@
       "id": "rss-ufc-x6evqk",
       "sport": "UFC",
       "title": "UFC chempioni Islom Maxachev Bellator chempioni Jeyson Jeksonga qarshi RAF matasiga chiqdi",
-      "summary": "2027-yil 23-yanvar, shanba kuni yarim o‘rta vazn toifasida amaldagi UFC chempioni Islom Maxachev RAF 17 bellashuvida sobiq Bellator chempioni Jeyson Jeksonga qarshi bahs olib boradi. Bu haqda RAF chorshanba kuni e'lon qildi. Jang Shimoliy Karolina shtatining Sharlotta shahridagi Bojangles kolizeyida bo'lib o'tadi va u birinchi marta faol UFC chempioni bo'ladi.",
+      "summary": "2027-yil 23-yanvar, shanba kuni yarim o‘rta vazn toifasida amaldagi UFC chempioni Islom Maxachev RAF 17 bellashuvida sobiq Bellator chempioni Jeyson Jeksonga qarshi bahs olib boradi. Bu haqda RAF chorshanba kuni e'lon qildi. Jang Shimoliy Karolina shtatining Sharlotta shahridagi Bojangles kolizeyida bo'lib o'tadi va u birinchi marta faol UFC chempioni RAFga chiqdi.",
       "date": "2026-12-30T18:26:54.000Z",
       "source": "LowKick MMA",
       "url": "https://www.lowkickmma.com/islam-makhachev-vs-jason-jackson-raf-17/",
@@ -86,8 +193,68 @@
       "lang": "uz"
     },
     {
-      "id": "rss-mma-qrxj7p",
-      "sport": "MMA",
+      "id": "rss-futbol-f9p3fh",
+      "sport": "Futbol",
+      "title": "\"Fulxem\" - \"Arsenal\": 2026/2027 yilgi Premer-liga 18-tur uchrashuvi uchun asosiy tarkiblar",
+      "summary": "Bugun, 30 dekabr kuni Angliya premer-ligasining 18-tur uchrashuvi bo'lib o'tadi va unda Londonning \"Fulxem\" va \"Arsenal\" klublari to'qnash kelishadi.",
+      "date": "2026-12-30T18:22:16.000Z",
+      "source": "Championat.com",
+      "url": "https://www.championat.com/football/news-6760670-fulhem-arsenal-startovye-sostavy-komand-na-match-18-go-tura-apl-2026-2027-30-dekabrya-2026.html",
+      "image": "https://img.championat.com/news/big/x/p/fulhem-arsenal-startovye-sostavy-komand-na-match-18-go-tura-apl-2026-2027_17986549281450186076.jpg",
+      "type": "article",
+      "body": [
+        "Bugun, 30 dekabr kuni Angliya premer-ligasining 18-tur uchrashuvi bo'lib o'tadi va unda Londonning \"Fulxem\" va \"Arsenal\" klublari to'qnash kelishadi."
+      ],
+      "lang": "uz"
+    },
+    {
+      "id": "rss-ufc-47032q",
+      "sport": "UFC",
+      "title": "Maxachevning RAF turniridagi ilk raqibi aniqlandi",
+      "summary": "Yengil vazn toifasida UFC chempioni Islom Maxachev Bellator chempioni sobiq sohibi Jeyson Jekson bilan Real American Freestyle (RAF) 17 turnirida uchrashadi, deya xabar bermoqda tashkilot matbuot xizmati.",
+      "date": "2026-12-30T18:22:04.000Z",
+      "source": "Championat.com",
+      "url": "https://www.championat.com/boxing/news-6760666-mahachev-zamenil-carukyana-v-glavnom-sobytii-turnira-raf-17.html",
+      "image": "https://img.championat.com/news/big/v/u/opredelilsya-pervyj-sopernik-mahacheva-na-turnire-raf_1798655242607052269.jpg",
+      "type": "article",
+      "body": [
+        "Yengil vazn toifasida UFC chempioni Islom Maxachev Bellator chempioni sobiq sohibi Jeyson Jekson bilan Real American Freestyle (RAF) 17 turnirida uchrashadi, deya xabar bermoqda tashkilot matbuot xizmati."
+      ],
+      "lang": "uz"
+    },
+    {
+      "id": "rss-ufc-in10eb",
+      "sport": "UFC",
+      "title": "Arman Tsarukyan UFC oldidagi majburiyatlari tufayli RAF turnirini tark etdi",
+      "summary": "Rossiya-Armanistonlik jangchi Arman Tsarukyan UFC oldidagi shartnoma majburiyatlari tufayli erkin kurash bo'yicha Real Amerika ligasi turnirida qatnashmaydi.",
+      "date": "2026-12-30T18:20:37.000Z",
+      "source": "Championat.com",
+      "url": "https://www.championat.com/boxing/news-6760668-arman-carukyan-snyalsya-s-turnira-raf-iz-za-obyazatelstv-pered-ufc.html",
+      "image": "https://img.championat.com/news/big/w/u/arman-carukyan-snyalsya-s-turnira-raf-iz-za-obyazatelstv-pered-ufc_17986548361154805452.jpg",
+      "type": "article",
+      "body": [
+        "Rossiya-Armanistonlik jangchi Arman Tsarukyan UFC oldidagi shartnoma majburiyatlari tufayli erkin kurash bo'yicha Real Amerika ligasi turnirida qatnashmaydi."
+      ],
+      "lang": "uz"
+    },
+    {
+      "id": "rss-futbol-9gj5nn",
+      "sport": "Futbol",
+      "title": "\"Chelsi\" raqibning qimmat futbolchisiga ko'z tikdi",
+      "summary": "Bu o'yinchi jamoani kuchaytiradi",
+      "date": "2026-12-30T18:20:00.000Z",
+      "source": "Sports.uz",
+      "url": "https://sports.uz/news/view/chelsi-raqibning-qimmat-futbolchisiga-ko-z-tikdi",
+      "image": "https://media.sports.uz/thumbnails/6b1806b116347_e87f3aca_500x350.jpg",
+      "type": "article",
+      "body": [
+        "Bu o'yinchi jamoani kuchaytiradi"
+      ],
+      "lang": "uz"
+    },
+    {
+      "id": "rss-ufc-qrxj7p",
+      "sport": "UFC",
       "title": "Islom Maxachev Arman Tsarukyanni almashtirdi, chunki RAF 17 yangi asosiy voqeani oladi",
       "summary": "Islom Maxachevning \"Real American Freestyle [RAF)\"dagi debyuti sanasi va raqibi bor.",
       "date": "2026-12-30T18:17:42.000Z",
@@ -104,6 +271,21 @@
       "lang": "uz"
     },
     {
+      "id": "rss-futbol-m5bvfg",
+      "sport": "Futbol",
+      "title": "Superklub 16 yoshli iste'dod bilan muzokara boshladi",
+      "summary": "Zo'r iste'dodlar chiqaveradi",
+      "date": "2026-12-30T18:10:00.000Z",
+      "source": "Sports.uz",
+      "url": "https://sports.uz/news/view/superklub-16-yoshli-istedod-bilan-muzokara-boshladi",
+      "image": "https://media.sports.uz/thumbnails/6b18075976afb_eeb3b006_500x350.jpg",
+      "type": "article",
+      "body": [
+        "Zo'r iste'dodlar chiqaveradi"
+      ],
+      "lang": "uz"
+    },
+    {
       "id": "rss-futbol-i0x7nt",
       "sport": "Futbol",
       "title": "\"Tottenxem\" 167 million funt sterlingga qaror qildi, chunki \"Bornmut\" yulduzi ularni tortib olishi mumkin",
@@ -115,6 +297,21 @@
       "type": "article",
       "body": [
         "\"Tottenxem\" yanvar oyida bir juft yulduz hujumchisi bo'yicha qaror qabul qilmoqchi, bunda Bornmut yulduzi hali ham ko'z qirida turibdi."
+      ],
+      "lang": "uz"
+    },
+    {
+      "id": "rss-futbol-udq1iv",
+      "sport": "Futbol",
+      "title": "Vinisius qishda \"Real\"ni tark etmaydi, Los Blankos yozda qanot hujumchisi bo'yicha takliflarni o'rganadi - ESPN",
+      "summary": "Madridning “Real” klubi hujumchisi Vinisius Junior so‘nggi o‘yinlarda zaxira o‘rindig‘ida o‘tirganidan norozi, ammo qishki transfer oynasida jamoani tark etish haqida o‘ylamayapti.",
+      "date": "2026-12-30T18:07:14.000Z",
+      "source": "Championat.com",
+      "url": "https://www.championat.com/football/news-6760654-vinisius-ne-ujdyot-iz-reala-zimoj-slivochnye-izuchat-predlozheniya-po-vingeru-letom-espn.html",
+      "image": "https://img.championat.com/news/big/c/m/vinisius-ne-ujdyot-iz-reala-zimoj-slivochnye-izuchat-predlozheniya-po-vingeru-letom-espn_1798654026996197006.jpg",
+      "type": "article",
+      "body": [
+        "Madridning “Real” klubi hujumchisi Vinisius Junior so‘nggi o‘yinlarda zaxira o‘rindig‘ida o‘tirganidan norozi, ammo qishki transfer oynasida jamoani tark etish haqida o‘ylamayapti."
       ],
       "lang": "uz"
     },
@@ -162,7 +359,97 @@
       "source": "Top Rank Boxing • Video",
       "url": "https://www.youtube.com/watch?v=ghLDRLlyKGM",
       "image": "https://i.ytimg.com/vi/ghLDRLlyKGM/hqdefault.jpg",
-      "views": "338",
+      "views": "396",
+      "lang": "uz"
+    },
+    {
+      "id": "rss-futbol-axwaor",
+      "sport": "Futbol",
+      "title": "\"Manchester Yunayted\" himoyachisi ikki katta klub nishoniga tushdi",
+      "summary": "Olishga arziydigan o'yinchi",
+      "date": "2026-12-30T18:00:00.000Z",
+      "source": "Sports.uz",
+      "url": "https://sports.uz/news/view/manchester-yunayted-himoyachisi-ikki-katta-klub-nishoniga-tushdi",
+      "image": "https://media.sports.uz/thumbnails/6b1807f5ad80e_cc236a2e_500x350.jpg",
+      "type": "article",
+      "body": [
+        "Olishga arziydigan o'yinchi"
+      ],
+      "lang": "uz"
+    },
+    {
+      "id": "rss-futbol-2xs67w",
+      "sport": "Futbol",
+      "title": "\"Galatasaroy\" Kislyak uchun TsSKA Nyaga va 20 million evroga ijaraga taklif qildi - Rodopi",
+      "summary": "\"Galatasaroy\" TsSKAga yarim himoyachi Renata Nyagani \"qizil-ko'klar\" yarim himoyachisi Matvey Kislyak uchun olti oylik ijara evaziga ijaraga berishni taklif qildi.",
+      "date": "2026-12-30T17:52:07.000Z",
+      "source": "Championat.com",
+      "url": "https://www.championat.com/football/news-6760642-galatasaraj-predlozhil-cska-nyagu-za-kislyaka-i-arendu-s-vykupom-v-eur-20-mln-rodop.html",
+      "image": "https://img.championat.com/news/big/g/q/galatasaraj-predlozhil-cska-.jpg",
+      "type": "article",
+      "body": [
+        "\"Galatasaroy\" TsSKAga yarim himoyachi Renata Nyagani \"qizil-ko'klar\" yarim himoyachisi Matvey Kislyak uchun olti oylik ijara evaziga ijaraga berishni taklif qildi."
+      ],
+      "lang": "uz"
+    },
+    {
+      "id": "rss-futbol-y7il6t",
+      "sport": "Futbol",
+      "title": "\"Liverpul\" xo'jayinlari \"Bavariya\" so'ragan futbolchi bo'yicha yakuniy qarorga keldi",
+      "summary": "O'ylab ish qilish kerak",
+      "date": "2026-12-30T17:50:00.000Z",
+      "source": "Sports.uz",
+      "url": "https://sports.uz/news/view/liverpul-xo-jayinlari-bavariya-so-ragan-futbolchi-bo-yicha-yakuniy-qarorga-keldi",
+      "image": "https://media.sports.uz/thumbnails/6b18085fb50ef_e522b8fe_500x350.jpg",
+      "type": "article",
+      "body": [
+        "O'ylab ish qilish kerak"
+      ],
+      "lang": "uz"
+    },
+    {
+      "id": "rss-futbol-8qawl0",
+      "sport": "Futbol",
+      "title": "O'zaro to'qnashuv qachon? Sindorov Karlsen bo'yicha munosabat bildirdi",
+      "summary": "Hamma superto'qnashuvni kutyapti",
+      "date": "2026-12-30T17:45:00.000Z",
+      "source": "Sports.uz",
+      "url": "https://sports.uz/news/view/o-zaro-to-qnashuv-qachon-sindorov-karlsen-bo-yicha-munosabat-bildirdi",
+      "image": "https://media.sports.uz/thumbnails/6b3247afe5428_0d7d55d0_500x350.jpg",
+      "type": "article",
+      "body": [
+        "Hamma superto'qnashuvni kutyapti"
+      ],
+      "lang": "uz"
+    },
+    {
+      "id": "rss-futbol-j3e7i",
+      "sport": "Futbol",
+      "title": "Pochchetino \"Manchester Yunayted\"ga o'z yurtidan o'yinchi topdi",
+      "summary": "Tarkibni yangilash kerak",
+      "date": "2026-12-30T17:40:00.000Z",
+      "source": "Sports.uz",
+      "url": "https://sports.uz/news/view/pochchetino-manchester-yunayted-ga-o-z-yurtidan-o-yinchi-topdi",
+      "image": "https://media.sports.uz/thumbnails/6b1808a95c346_3e93a762_500x350.jpg",
+      "type": "article",
+      "body": [
+        "Tarkibni yangilash kerak"
+      ],
+      "lang": "uz"
+    },
+    {
+      "id": "rss-boks-ayha96",
+      "sport": "Boks",
+      "title": "Mahmud Murodov OKTAGON tashkilotining ikki karra chempioni bo‘ldi",
+      "summary": "O‘zbekistonlik jangchi Mahmud Murodov OKTAGON Yevropa tashkilotining ikki karra chempioni bo‘ldi.",
+      "date": "2026-12-30T17:39:36.000Z",
+      "source": "Championat.com",
+      "url": "https://www.championat.com/boxing/news-6760624-mahmud-muradov-stal-dvukratnym-chempionom-organizacii-oktagon.html",
+      "image": "https://img.championat.com/news/big/g/x/mahmud-muradov-stal-dvukratnym-chempionom-organizacii-oktagon_17986523031156960872.jpg",
+      "type": "article",
+      "body": [
+        "O‘zbekistonlik jangchi Mahmud Murodov OKTAGON Yevropa tashkilotining ikki karra chempioni bo‘ldi."
+      ],
       "lang": "uz"
     },
     {
@@ -180,6 +467,21 @@
         "30 yoshli sportchi 2026-yilda oktagonda atigi bir marta kurash olib bordi va sentyabr oyida UFC 331 musobaqasida Maurisio Ruffini nokautga uchratdi va engil vazn toifasida chempionlik uchun kurash olib bordi.",
         "Chorshanba kuni Tsarukyan yangi yil oldidan UFCdan tashqari o'zining raqobatbardosh majburiyatlarini qisqartirishni boshladi.",
         "SO‘NGI YANGILIKLAR: Jastin Getjining murabbiyi agar qaror o‘z qo‘lida bo‘lsa, uni nafaqaga chiqishga undashini yuziga aytdi"
+      ],
+      "lang": "uz"
+    },
+    {
+      "id": "rss-futbol-jvb6g2",
+      "sport": "Futbol",
+      "title": "Rahmonalievning top-ligaga transferi barbod bo'lishi mumkin",
+      "summary": "Kutilmagan to'siq chiqdi",
+      "date": "2026-12-30T17:35:00.000Z",
+      "source": "Sports.uz",
+      "url": "https://sports.uz/news/view/o-zbek-futbolchisini-lans-ga-transferida-kutilmagan-to-siq-paydo-bo-ldi",
+      "image": "https://media.sports.uz/thumbnails/6b33304496bf3_43fc8426_500x350.jpg",
+      "type": "article",
+      "body": [
+        "Kutilmagan to'siq chiqdi"
       ],
       "lang": "uz"
     },
@@ -205,70 +507,6 @@
       "lang": "uz"
     },
     {
-      "id": "rss-futbol-ciasem",
-      "sport": "Futbol",
-      "title": "De Zerbi \"Tottenxem\"ning yangi sport direktori orqali 22 yoshli yarim himoyachini sotib olishi mumkin.",
-      "summary": "\"Tottenxem\" \"Inter\" yarim himoyachisi Petar Suchichni sotib olishi mumkin, chunki yangi sport direktori Per Ausilio Roberto De Zerbi jamoasini kuchaytirmoqchi.",
-      "date": "2026-12-30T17:31:42.000Z",
-      "source": "CaughtOffside",
-      "url": "https://www.caughtoffside.com/2026/12/30/de-zerbi-could-land-22-year-old-midfielder-through-tottenhams-new-sporting-director/",
-      "image": "https://icdn.caughtoffside.com/2026/10/COS-FeaturedHero-Image-Templates-4-7.jpg",
-      "type": "article",
-      "body": [
-        "\"Tottenxem\" \"Inter\" yarim himoyachisi Petar Suchichni sotib olishi mumkin, chunki yangi sport direktori Per Ausilio Roberto De Zerbi jamoasini kuchaytirmoqchi.",
-        "Xorvatiyalik futbolchi 2025 yilda Zagrebning Dinamo klubidan Italiya gigantiga o'tganidan so'ng e'tiborni tortdi. Ausilio yarim himoyachini San-Siroga olib kelishda muhim rol o'ynadi va endi u bilan Shimoliy Londonda uchrashish haqida o'ylashi mumkin.",
-        "Tajribali italiyalik ijrochi \"Manchester Yunayted\" qiziqishlariga qaramay, Premer-liga klubini tanlagan \"Tottenxem\"ning futbol bo'yicha boshqaruvchi direktori lavozimini egallashga yaqin turibdi.",
-        "Petar Suchich \"Tottenxem\"da Per Ausilio bilan yana birlashishi mumkin"
-      ],
-      "lang": "uz"
-    },
-    {
-      "id": "rss-futbol-qv7k33",
-      "sport": "Futbol",
-      "title": "\"Arsenal\" Vinisius Juniorning katta o'sishiga erishdi, chunki \"Real Madrid\" haqida xabar tarqatildi",
-      "summary": "\"Arsenal\"ning Vinisiusga bo'lgan hayratlanarli izlanishlari Ispaniya xabarida futbolchining Madridni tark etishi jiddiy imkoniyat sifatida paydo bo'layotgani da'vo qilinganidan keyin yana boshlanishi mumkin.",
-      "date": "2026-12-30T17:31:07.000Z",
-      "source": "TEAMtalk",
-      "url": "https://www.teamtalk.com/arsenal/vinicius-junior-transfer-news-boost-real-madrid-exit-bombshell",
-      "image": "https://images.teamtalk.com/content/uploads/2026/07/25142007/arsenal-badge-real-madrid-winger-vinicius-jr-150x150.jpg",
-      "type": "article",
-      "body": [
-        "\"Arsenal\"ning Vinisiusga bo'lgan hayratlanarli izlanishlari Ispaniya xabarida futbolchining Madridni tark etishi jiddiy imkoniyat sifatida paydo bo'layotgani da'vo qilinganidan keyin yana boshlanishi mumkin."
-      ],
-      "lang": "uz"
-    },
-    {
-      "id": "rss-futbol-lu0h0s",
-      "sport": "Futbol",
-      "title": "Saka yoki Lyuis-Skelli yo'q - \"Fulxem\" - \"Arsenal\" jamoasi yangiliklari LIVE!",
-      "summary": "",
-      "date": "2026-12-30T17:30:00.000Z",
-      "source": "Sky Sports Football",
-      "url": "https://www.skysports.com/football/fulham-vs-arsenal/live/559618",
-      "image": "https://e0.365dm.com/26/12/1920x1080/skysports-premier-league-fulham_7439146.jpg?20261221100216",
-      "type": "article",
-      "body": [],
-      "lang": "uz"
-    },
-    {
-      "id": "news-futbol-3ade1b9111bcb",
-      "sport": "Futbol",
-      "title": "Premer-liganing jonli yangiliklari: \"MYu\" \"Sanderlend\"ni qabul qiladi, \"Arsenal\" \"Fulxem\"ga tashrif buyuradi",
-      "summary": "2026 yilgi Premer-liganing so'nggi kunida \"Manchester Yunayted\" \"Sanderlend\"ni qabul qiladi, \"Arsenal\" \"Fulxem\"ni, \"Liverpul\" esa \"Aston Villa\"ni qabul qiladi.",
-      "date": "2026-12-30T17:29:21Z",
-      "source": "ESPN Premier League",
-      "url": "https://www.espn.com/soccer/story/_/id/50902353/premier-league-live-updates-manchester-united-arsenal",
-      "image": "https://a.espncdn.com/photo/2026/1228/r1765003_1296x729_16-9.jpg",
-      "type": "article",
-      "body": [
-        "Bu 2026 yilgi Premer-liganing so'nggi kuni, yangi yil oldidan yettita o'yin bo'lib o'tadi!",
-        "Dastlabki o'yinlarda \"Manchester Yunayted\" \"Sanderlend\"ni \"Old Trafford\"da qabul qiladi, liga peshqadami \"Arsenal\" esa London derbisida \"Fulxem\"ga qarshi uchrashuv uchun Kreyven Kottejga qisqa safar qiladi.",
-        "Boshqa o'yinlarda \"Nyukasl Yunayted\" \"Nottingem Forest\"ni, \"Kristal Pelas\" OFK \"Bornmut\"ni, \"Koventri Siti\" esa \"Brentford\"ni qabul qiladi. O'yinning so'nggi bosqichida \"Aston Villa\" \"Liverpul\"ni \"Villa Park\"da kutib oladi, \"Chelsi\" esa Portman Roudga \"Ipsvich Taun\"ni qabul qiladi.",
-        "Chorshanba kungi harakatlardan barcha soʻnggi yangilanishlar, maqsadlar, muhim voqealar va tahlillardan bahramand boʻling."
-      ],
-      "lang": "uz"
-    },
-    {
       "id": "rss-ufc-qf3z6e",
       "sport": "UFC",
       "title": "Arman Tsarukyan RAFdan voz kechdi, UFC bo'lajak majburiyatlarini tilga oldi - UFC 338 chempionlik jangi bo'lishi mumkin",
@@ -287,30 +525,10 @@
       "lang": "uz"
     },
     {
-      "id": "news-futbol-0114f585ffe8e",
-      "sport": "Futbol",
-      "title": "\"Chelsi\" Fantasy Premer-liga o'yinchilari va xodimlarini taqiqladi - manbalar",
-      "summary": "ESPN manbalariga ko'ra, \"Chelsi\" o'yinchilar va xodimlariga Fantasy Premer-liga (FPL) o'ynashni taqiqlab qo'ydi, deya xabar beradi ESPN manbalari.",
-      "date": "2026-12-30T17:25:31Z",
-      "source": "ESPN Premier League",
-      "url": "https://www.espn.com/soccer/story/_/id/50919438/chelsea-ban-players-fpl-joao-pedro-morgan-rogers",
-      "image": "https://a.espncdn.com/photo/2026/1230/r1765593_1296x729_16-9.jpg",
-      "type": "article",
-      "body": [
-        "ESPN manbalariga ko'ra, \"Chelsi\" o'yinchilar va xodimlariga Fantasy Premer-liga (FPL) o'ynashni taqiqlab qo'ydi, deya xabar beradi ESPN manbalari.",
-        "Ko'k-anorranglilar yarim himoyachisi Morgan Rojers o'tgan hafta oxiri Koventri Sitida 3:1 hisobidagi g'alabadan oldin o'z jamoadoshini imzolash va sardorlik qilish orqali João Pedroning oktyabr oyidan beri birinchi marta boshlanishiga ishora qildi. Pedro xet-trik qayd etdi.",
-        "Mavsum boshida João Pedroning mavjudligi bilan bog'liq shunga o'xshash voqea sodir bo'ldi, o'shanda \"Chelsi\" bilan bog'liq bo'lgan bir qator akkauntlar oktyabr oyida \"Tottenxem\" bilan to'qnash kelishdan oldin hujumchini FPL jamoalaridan olib tashlashgan.",
-        "Keyinchalik braziliyalik hujumchi jarohat tufayli safdan chiqqan edi. Ikkala voqeadan so'ng, \"ko'k-anorranglilar\" bosh murabbiyi Xabi Alonso bu muammodan xabardor emasligini aytdi, ammo manbalar ESPNga o'yinchilar va xodimlarni darhol kuchga kirgan holda o'z akkauntlarini o'chirishga da'vat qilinmaganligini aytdi.",
-        "FPLni 11 milliondan ortiq odam o'ynaydi va bir nechta onlayn akkauntlar Premer-liga klublaridagi futbolchilar va xodimlar tomonidan boshqariladigan jamoalarning faoliyatini kuzatib boradi va hisobot beradi.",
-        "Jamoalar bo'linish bo'yicha jamoaviy muddatdan oldin tanlanadi, ya'ni ichki ma'lumotlarga asoslangan har bir kishi jamoa yangiliklarini samarali ravishda sizib chiqishi mumkin, chunki o'yinlar juma yoki dushanba kunidan boshlab hafta oxiri bo'ylab tarqaladi."
-      ],
-      "lang": "uz"
-    },
-    {
       "id": "rss-ufc-asehb8",
       "sport": "UFC",
       "title": "Drikus du Plessis 13-mart kuni UFC 338 musobaqasida Brendan Allen bilan to‘qnash keladi.",
-      "summary": "Drikus du Plessis o'zining qaytish jangini o'tkazmoqchi. O'rta vazn toifasida sobiq UFC chempioni 13 mart kuni Kaliforniyaning Anaxaym shahrida bo'lib o'tadigan UFC 338 turnirida Brendan Allen bilan jang o'tkazadi. UFC jangni e'lon qilmagan, shuning uchun uni hozircha hisobot sifatida qabul qiling. Bir nechta xabarlar du Plessisning UFC 338 ga qaytishi haqidagi mish-mishlarni tasdiqlaydi",
+      "summary": "Drikus du Plessis o'zining qaytish jangini o'tkazmoqchi. O'rta vazn toifasida sobiq UFC chempioni 13 mart kuni Kaliforniyaning Anaxaym shahrida bo'lib o'tadigan UFC 338 turnirida Brendan Allen bilan jang o'tkazadi. UFC jangni e'lon qilmagan, shuning uchun uni hozircha hisobot sifatida qabul qiling. Bir nechta xabarlar du Plessisning UFC 338da Allenga qarshi qaytishi haqidagi mish-mishlarni tasdiqlaydi",
       "date": "2026-12-30T17:20:07.000Z",
       "source": "LowKick MMA",
       "url": "https://www.lowkickmma.com/dricus-du-plessis-vs-brendan-allen-ufc-338-mar-13/",
@@ -325,94 +543,10 @@
       "lang": "uz"
     },
     {
-      "id": "rss-futbol-1njiih",
-      "sport": "Futbol",
-      "title": "\"MYu\" \"Real Madrid\"da \"Arsenal\" oldidan Vinisius Juniorni sotib olish bo'yicha \"parda ortida\" muzokaralar olib bormoqda.",
-      "summary": "\"Manchester Yunayted\" \"Arsenal\"dan oldin \"Real\"dan Vinisius Juniorni sotib olishga harakat qilmoqda. Ularning nomi \"Valdebebasning parda ortidan\" paydo bo'ladi.",
-      "date": "2026-12-30T17:19:36.000Z",
-      "source": "Football365",
-      "url": "https://www.football365.com/news/man-utd-behind-scenes-talks-vinicius-junior-real-madrid-arsenal",
-      "image": "https://d2x51gyc4ptf2q.cloudfront.net/content/uploads/2026/06/28115923/F365-Vinicius-Junior-with-Man-utd-badge-1-150x150.jpg",
-      "type": "article",
-      "body": [
-        "\"Manchester Yunayted\" \"Arsenal\"dan oldin \"Real\"dan Vinisius Juniorni sotib olishga harakat qilmoqda. Ularning nomi \"Valdebebasning parda ortidan\" paydo bo'ladi."
-      ],
-      "lang": "uz"
-    },
-    {
-      "id": "rss-futbol-1zr2re",
-      "sport": "Futbol",
-      "title": "Aston Villa - Liverpul o'yinini tomosha qiling: BEPUL translyatsiyalar va telekanallar",
-      "summary": "“Aston Villa” – “Liverpul” o‘yinini dunyoning istalgan joyidan bepul tomosha qiling, chunki Unai Emeri shogirdlari Premer-liga turnir jadvalida “qizillar”dan sakrab o‘tishmoqchi.",
-      "date": "2026-12-30T17:15:00.000Z",
-      "source": "FourFourTwo",
-      "url": "https://www.fourfourtwo.com/competition/watch-aston-villa-vs-liverpool-premier-league-2026-27-free",
-      "image": "https://cdn.mos.cms.futurecdn.net/Z4QFmK7rsmomHWdSw5UvwK-1920-80.jpg",
-      "type": "article",
-      "body": [
-        "“Aston Villa” – “Liverpul” o‘yinini dunyoning istalgan joyidan bepul tomosha qiling, chunki Unai Emeri shogirdlari Premer-liga turnir jadvalida “qizillar”dan sakrab o‘tishmoqchi.",
-        "\"Vilyanlar\" yuqori ligada 13 o'yindan beri mag'lubiyatsiz o'yinni davom ettirmoqdalar va kechani raqiblaridan atigi ikki ochko ortda boshlashdi, shuning uchun g'alaba ularni Andoni Iraola shogirdlaridan yuqoriga olib chiqib, to'rtinchi o'ringa olib chiqadi.",
-        "\"Qizillar\" Boxing Day o'yinida \"Xall Siti\"da 1:1 hisobida g'alaba qozonishdi va 8 noyabrdan beri birinchi marta Premer-ligada mehmonda g'alaba qozonishmoqda.",
-        "O'qing, chunki FourFourTwo sizga Aston Villa va Liverpul o'rtasidagi ushbu yirik Premer-liga bahsini onlayn va istalgan joydan, shu jumladan bepul tomosha qilish uchun zarur bo'lgan barcha ma'lumotlarni taqdim etadi."
-      ],
-      "lang": "uz"
-    },
-    {
-      "id": "rss-futbol-3bqx9o",
-      "sport": "Futbol",
-      "title": "Ipswich Town - Chelsea o'yinini tomosha qiling: Jonli oqimlar va telekanallar",
-      "summary": "Ipsvich Taun va Chelsi o'yinini dunyoning istalgan joyidan tomosha qiling, chunki menejersiz mezbonlar Premer-ligadagi 11 o'yindan iborat g'alabasiz seriyasini yakunlamoqchi.",
-      "date": "2026-12-30T17:15:00.000Z",
-      "source": "FourFourTwo",
-      "url": "https://www.fourfourtwo.com/competition/watch-ipswich-town-vs-chelsea-premier-league-2026-27",
-      "image": "https://cdn.mos.cms.futurecdn.net/of8bS2iQLYDVBzxEGcisbJ-1920-80.jpg",
-      "type": "article",
-      "body": [
-        "Ipsvich Taun va Chelsi o'yinini dunyoning istalgan joyidan tomosha qiling, chunki menejersiz mezbonlar Premer-ligadagi 11 o'yindan iborat g'alabasiz seriyasini yakunlamoqchi.",
-        "\"Traktor yigitlari\" sobiq bosh murabbiyi Gari O'Nilni ishdan bo'shatganidan keyin birinchi o'yinda \"Brentford\"ni Boxing Dayda 0:0 hisobida ushlab turganiga qaramay, o'tgan dam olish kunlaridagi o'yinlardan so'ng jadvalning pastki qismiga tushib ketdi.",
-        "\"Chelsi\" uch kun oldin \"Koventri Siti\"da 3:1 hisobida g'alaba qozonib, g'alaba qozonish yo'liga qaytdi, chunki Joau Pedro oktyabr oyidan beri birinchi marta xet-trik qayd etdi.",
-        "O'qing, chunki FourFourTwo sizga Premer-ligada Ipswich Town - Chelsi o'yinini onlayn va dunyoning istalgan nuqtasidan tomosha qilish uchun barcha kerakli ma'lumotlarni taqdim etadi."
-      ],
-      "lang": "uz"
-    },
-    {
-      "id": "rss-futbol-cp3ec",
-      "sport": "Futbol",
-      "title": "\"Kristal Pelas\" - \"Bornmut\" uchrashuvini qanday tomosha qilish mumkin: Jonli translatsiya",
-      "summary": "\"Kristal Pelas\" - \"Bornmut\" o'yinini dunyoning istalgan joyidan tomosha qiling, chunki \"burgutlar\" ularni Premer-liganing tushib ketish zonasidan olib chiqishi mumkin bo'lgan ijobiy natijani ko'rishadi.",
-      "date": "2026-12-30T17:10:00.000Z",
-      "source": "FourFourTwo",
-      "url": "https://www.fourfourtwo.com/competition/watch-crystal-palace-vs-bournemouth-premier-league-2026-27",
-      "image": "https://cdn.mos.cms.futurecdn.net/7xGz7QJBTEmf6GvnKFwGna-1920-80.jpg",
-      "type": "article",
-      "body": [
-        "\"Kristal Pelas\" - \"Bornmut\" o'yinini dunyoning istalgan joyidan tomosha qiling, chunki \"burgutlar\" ularni Premer-liganing tushib ketish zonasidan olib chiqishi mumkin bo'lgan ijobiy natijani ko'rishadi.",
-        "Tomas Frank shogirdlari ketma-ket ikkinchi uy uchrashuvini o'tkazish uchun Selxerst Parkga qaytishdi, peshqadam \"Arsenal\" bilan 1:1 hisobida durang o'ynaganidan uch kun o'tib, mag'lubiyatsiz seriyasini oltita o'yingacha uzaytirdi.",
-        "“Giloslar”ning taqdiri teskari tomonga o‘zgardi, Marko Rouz shogirdlari endi yettita o‘yinda g‘alaba qozona olmadi.",
-        "O'qing, chunki FourFourTwo sizga Premer-ligada \"Kristal Pelas\" - \"Bornmut\" uchrashuvini onlayn va dunyoning istalgan nuqtasidan tomosha qilish uchun zarur bo'lgan barcha ma'lumotlarni taqdim etadi."
-      ],
-      "lang": "uz"
-    },
-    {
-      "id": "rss-futbol-n2xkrp",
-      "sport": "Futbol",
-      "title": "Ipswich vs Chelsea o'yini bashorati: Portman Roudda gol urish uchun mehmonlar",
-      "summary": "\"Ipsvich\" va \"Chelsi\" o'rtasidagi Premer-liga bahsi oldidan jamoaning barcha yangiliklari va bashoratlari.",
-      "date": "2026-12-30T17:08:50.000Z",
-      "source": "Football365",
-      "url": "https://www.football365.com/match-preview/ipswich-vs-chelsea-prediction-visitors-to-rack-up-the-goals-at-portman-road",
-      "image": "https://d2x51gyc4ptf2q.cloudfront.net/content/uploads/2026/12/30165354/Ipswich-vs-Chelsea-150x150.jpg",
-      "type": "article",
-      "body": [
-        "\"Ipsvich\" va \"Chelsi\" o'rtasidagi Premer-liga bahsi oldidan jamoaning barcha yangiliklari va bashoratlari."
-      ],
-      "lang": "uz"
-    },
-    {
       "id": "rss-mma-tyi695",
       "sport": "MMA",
       "title": "OKTAGON 100 natijalari: Murodov o'rta vazn toifasida unvonlarni birlashtirdi, Lengal Pragada birinchi stend va portlash belbog'ini qo'lga kiritdi",
-      "summary": "2026-yil 29-dekabr, seshanba kuni Pragadagi O2 Arenada bo‘lib o‘tgan OKTAGON 100 musobaqasining asosiy jangida Mahmud Murodov Kshishtof Jotkoni bir ovozdan mag‘lub etdi. G‘alaba uni o‘rta vazn toifasida so‘zsiz chempionga aylantirdi. Har uchala hakam ham 49-46 hisobida natijani qayd etdi. Uchta chempionlik jangi promoushsiya tarixida birinchi marta bitta kartani bo'lishdi, fr",
+      "summary": "2026-yil 29-dekabr, seshanba kuni Pragadagi O2 Arenada bo‘lib o‘tgan OKTAGON 100 musobaqasining asosiy jangida Mahmud Murodov Kshishtof Jotkoni bir ovozdan mag‘lub etdi. G‘alaba uni o‘rta vazn toifasida so‘zsiz chempionga aylantirdi. Har uchala hakam ham 49-46 hisobida natijani qayd etdi. Uchta chempionlik jangi promoushiya tarixida birinchi marta bitta kartani sotilgan ar qarshisida bo'lishdi.",
       "date": "2026-12-30T17:07:29.000Z",
       "source": "LowKick MMA",
       "url": "https://www.lowkickmma.com/oktagon-100-results-muradov-middleweight/",
@@ -427,25 +561,10 @@
       "lang": "uz"
     },
     {
-      "id": "rss-futbol-13s4p1",
-      "sport": "Futbol",
-      "title": "\"Brayton\" bu mavsumda 10 ta gol urgan serbiyalik o'smir hujumchini o'z safiga qo'shib olishga asosiy da'vogarlar qatorida.",
-      "summary": "Brighton o'zining eng yaxshi skautlik tarmog'idan foydalanib, o'smir hujumchini potentsial qo'shimcha sifatida tanlab oldi, TEAMtalk uning narxidan xabardor.",
-      "date": "2026-12-30T17:06:43.000Z",
-      "source": "TEAMtalk",
-      "url": "https://www.teamtalk.com/brighton/brighton-leading-contenders-sign-mihajlo-cvetkovic-rb-leipzig",
-      "image": "https://images.teamtalk.com/content/uploads/2026/12/30141652/TT-Mihajlo-Cvetkovic-with-Brighton-and-RB-Leipzig-badges-1.jpg",
-      "type": "article",
-      "body": [
-        "Brighton o'zining eng yaxshi skautlik tarmog'idan foydalanib, o'smir hujumchini potentsial qo'shimcha sifatida tanlab oldi, TEAMtalk uning narxidan xabardor."
-      ],
-      "lang": "uz"
-    },
-    {
       "id": "rss-ufc-jp66bq",
       "sport": "UFC",
       "title": "Dana Uayt: UFC 2027 yilda TNT va TBSga boradi",
-      "summary": "UFC ishqibozlariga kelasi yilgi har bir jangda qatnashish uchun Paramount+ login kerak bo‘lmasligi mumkin. Dana Uayt Sports Business Journalga TNT va TBS telekanallarida simulkassiyalar 2027-yilda kelishini aytdi. Adam Sternning keyingi yilda boshlash mumkinmi, degan savoliga Uayt: \"Ha, mutlaqo. Bu reja\", deb javob berdi. Oq qaysi namoyishlar birinchi yoki g harakatlanishini aytmadi",
+      "summary": "UFC ishqibozlariga kelasi yilgi har bir jangda qatnashish uchun Paramount+ login kerak bo‘lmasligi mumkin. Dana Uayt Sports Business Journalga TNT va TBS telekanallarida simulkassiyalar 2027-yilda kelishini aytdi. Adam Sternning keyingi yilda boshlash mumkinmi, degan savoliga Uayt: \"Ha, mutlaqo. Bu reja\", deb javob berdi. Uayt qaysi ko'rsatuvlar birinchi bo'lib harakatlanishini yoki sanalarni berishini aytmadi.",
       "date": "2026-12-30T17:01:26.000Z",
       "source": "LowKick MMA",
       "url": "https://www.lowkickmma.com/dana-white-ufc-is-heading-to-tnt-and-tbs-in-2027/",
@@ -456,21 +575,6 @@
         "Dana Uayt kelasi yili TNT va TBS da UFC simulcastlarini tasdiqladi",
         "Ikki kabel kanali joriy yilning kuzida ishga tushdi. Paramount kompaniyasining bosh kompaniyasi Skydance oktabr oyida Warner Bros. Discovery kompaniyasini 111 milliard dollarga sotib olishni yakunladi. Bu TNT, TBS va HBOni hozirda UFC efirga uzatiladigan Paramount+ va CBS bilan bir xil egasiga aylantirdi. Bu fikr bir muncha vaqtdan beri suzmoqda.",
         "Paramount rahbarlari UFC janglarini TNT va TBS ga olib chiqishni 2026 yilning mart oyida, tartibga soluvchi organlar kelishuvni tasdiqlashdan oldin muhokama qilishgan. TKO prezidenti va COO Mark Shapiro keyin buni ommaga e'lon qildi. TKOning uchinchi chorakdagi daromadlari to'g'risida u Zuffa Boxing ham HBO bilan aralashishi mumkinligini aytdi. U shunday dedi: \"Siz TNT yoki TBS kanallarida Dana Uaytning Contender Series yoki boshqa UFC Fight Nights simulyasiyasini ko'rishingiz mumkin.\" Uning qo‘shimcha qilishicha, Zuffa Boxing HBO Max telekanaliga qo‘nishi mumkin. TKO ham UFC, ham WWE egasidir. Shapironing misollari Fight Nights va Contender Series edi, ko'rish uchun to'lov uslubidagi kartalar emas."
-      ],
-      "lang": "uz"
-    },
-    {
-      "id": "rss-futbol-ygd70n",
-      "sport": "Futbol",
-      "title": "Bristol Siti Oksfordlik Remzini bosh murabbiy etib tayinladi",
-      "summary": "\"Bristol Siti\" \"Oksford Yunayted\" bosh murabbiyi Aaron Remsini yangi bosh murabbiy etib tayinladi.",
-      "date": "2026-12-30T17:00:58.000Z",
-      "source": "BBC Sport Football",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cmx203le9gzqo?at_medium=RSS&at_campaign=rss",
-      "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/5d03/live/7fb9f990-02b4-11f2-8f7a-674c63c71558.jpg",
-      "type": "article",
-      "body": [
-        "\"Bristol Siti\" \"Oksford Yunayted\" bosh murabbiyi Aaron Remsini yangi bosh murabbiy etib tayinladi."
       ],
       "lang": "uz"
     },
@@ -490,23 +594,8 @@
       "lang": "uz"
     },
     {
-      "id": "rss-futbol-q2xkqo",
-      "sport": "Futbol",
-      "title": "Bristol Siti Ramzini bosh murabbiy etib tayinladi",
-      "summary": "Oksford Yunayted bosh murabbiyi va Uelsning sobiq sardori Aaron Remzi uch yarim yillik shartnoma asosida Bristol Siti bosh murabbiyi etib tayinlandi.",
-      "date": "2026-12-30T17:00:00.000Z",
-      "source": "Sky Sports Football",
-      "url": "https://www.skysports.com/football/news/12040/13628262/aaron-ramsey-appointed-bristol-city-head-coach-former-cardiff-city-captain-joins-robins-from-oxford-united",
-      "image": "https://e1.365dm.com/26/12/1920x1080/skysports-aaron-ramsey-bristol-city_7443608.jpg?20261229113252",
-      "type": "article",
-      "body": [
-        "Oksford Yunayted bosh murabbiyi va Uelsning sobiq sardori Aaron Remzi uch yarim yillik shartnoma asosida Bristol Siti bosh murabbiyi etib tayinlandi."
-      ],
-      "lang": "uz"
-    },
-    {
-      "id": "rss-mma-lw9q57",
-      "sport": "MMA",
+      "id": "rss-ufc-lw9q57",
+      "sport": "UFC",
       "title": "Jastin Getjining murabbiyi agar qaror o'z qo'lida bo'lsa, uni nafaqaga chiqishga undashini yuziga aytdi",
       "summary": "Trevor Vittman Jastin Getjiga, agar nafaqaga chiqish to'g'risida qaror qabul qilgan shaxs bo'lsa, unga nima qolganiga shubha qilishini aytdi.",
       "date": "2026-12-30T16:34:12.000Z",
@@ -534,7 +623,7 @@
       "source": "CBS Sports Golazo • Video",
       "url": "https://www.youtube.com/watch?v=HWuGp2TCtQ4",
       "image": "https://i.ytimg.com/vi/HWuGp2TCtQ4/hqdefault.jpg",
-      "views": "1K",
+      "views": "3K",
       "lang": "uz"
     },
     {
@@ -549,7 +638,7 @@
       "source": "DAZN Boxing • Video",
       "url": "https://www.youtube.com/watch?v=DMVaz3-phA4",
       "image": "https://i.ytimg.com/vi/DMVaz3-phA4/hqdefault.jpg",
-      "views": "878",
+      "views": "1K",
       "lang": "uz"
     },
     {
@@ -569,6 +658,21 @@
       "lang": "uz"
     },
     {
+      "id": "rss-ufc-8wxque",
+      "sport": "UFC",
+      "title": "Manba: Jeleznyakova Las-Vegasdagi UFC turnirida liga debyutanti bilan jang qiladi",
+      "summary": "Rossiyalik UFC jangchisi Daria Jeleznyakova navbatdagi jangini amerikalik Aleks Apodakaga qarshi o'tkazadi.",
+      "date": "2026-12-30T16:01:47.000Z",
+      "source": "Championat.com",
+      "url": "https://www.championat.com/boxing/news-6760540-rossiyanka-zheleznyakova-vernetsya-v-oktagon-posle-dvuh-porazhenij.html",
+      "image": "https://img.championat.com/news/big/m/s/istochnik-zheleznyakova-poderyotsya-na-turnire-ufc-v-las-vegase-s-debyutantkoj-ligi_17986501141010580044.jpg",
+      "type": "article",
+      "body": [
+        "Rossiyalik UFC jangchisi Daria Jeleznyakova navbatdagi jangini amerikalik Aleks Apodakaga qarshi o'tkazadi."
+      ],
+      "lang": "uz"
+    },
+    {
       "id": "vnews-Wq2eHDDsLxg",
       "sport": "Futbol",
       "type": "video",
@@ -580,7 +684,7 @@
       "source": "CBS Sports Golazo • Video",
       "url": "https://www.youtube.com/watch?v=Wq2eHDDsLxg",
       "image": "https://i.ytimg.com/vi/Wq2eHDDsLxg/hqdefault.jpg",
-      "views": "2K",
+      "views": "3K",
       "lang": "uz"
     },
     {
@@ -595,29 +699,29 @@
       "source": "DAZN Boxing • Video",
       "url": "https://www.youtube.com/watch?v=6Bxye9lZph4",
       "image": "https://i.ytimg.com/vi/6Bxye9lZph4/hqdefault.jpg",
-      "views": "4K",
+      "views": "6K",
       "lang": "uz"
     },
     {
-      "id": "rss-boks-fxufwt",
-      "sport": "Boks",
-      "title": "2027 yilda ayollar sportining ulkan yili kutmoqda! Ta'qib qilinishi kerak bo'lgan asosiy hikoyalar",
-      "summary": "Ayollar futboli bo‘yicha Jahon kubogidan tortib, Britaniya va Irlandiya sherlarining ayollar o‘rtasidagi birinchi turga qadar, 2027-yilda bo‘lib o‘tadigan ayollar o‘rtasidagi eng yirik sport tadbirlariga nazar tashlang.",
-      "date": "2026-12-30T16:00:00.000Z",
-      "source": "Sky Sports Boxing",
-      "url": "https://www.skysports.com/football/story-telling/12183/13625469/womens-world-cup-british-irish-lions-womens-tour-and-the-womens-ashes-the-unmissable-womens-sporting-events-in-2027",
-      "image": "https://e0.365dm.com/26/12/1920x1080/skysports-womens-sport-2027_7436915.jpg?20261218205327",
-      "type": "article",
-      "body": [
-        "Ayollar futboli bo‘yicha Jahon kubogidan tortib, Britaniya va Irlandiya sherlarining ayollar o‘rtasidagi birinchi turga qadar, 2027-yilda bo‘lib o‘tadigan ayollar o‘rtasidagi eng yirik sport tadbirlariga nazar tashlang."
-      ],
+      "id": "vnews-G7m8PKM9oyY",
+      "sport": "Futbol",
+      "type": "video",
+      "videoId": "G7m8PKM9oyY",
+      "embedUrl": "https://www.youtube.com/embed/G7m8PKM9oyY?rel=0&modestbranding=1&playsinline=1",
+      "title": "\"Lids Yunayted\" yonmoqda! Haqiqatan ham ular Chempionlar ligasiga chiqa oladimi?",
+      "summary": "CBS Sports Golazo kanalidan yangi video sharh. Videoni shu yerning o'zida tomosha qiling!",
+      "date": "2026-12-30T15:40:56+00:00",
+      "source": "CBS Sports Golazo • Video",
+      "url": "https://www.youtube.com/watch?v=G7m8PKM9oyY",
+      "image": "https://i.ytimg.com/vi/G7m8PKM9oyY/hqdefault.jpg",
+      "views": "6K",
       "lang": "uz"
     },
     {
       "id": "rss-boks-7fgema",
       "sport": "Boks",
       "title": "Agit Kabayelning aytishicha, u shartnoma imzolagan, Entoni Joshua hech qachon imzolamagan",
-      "summary": "Agit Kabayel faqat World Boxing News nashriga ma'lum qildiki, u avvalroq Entoni Joshua bilan jang o'tkazish uchun shartnoma imzolagan, biroq britaniyalik og'ir vazn toifasi hech qachon unga xayrixohlik bildirmagan. Og'ir vazn toifasida WBC chempioni Britaniyalik Tayson Fyuri ustidan qozonilgan g'alabadan keyin Joshua uchun ehtimoliy raqib sifatida yana tilga olinmoqda.",
+      "summary": "Agit Kabayel faqat World Boxing News nashriga ma'lum qildiki, u avvalroq Entoni Joshua bilan jang o'tkazish uchun shartnoma imzolagan, biroq britaniyalik og'ir vazn toifasi hech qachon unga xayrixohlik bildirmagan. Og'ir vazn toifasida WBC yo'nalishi chempioni Kardiffda britaniyalik Tayson Fyuri ustidan qozonilgan g'alabadan keyin Joshuaning ehtimoliy raqibi sifatida yana tilga olinmoqda. Qayta olish",
       "date": "2026-12-30T15:18:05.000Z",
       "source": "World Boxing News",
       "url": "https://www.worldboxingnews.com/agit-kabayel-anthony-joshua-contract/",
@@ -641,6 +745,21 @@
       "body": [
         "28-yanvar, payshanba kuni Palladium Tayms maydonidagi birinchi Jimmi Glenn klassikasida Broadway Boxing Nyu-York shahriga to‘plangan karta bilan qaytadi. Chiptalar hozirda Ticketmasterda 100 dollardan sotilmoqda."
       ],
+      "lang": "uz"
+    },
+    {
+      "id": "vnews-uBXwuUA4aUs",
+      "sport": "UFC",
+      "type": "video",
+      "videoId": "uBXwuUA4aUs",
+      "embedUrl": "https://www.youtube.com/embed/uBXwuUA4aUs?rel=0&modestbranding=1&playsinline=1",
+      "title": "💥 Stiven Tompsonning vidolashuv spinneri!",
+      "summary": "UFC Eurasia kanalidan yangi video sharh. Videoni shu yerning o'zida tomosha qiling!",
+      "date": "2026-12-30T15:04:18+00:00",
+      "source": "UFC Eurasia • Video",
+      "url": "https://www.youtube.com/watch?v=uBXwuUA4aUs",
+      "image": "https://i.ytimg.com/vi/uBXwuUA4aUs/hqdefault.jpg",
+      "views": "8K",
       "lang": "uz"
     },
     {
@@ -677,6 +796,21 @@
       "lang": "uz"
     },
     {
+      "id": "vnews-O8JWJCf44F8",
+      "sport": "Futbol",
+      "type": "video",
+      "videoId": "O8JWJCf44F8",
+      "embedUrl": "https://www.youtube.com/embed/O8JWJCf44F8?rel=0&modestbranding=1&playsinline=1",
+      "title": "Rio Ngumohaning \"Liverpul\"dagi holati bo'yicha qizg'in bahs 😭",
+      "summary": "ESPN FC kanalidan yangi video sharh. Videoni shu yerning o'zida tomosha qiling!",
+      "date": "2026-12-30T15:00:00+00:00",
+      "source": "ESPN FC • Video",
+      "url": "https://www.youtube.com/watch?v=O8JWJCf44F8",
+      "image": "https://i.ytimg.com/vi/O8JWJCf44F8/hqdefault.jpg",
+      "views": "2K",
+      "lang": "uz"
+    },
+    {
       "id": "vnews--ue47a4Dbnc",
       "sport": "UFC",
       "type": "video",
@@ -689,6 +823,21 @@
       "url": "https://www.youtube.com/watch?v=-ue47a4Dbnc",
       "image": "https://i.ytimg.com/vi/-ue47a4Dbnc/hqdefault.jpg",
       "views": "2K",
+      "lang": "uz"
+    },
+    {
+      "id": "rss-ufc-21wjrh",
+      "sport": "UFC",
+      "title": "Sobiq MMA jangchisi Braun UFCda 2026 yilgi asosiy noxush voqeani aytdi",
+      "summary": "Sobiq UFC yarim o'rta vazn toifasidagi jangchisi Mett Braunning fikricha, amerikalik Shon Striklendning Hamzat Chimaev ustidan qozongan g'alabasi 2026 yildagi asosiy xafa bo'ldi.",
+      "date": "2026-12-30T14:12:11.000Z",
+      "source": "Championat.com",
+      "url": "https://www.championat.com/boxing/news-6760424-eks-boec-mma-braun-nazval-glavnyj-apset-2026-goda-v-ufc.html",
+      "image": "https://img.championat.com/news/big/b/a/eks-boec-mma-braun-nazval-glavnyj-apset-2026-goda-v-ufc_1798639923509861246.jpg",
+      "type": "article",
+      "body": [
+        "Sobiq UFC yarim o'rta vazn toifasidagi jangchisi Mett Braunning fikricha, amerikalik Shon Striklendning Hamzat Chimaev ustidan qozongan g'alabasi 2026 yildagi asosiy xafa bo'ldi."
+      ],
       "lang": "uz"
     },
     {
@@ -707,40 +856,17 @@
       "lang": "uz"
     },
     {
-      "id": "rss-ufc-y2v2ll",
+      "id": "rss-ufc-wr1zd7",
       "sport": "UFC",
-      "title": "20:0 hisobida ikki karra chempion Rajabali Shaydullaev nima uchun UFCda Jeyk Polning eng yaxshi futbolchisini tanlaganini tushuntirdi.",
-      "summary": "Razhabali Shaydullaev faoliyatining keyingi bobida o'z uyi sifatida \"Eng qimmatli aksiyalarni\" tanlashdan oldin, dunyodagi istalgan promoushen bilan shartnoma imzolashni tanlashi mumkin edi.",
-      "date": "2026-12-30T13:30:00.000Z",
-      "source": "Bloody Elbow",
-      "url": "https://bloodyelbow.com/2026/12/30/20-0-double-champion-razhabali-shaydullaev-explains-why-he-chose-jake-pauls-mvp-over-the-ufc/",
-      "image": "https://cdn1.bloodyelbow.com/uploads/1/2026/01/GettyImages-2168149529-scaled.jpg",
+      "title": "Arman Tsarukyan kurashdan 2026 yilgi UFCdagiga qaraganda ko‘proq pul ishlab topganini aytdi",
+      "summary": "UFC engil vazn toifasidagi ikkinchi raqam Arman Tsarukyan, Armaniston va Rossiya vakili, 2026 yilgi UFCdagidan ko'ra kurash o'yinlaridan ko'proq pul ishlab topganini aytdi.",
+      "date": "2026-12-30T13:05:44.000Z",
+      "source": "Championat.com",
+      "url": "https://www.championat.com/boxing/news-6760292-arman-carukyan-zayavil-chto-na-borcovskih-shvatkah-zarabotal-bolshe-chem-v-ufc-v-2026-godu.html",
+      "image": "https://img.championat.com/news/big/q/e/arman-carukyan-zayavil-chto-.jpg",
       "type": "article",
       "body": [
-        "Razhabali Shaydullaev faoliyatining keyingi bobida o'z uyi sifatida \"Eng qimmatli aksiyalarni\" tanlashdan oldin, dunyodagi istalgan promoushen bilan shartnoma imzolashni tanlashi mumkin edi.",
-        "Sentyabr oyida Shaydullaev AJ Makkini mag'lub etib, RIZIN va Bellator chempionatlarini bir vaqtda o'tkazib, tarixga kirdi.",
-        "Uning RIZIN bilan shartnomasi yakuniga yetayotgani 26 yoshli futbolchini keyingi qadamlari borasida ajoyib joyga qo'ydi.",
-        "Biroq, jangdan so'ng darhol Shaydullaev Jeyk Polning MVP bilan shartnoma imzolagani e'lon qilindi va u yaqinda nima uchun bunday qarorga kelganini tushuntirdi."
-      ],
-      "lang": "uz"
-    },
-    {
-      "id": "news-ufc-c16fb33f2c885",
-      "sport": "UFC",
-      "title": "2027 yil oxirida qaysi jangchilar UFC bo'yicha 11 ta chempionatni o'tkazadi?",
-      "summary": "Jeff Vagenxaym 2027-yilni oltin libosda yakunlaydigan UFC yulduzlari haqida yillik bashoratlarini aytadi.",
-      "date": "2026-12-30T13:14:12Z",
-      "source": "ESPN UFC",
-      "url": "https://www.espn.com/mma/story/_/id/50902564/predicting-11-ufc-champions-end-2027",
-      "image": "https://a.espncdn.com/photo/2026/1228/r1765016_1296x729_16-9.jpg",
-      "type": "article",
-      "body": [
-        "Bu UFC chempionlari uchun eng shon-shuhratga to'lgan yil bo'lmadi. 2026 yilda oltin lahzalar bo'ldi, ammo ular juda oz edi. Promoushning 11 ta vazn toifasida faqat ikkita chempion - engil vazn toifasidagi Aleksandr Volkanovski va erkaklar o'rtasida engil vazn toifasidagi Joshua Van o'z kamarlarini bir necha marta himoya qilgan. Umuman olganda, bu yil UFC chempionligi uchun bor-yo‘g‘i 13 ta jang bo‘lib o‘tdi, bu so‘nggi o‘n yillikdagi eng past ko‘rsatkich.",
-        "Nima o'zgardi? 2026-yilgacha chempionlik bahslari deyarli har bir tomosha uchun toʻlanadigan tadbirning sarlavhasi boʻlgan. Shu tariqa UFC muxlislarni premium shoularidan birini tomosha qilish uchun 80 dollardan voz kechishga undadi. Ammo bu yil kompaniya PPV modelidan o'tdi. 26-yilda o'nlab raqamlangan voqealar, shuningdek, Oq uy maysazorida bo'lib o'tgan tarixiy, yulduzlar bilan to'ldirilgan va munozarali bo'lib o'tgan odatiy 13 ta yillik jang kartalari orasida atigi yettitasida vazn toifasida ustunlikni bildiruvchi kamarni himoya qilgan unvon sohibi bo'lganligi tasodif emas.",
-        "Ikki jang kartasi bo'sh unvonlar uchun kurashlardan iborat bo'lib, ular elita-darajali musobaqalar qatoriga kiradi, ammo taxtdan tushish ehtimoli yo'q. Ikkita voqea-hodisa uchun bizga-faqat-yaltiroq-ob'ekt-kerak-voqea-afishada oraliq kamarlar edi. Yana ikkita karta, biz hali ham ishlayotganimizga ishonmayman-bu BMF tasmasini qo'lga kiritish uchun qo'ydi. Garchi to'rtta voqea bir juft haqiqiy chempionlik janglaridan iborat bo'lsa-da, bitta kartada unvonlik bahslari umuman yo'q edi, faqat Konor MakGregor tomonidan 69 soniyalik ayanchli kamo. Va ikkita divizion, engil og'ir vazn va ayollar vazni, nol chempionlik himoyasini ko'rdi.",
-        "2025-yilda chempionlik uchun 21 ta jangdan bunchalik pasayishni kim bashorat qilgan bo'lardi?",
-        "Albatta men emas. Oxirgi olti dekabrda men har yili qiziqarli mashg‘ulot o‘tkazdim, lekin o‘zimning mo‘rtligim uchun emas: Kelgusi yilning oxirida kim UFC kamarlarini taqishini bashorat qiling. Ikki yil oldin men Nostradamus kabi ko'ruvchi edim; lekin ko'p yillar davomida men ko'proq Nostradoofusman. O'tgan yil bunga misol bo'ldi.",
-        "Men 2026-yilda to‘rtta yangi chempion toj egallashini bashorat qilgandim va mening moylangan kvartetimdan biri (yengil vaznli Jiří Procházka) juda yaqin kelgan bo‘lsa-da, birortasi ham kamarga ega bo‘lmadi. Beshta jangchi bu yil da'vogardan chempionga ko'tarildi, ammo men ularning hech biri uchun tog' cho'qqisiga chiqish yo'lini rejalashtirmaganman. Va men qo'riqchi o'zgarmasligini tasavvur qilgan ettita bo'linmada men ko'pincha nishonga tushmadim. Bu mening eng yomon folbinlik yili emas edi, lekin yillar davomida MMA ob-havo prognozlariga amal qilgan har bir kishi uydan soyabon va quyosh kremisiz chiqib ketishdan ko'ra yaxshiroq bilishi kerak."
+        "UFC engil vazn toifasidagi ikkinchi raqam Arman Tsarukyan, Armaniston va Rossiya vakili, 2026 yilgi UFCdagidan ko'ra kurash o'yinlaridan ko'proq pul ishlab topganini aytdi."
       ],
       "lang": "uz"
     },
@@ -763,46 +889,10 @@
       "lang": "uz"
     },
     {
-      "id": "rss-ufc-9mam31",
-      "sport": "UFC",
-      "title": "\"E'tibor so'ragan yigit\" - Jon Jons UFCning og'ir vazn toifasi potentsial qaytish uchun \"ochiq\" bo'lishini taklif qilganidan keyin muxlislar tomonidan shafqatsizlarcha ovora bo'ldi",
-      "summary": "Jon Jons nafaqaga chiqqan bo'lishi mumkin, ammo yana jang qilish istagi yo'qolgani yo'q.",
-      "date": "2026-12-30T11:35:41.000Z",
-      "source": "LowKick MMA",
-      "url": "https://www.lowkickmma.com/jon-jones-ufc-heavyweight-comeback-talk/",
-      "image": "https://www.youtube.com/embed/s3vzA42kYwY",
-      "type": "article",
-      "body": [
-        "Jon Jons nafaqaga chiqqan bo'lishi mumkin, ammo yana jang qilish istagi yo'qolgani yo'q.",
-        "Jons 2025-yil iyun oyida musobaqani tark etdi va o'sha paytdagi vaqtinchalik chempion Tom Aspinall bilan potentsial chempionlik jangi bo'yicha uzoq davom etgan muzokaralardan so'ng og'ir vazn toifasidagi chempionligini tark etdi.",
-        "Biroq, \"Suyaklar\" nafaqaga chiqqanidan keyin oktagonga qaytish imkoniyatiga bir necha bor ishora qilgan. Sobiq ikki divizion chempioni yaqinda qaytishni rejalashtirmasligiga aniqlik kiritgan bo'lsa-da, u vasvasa saqlanib qolayotganini tan oldi, ayniqsa UFC og'ir vazn toifasi holatiga nazar tashlaganida.",
-        "39 yoshli Nyu-Yorklik Royal Fighting Championshipga bergan intervyusida, u vaqti-vaqti bilan hozirgi og'ir vazn toifasidagi chempionlik rasmiga, xususan, oltin medalni ushlab turgan Siril Geynga qaraganida potentsial qaytish haqida o'ylayotganini tan oldi. Jons 2023-yilning mart oyida UFC 285 musobaqasida Gane bilan tez ishladi va birinchi raundda frantsuzni bo'sh vazn toifasida chempionlikni qo'lga kiritdi."
-      ],
-      "lang": "uz"
-    },
-    {
-      "id": "rss-mma-1cfku2",
-      "sport": "MMA",
-      "title": "Ronda Rousey Jina Karanoni topshirgandan keyin etti oy o'tgach, jangdan keyingi va'dasini bajaradi",
-      "summary": "Ronda Rousey 2027 yilda o'z oilasiga yana bir qo'shilishni kutmoqda.",
-      "date": "2026-12-30T11:34:23.000Z",
-      "source": "Bloody Elbow",
-      "url": "https://bloodyelbow.com/2026/12/30/ronda-rousey-makes-good-on-post-fight-promise-seven-months-after-submitting-gina-carano/",
-      "image": "https://cdn1.bloodyelbow.com/uploads/1/2026/05/GettyImages-2276638584-scaled.jpg",
-      "type": "article",
-      "body": [
-        "Ronda Rousey 2027 yilda o'z oilasiga yana bir qo'shilishni kutmoqda.",
-        "UFC afsonasi bu yil boshida uzoq kutilgan MMA kambekida Gina Karanoni bor-yo'g'i 17 soniya ichida topshirganidan keyin ko'proq farzand ko'rishni xohlayotganini aytdi.",
-        "Etti oy o'tgach, 39 yoshli u turmush o'rtog'i, UFCning sobiq og'ir vazn toifasidagi davogar Trevis Braun bilan birga uchinchi farzandlarini kutayotganini e'lon qildi.",
-        "Ronda Rousey va Travis Braun birinchi o'g'illarini birga kutishmoqda"
-      ],
-      "lang": "uz"
-    },
-    {
       "id": "rss-boks-33wv79",
       "sport": "Boks",
       "title": "Oleksandr Usik Benavidezdan oldin uchinchi vazn toifasida unvonga ega",
-      "summary": "Aleksandr Usikning uch vazn toifasida jahon chempioni bo'lish yo'li bor, chunki ukrainalik kreyser vazn toifasida Devid Benavidez bilan to'qnash kelishdan oldin qizinish jangi imkoniyatlarini ko'rib chiqmoqda. Seshanba kuni Dubayda bo'lib o'tgan Jahon sport sammitida so'zga chiqqan Usik, Benavidezga qarshi kurashishdan oldin unga yana bir jang kerak bo'lishi mumkinligini aytdi.",
+      "summary": "Aleksandr Usikning uch vazn toifasida jahon chempioni bo'lish yo'li bor, chunki ukrainalik kreyser vazn toifasida Devid Benavidez bilan to'qnash kelishdan oldin qizinish jangi imkoniyatlarini ko'rib chiqmoqda. Seshanba kuni Dubayda boʻlib oʻtgan Jahon sport sammitida soʻzga chiqqan Usik oʻzining Benavidezga qarshi kurashishdan oldin yana bir jangga muhtoj boʻlishi mumkinligini aytdi… Batafsil oʻqish » O",
       "date": "2026-12-30T11:30:09.000Z",
       "source": "World Boxing News",
       "url": "https://www.worldboxingnews.com/oleksandr-usyk-third-weight-title-option/",
@@ -825,7 +915,7 @@
       "source": "ONE Championship • Video",
       "url": "https://www.youtube.com/watch?v=Bf4UaoioPDM",
       "image": "https://i.ytimg.com/vi/Bf4UaoioPDM/hqdefault.jpg",
-      "views": "21K",
+      "views": "22K",
       "lang": "uz"
     },
     {
@@ -847,7 +937,7 @@
       "id": "rss-mma-swk26b",
       "sport": "MMA",
       "title": "RIZIN tarozida: Karamov va Shinozuka vaznga ega emas, ikkala jang ham davom etadi",
-      "summary": "Chorshanba kuni Nagoyadagi Super RIZIN.6 tarozidan o'tish marosimida ikki jangchi vazn o'tkazib yubordi va ikkala jang ham yangi yil arafasida. Yo'qotishlar Luiz Gustavo va Asakura Mikuru o'rtasidagi engil vazn toifasidagi chempionlik jangi bekor qilinganidan bir kun o'tib sodir bo'ldi. Vugar Karamov engil vazn toifasida Shunki Mitsuiga qarshi jangida 68,05 kg vaznga ega bo'ldi.",
+      "summary": "Chorshanba kuni Nagoyadagi Super RIZIN.6 tarozidan o'tish marosimida ikki jangchi vazn o'tkazib yubordi va ikkala jang ham yangi yil arafasida. Yo'qotishlar Luiz Gustavo va Asakura Mikuru o'rtasidagi engil vazn toifasidagi chempionlik jangi bekor qilinganidan bir kun o'tib sodir bo'ldi. Vugar Karamov Shunki Mitsuiga qarshi o‘tkazgan jangida 68,05 kg vaznga ega bo‘ldi, bu 2,05 kg.",
       "date": "2026-12-30T10:05:43.000Z",
       "source": "LowKick MMA",
       "url": "https://www.lowkickmma.com/rizin-weigh-ins-karamov-and-shinozuka-miss-weight-both-fights-stay-on/",
@@ -880,28 +970,10 @@
       "lang": "uz"
     },
     {
-      "id": "rss-ufc-t3flvf",
-      "sport": "UFC",
-      "title": "Jiri Prochazkaning g'ayrioddiy marosimda issiq cho'g'lar bo'ylab yalangoyoq yurishini tomosha qiling",
-      "summary": "Jiri Prochazka muxlislarga oktagondan tashqaridagi noan'anaviy hayoti haqida yana bir ko'rinishni taklif qildi.",
-      "date": "2026-12-30T09:48:57.000Z",
-      "source": "Bloody Elbow",
-      "url": "https://bloodyelbow.com/2026/12/30/watch-jiri-prochazka-walk-barefoot-across-hot-coals-in-unusual-ritual/",
-      "image": "https://cdn1.bloodyelbow.com/uploads/1/2026/12/Jiri-Prochazka-fire-walk.png",
-      "type": "article",
-      "body": [
-        "Jiri Prochazka muxlislarga oktagondan tashqaridagi noan'anaviy hayoti haqida yana bir ko'rinishni taklif qildi.",
-        "Yengil vaznda sobiq UFC chempioni o'zining g'ayrioddiy mashg'ulot usullari va jangovar sportga ruhiy yondashuvi bilan mashhur.",
-        "Daraxtlarni urishdan tortib, to'liq zulmatda kunlarni meditatsiya qilishgacha, UFC muxlislarining sevimlisi yillar davomida o'zini turli jismoniy va ruhiy qiyinchiliklarga duchor qildi.",
-        "SO‘NGI YANGILIK: Usmon Nurmagomedov UFC yulduzi lavozimidan chetlatilgan Arman Tsarukyanga javob qaytardi"
-      ],
-      "lang": "uz"
-    },
-    {
-      "id": "rss-mma-pdev76",
-      "sport": "MMA",
+      "id": "rss-boks-pdev76",
+      "sport": "Boks",
       "title": "Buakaw Yaponiyadagi Taio Asahisa bilan K-1 World MAX da xayrlashdi",
-      "summary": "Buakaw Banchamek seshanba kuni kechqurun Yokohama BUNTAIda Taio Asahisa uchun bir ovozdan qarorni yo'qotdi. Bu uning Yaponiyadagi faoliyatidagi so‘nggi jangi bo‘lib, undan keyin nafaqaga chiqish marosimi bo‘lib o‘tdi. Jang 29-dekabr kuni K-1 WORLD MAX 2026 kartasi bo‘yicha 16 ta jang bo‘lib o‘tdi. Bu 72 kg vaznli shartnoma bo‘yicha jang bo‘lib, uchta uch daqiqalik raundga mo‘ljallangan edi.",
+      "summary": "Buakaw Banchamek seshanba kuni kechqurun Yokohama BUNTAIda Taio Asahisa uchun bir ovozdan qarorni yo'qotdi. Bu uning Yaponiyadagi faoliyatidagi so‘nggi jangi bo‘lib, undan keyin nafaqaga chiqish marosimi bo‘lib o‘tdi. Jang 29-dekabr kuni K-1 WORLD MAX 2026 kartasi bo‘yicha 16 ta jang bo‘lib o‘tdi. Bu 72 kg vazndagi shartnoma bo‘yicha jang bo‘lib, uchta uch daqiqalik raundga mo‘ljallangan bo‘lib, bitta mumkin bo‘lgan raundga mo‘ljallangan edi.",
       "date": "2026-12-30T09:35:53.000Z",
       "source": "LowKick MMA",
       "url": "https://www.lowkickmma.com/buakaw-loses-his-japan-farewell-to-taio-asahisa-at-k-1-world-max/",
@@ -912,6 +984,24 @@
         "Buakao Banchamake va Yasuo Asaku (@tarzanboy921) Shiddatli jangdan so'ng Yasuo Asaku qarori bilan g'alaba qozondi #k1max #k1wgp pic.twitter.com/fhLZdQ9dWe",
         "— K-1【Rasmiy hisob】 (@k1wgp_pr) 2026 yil 29 dekabr",
         "Buakaw 44 yoshda, Asahisa esa 28 yoshda. Asahisa sakkizinchi K-1 WORLD GP super yengil vazn chempioni bo'lib, u odatdagi vaznidan yetti kilogramm yuqoriroq jang qildi. Uning kamari xavf ostida emas edi."
+      ],
+      "lang": "uz"
+    },
+    {
+      "id": "rss-boks-afmqwj",
+      "sport": "Boks",
+      "title": "Viktorina! Rojdestvo kunida Premer-ligada birinchi o'rinni egallagan har bir jamoani ayta olasizmi?",
+      "summary": "Keling, yana FourFourTwo viktorinasini o'tkazaylik! Bugun biz Boxing Daydan bir kun oldin Premer-liga daraxti tepasida o'tirgan barcha jamoalarga nazar tashlab, mavsumni nishonlayapmiz.",
+      "date": "2026-12-30T08:00:00.000Z",
+      "source": "FourFourTwo",
+      "url": "https://www.fourfourtwo.com/quiz/quiz-can-you-name-every-team-to-have-been-top-of-the-premier-league-on-christmas-day",
+      "image": "https://cdn.mos.cms.futurecdn.net/bYEw6KtVvngTSEuL373Exm-1920-80.jpg",
+      "type": "article",
+      "body": [
+        "Keling, yana FourFourTwo viktorinasini o'tkazaylik! Bugun biz Boxing Daydan bir kun oldin Premer-liga daraxti tepasida o'tirgan barcha jamoalarga nazar tashlab, mavsumni nishonlayapmiz.",
+        "(Rasm krediti: Kelajak) HOZIR O'YNA. Siz barcha FourFourTwo viktorinalarini BU YERDA o'ynashingiz mumkin",
+        "Ushbu viktorinada biz Premer-liga davrining har bir yilida Angliya futbolida 25-dekabr kuni birinchi o‘rinni egallagan jamoalarni sanab o‘tishingizni istaymiz. Bu 1992 yildan 2026 yilgacha bo'lgan har bir Rojdestvo kuni, lekin agar diqqat bilan qarasangiz, biz sizga bepul sovg'a berganimizni ko'rasiz.",
+        "35 ta jamoa nomi bor, lekin vaqt chegarasi atigi 4 daqiqa. Qanday davom etayotganingizni bizga xabar bering!"
       ],
       "lang": "uz"
     },
@@ -932,44 +1022,8 @@
       "lang": "uz"
     },
     {
-      "id": "rss-ufc-sjcy6m",
-      "sport": "UFC",
-      "title": "Usmon Nurmagomedov UFC yulduzi lavozimidan chetlatilgan Arman Tsarukyanga javob qaytardi.",
-      "summary": "Usmon Nurmagomedov Arman Tsarukyanning dunyoning engil vazn toifasidagi mavqeiga bergan bahosidan mamnun emas.",
-      "date": "2026-12-30T04:30:00.000Z",
-      "source": "Bloody Elbow",
-      "url": "https://bloodyelbow.com/2026/12/29/usman-nurmagomedov-hits-back-at-arman-tsarukyan-after-dismissal-from-top-ufc-star/",
-      "image": "https://cdn1.bloodyelbow.com/uploads/1/2026/07/PFL_20260731_C2N00817_1-scaled.jpg",
-      "type": "article",
-      "body": [
-        "Usmon Nurmagomedov Arman Tsarukyanning dunyoning engil vazn toifasidagi mavqeiga bergan bahosidan mamnun emas.",
-        "PFL MVP MMAga qo'shilishidan oldin Nurmagomedov engil vazn toifasidagi so'nggi chempion bo'lgan va hozirda u keyingi harakati uchun takliflar yubormoqda. Agar u UFCga qo'shilsa, u divizionning eng yuqori pog'onasiga yaqinlashishi kutilmoqda - ehtimol, debyutida kuchli o'ntalikdagi raqibga qarshi jang qilishi mumkin.",
-        "Biroq, Tsarukyan mag'lubiyatga uchramagan rossiyalik o'zi va boshqa engil vazn toifalari bilan bir xil suhbatga kirishishiga unchalik ishonmaydi. Uning ta'kidlashicha, PFLdagi ta'sirchan natijaga qaramay, u haligacha bitta UFC jangchisini mag'lub eta olmagan.",
-        "KO'PROQ O'QING: Arman Tsarukyan belidagi jarrohlik amaliyotidan ikki hafta o'tmasdan modelyerga murojaat qildi"
-      ],
-      "lang": "uz"
-    },
-    {
-      "id": "rss-mma-cer26q",
-      "sport": "MMA",
-      "title": "Arman Tsarukyan, agar Jastin Getji nafaqaga chiqsa, engil vazn toifasidagi chempionlik unvoni uchun kurashmoqchi bo'lgan odamni aytdi",
-      "summary": "Arman Tsarukyanning fikricha, Diego Lopes engil vazn toifasidagi chempionlik unvoni uchun navbatdagi raqibi bo'lishi mumkin.",
-      "date": "2026-12-30T03:30:00.000Z",
-      "source": "Bloody Elbow",
-      "url": "https://bloodyelbow.com/2026/12/29/arman-tsarukyan-names-the-man-hed-like-to-fight-for-lightweight-title-if-justin-gaethje-retires/",
-      "image": "https://cdn1.bloodyelbow.com/uploads/1/2026/08/GettyImages-2290511292-scaled.jpg",
-      "type": "article",
-      "body": [
-        "Arman Tsarukyanning fikricha, Diego Lopes engil vazn toifasidagi chempionlik unvoni uchun navbatdagi raqibi bo'lishi mumkin.",
-        "Qafasdan tashqarida o'zini inkor etib bo'lmas superyulduzga aylantirganiga va uning ichida birinchi raqamli da'vogar sifatida aniq o'rinni egallab olganiga qaramay, Tsarukyan keyingi kamar uchun kurashishiga kafolat yo'q. Bo'lim tepasida Peddi Pimblett yoki Ilia Topuriya kabi ko'proq ma'qul keladigan boshqa nomlar ham bor.",
-        "Getjining kelajagi havoda qolmoqda va agar u nafaqaga chiqmaslikka qaror qilsa, engil vazn toifasidagi afsonaviy Aleksandr Volkanovski bilan super jang o'tkazishni xohlaydi. Agar u qo'lqoplarini osib qo'ysa, Tsarukyan unvon uchun kurashga kirishishi mumkin va u yangi BMF chempioniga qarshi o'ynashdan xursand bo'lardi.",
-        "KO'PROQ O'QING: Jo Rogan Peddi Pimblettni keyingi UFC chempionligi uchun kurashishga chaqirmoqda, chunki u Jastin Getjini nafaqaga chiqishini taklif qilmoqda"
-      ],
-      "lang": "uz"
-    },
-    {
-      "id": "rss-mma-43yox6",
-      "sport": "MMA",
+      "id": "rss-boks-43yox6",
+      "sport": "Boks",
       "title": "Jeyk Pol Adin Ross tomonidan KSI ni mag'lub etishni qo'llab-quvvatladi, garchi unda \"juda ko'p janglar bo'lmasa\"",
       "summary": "Jeyk Polning karerasi nihoyasiga yetayotgan bo'lishi mumkin, ammo u hali ham KSIni mag'lub etish uchun yetarli bo'ladi.",
       "date": "2026-12-30T02:30:00.000Z",
@@ -986,18 +1040,99 @@
       "lang": "uz"
     },
     {
-      "id": "vnews-OvboA6X0i4E",
-      "sport": "UFC",
-      "type": "video",
-      "videoId": "OvboA6X0i4E",
-      "embedUrl": "https://www.youtube.com/embed/OvboA6X0i4E?rel=0&modestbranding=1&playsinline=1",
-      "title": "JED JONSning SO'NGI SO'NGI KOMMENTLARI, 2027 NYE RESOLUTIONS, USMAN/ARMAN NEXT BO'YICHA BO'LADI?!",
-      "summary": "Submission Radio kanalidan yangi video sharh. Videoni shu yerning o'zida tomosha qiling!",
-      "date": "2026-12-30T01:51:38+00:00",
-      "source": "Submission Radio • Video",
-      "url": "https://www.youtube.com/watch?v=OvboA6X0i4E",
-      "image": "https://i.ytimg.com/vi/OvboA6X0i4E/hqdefault.jpg",
-      "views": "14K",
+      "id": "rss-mma-ag4py5",
+      "sport": "MMA",
+      "title": "Xoakin Bakli Shon Striklendni chaqiradi, Brays Mitchellni maqtaydi",
+      "summary": "Xoakin Bakli Shon Striklend kelishmovchiliklarni hal qilishda Brays Mitchelldan o'rnak olishini istaydi.",
+      "date": "2026-12-30T01:38:41.000Z",
+      "source": "Sherdog",
+      "url": "https://www.sherdog.com/news/news/Joaquin-Buckley-calls-out-Sean-Strickland-praises-Bryce-Mitchell-204164",
+      "image": null,
+      "type": "article",
+      "body": [
+        "Xoakin Bakli Shon Striklend kelishmovchiliklarni hal qilishda Brays Mitchelldan o'rnak olishini istaydi."
+      ],
+      "lang": "uz"
+    },
+    {
+      "id": "rss-boks-ljrugo",
+      "sport": "Boks",
+      "title": "BKB Bare Knuckle Boxing reklama kampaniyasining eng muhim yilidagi eng yaxshi beshta lahzasi",
+      "summary": "BKB Bare Knuckle Boxing 2026-yildagi portlovchi voqeadan keyin hech qachon bunchalik katta yoki ahamiyatli bo'lmagan.",
+      "date": "2026-12-30T01:30:00.000Z",
+      "source": "Bloody Elbow",
+      "url": "https://bloodyelbow.com/2026/12/29/bkb-bare-knuckle-boxings-top-five-moments-from-promotions-most-significant-year-yet/",
+      "image": "https://cdn1.bloodyelbow.com/uploads/1/2026/11/20261120_FIGHTS_655-scaled.jpg",
+      "type": "article",
+      "body": [
+        "BKB Bare Knuckle Boxing 2026-yildagi portlovchi voqeadan keyin hech qachon bunchalik katta yoki ahamiyatli bo'lmagan.",
+        "Reklama dekabr oyida katta vitrin uchun qaytib oldin iyul oyida portlash bilan Los-Anjeles kirdi va Meksikaga, shuningdek, Buyuk Britaniyaga qaytib ketdi. Li Selbi, Viktor Ortis va Yuriorkis Gamboa kabi jahon chempioni bo'lgan bir qator bokschilar o'z debyutlarini o'tkazdilar, shuningdek, yuqori istiqbolga ega.",
+        "Bundan tashqari, ba'zi bir portlovchi nokautlar, ba'zi asosiy rahbarlar va bir nechta yulduzlarning kiritilishi haqida kichik masala bor edi. Jessi Sparks kabilar potentsial uy nomlari sifatida paydo bo'ldi va ular 2027 yilda qurishni xohlashadi.",
+        "KO'PROQ O'QING: BKB Bare Knuckle Boxing Tijuana va Mayami super-kartalari bilan 2027 yilgi ommaviy startni tasdiqlaydi"
+      ],
+      "lang": "uz"
+    },
+    {
+      "id": "rss-mma-agm2db",
+      "sport": "MMA",
+      "title": "Usmon Nurmagomedov Arman Tsarukyan bilan kutilganidan ham tezroq jang o'tkazishiga ishora qildi",
+      "summary": "Usmon Nurmagomedov Arman Tsarukyanga qarshi potentsial jang Ultimate Fighting Championship engil vazn toifasidagi davogar kutganidan ham tezroq bo'lishi mumkinligini aytdi.",
+      "date": "2026-12-30T01:26:44.000Z",
+      "source": "Sherdog",
+      "url": "https://www.sherdog.com/news/news/Usman-Nurmagomedov-hints-at-soonerthanexpected-Arman-Tsarukyan-fight-204163",
+      "image": null,
+      "type": "article",
+      "body": [
+        "Usmon Nurmagomedov Arman Tsarukyanga qarshi potentsial jang Ultimate Fighting Championship engil vazn toifasidagi davogar kutganidan ham tezroq bo'lishi mumkinligini aytdi."
+      ],
+      "lang": "uz"
+    },
+    {
+      "id": "rss-mma-pozsmo",
+      "sport": "MMA",
+      "title": "Jiri Prochazka o'zining issiq cho'g'lar bo'ylab sayr qilayotgani tasvirini bo'lishdi",
+      "summary": "Jiri Prochazka o'zini \"o't o'chirish marosimi\" deb ta'riflagan paytda issiq cho'g'lar bo'ylab yurgan suratlarini bo'lishdi.",
+      "date": "2026-12-30T01:07:40.000Z",
+      "source": "Sherdog",
+      "url": "https://www.sherdog.com/news/news/Jiri-Prochazka-shares-footage-of-himself-walking-across-hot-coals-204161",
+      "image": null,
+      "type": "article",
+      "body": [
+        "Jiri Prochazka o'zini \"o't o'chirish marosimi\" deb ta'riflagan paytda issiq cho'g'lar bo'ylab yurgan suratlarini bo'lishdi."
+      ],
+      "lang": "uz"
+    },
+    {
+      "id": "rss-mma-ido4ds",
+      "sport": "MMA",
+      "title": "Umar Nurmagomedov aka Usmonning Yadong Songni yo'qotishiga munosabatini himoya qilmoqda",
+      "summary": "Umar Nurmagomedov akasi Usmonning Yadong Songga qarshi nokautga uchraganiga munosabatini himoya qilib, u ham xuddi shunday javob qaytarganini aytdi.",
+      "date": "2026-12-30T00:43:59.000Z",
+      "source": "Sherdog",
+      "url": "https://www.sherdog.com/news/news/Umar-Nurmagomedov-defends-brother-Usmans-reaction-to-Yadong-Song-loss-204159",
+      "image": null,
+      "type": "article",
+      "body": [
+        "Umar Nurmagomedov akasi Usmonning Yadong Songga qarshi nokautga uchraganiga munosabatini himoya qilib, u ham xuddi shunday javob qaytarganini aytdi."
+      ],
+      "lang": "uz"
+    },
+    {
+      "id": "rss-boks-ymgzm1",
+      "sport": "Boks",
+      "title": "Floyd Meyvezerning qaytish jangi AQSh teleradiokompaniyasini yo'qotdi, ammo promouterlar shou davom etishini ta'kidlamoqda",
+      "summary": "Floyd Meyvezerning ringga qaytishi keyingi huquqiy muammolarga qaramay, shanba kuni sodir bo'ladigan ko'rinadi.",
+      "date": "2026-12-30T00:30:00.000Z",
+      "source": "Bloody Elbow",
+      "url": "https://bloodyelbow.com/2026/12/29/floyd-mayweathers-comeback-fight-loses-us-broadcaster-but-promoters-insist-the-show-will-go-on/",
+      "image": "https://cdn1.bloodyelbow.com/uploads/1/2026/02/GettyImages-2211535713-scaled.jpg",
+      "type": "article",
+      "body": [
+        "Floyd Meyvezerning ringga qaytishi keyingi huquqiy muammolarga qaramay, shanba kuni sodir bo'ladigan ko'rinadi.",
+        "CSI Sports kompaniyasi o'tgan yili Meyvezerning Mayk Tayson va Menni Pakyao bilan rejalashtirilgan janglarini efirga uzatishi kerak bo'lgan va hech biri natija bermagan. Ular iyun oyida Gretsiyada Mayk Zambidis bilan ko'rgazmasini to'xtatishga muvaffaq bo'lishdi va bu hafta oxiri ko'rgazmasi bo'lmaydi, deb qat'iy turib oldilar.",
+        "Meyvezer shu hafta boshida Bangkokga qo'ndi va bugun unchalik taniqli bo'lmagan avstraliyalik bokschi Mett Floyd bilan uchrashuv uchun promouterlik boshlandi. Front Row Fight Series promouterlari, Wynn Records shoudagi ishtirokini to'xtatgandan keyin ham tadbirni to'lash uchun ko'rish imkoniyatiga ega bo'lishiga ishonch hosil qilmoqda.",
+        "KO'PROQ O'QING: Floyd Meyvezerning Konor MakGregor bilan boshqa sport turida revansh jangi o'tkazish istagi oshkor bo'ldi"
+      ],
       "lang": "uz"
     },
     {
@@ -1017,17 +1152,32 @@
       "lang": "uz"
     },
     {
-      "id": "rss-boks-jyet4i",
-      "sport": "Boks",
-      "title": "TNT, TBS, HBO Max va boks qayerda davom etishi mumkin",
-      "summary": "Sports Business Journal tomonidan Dana Uaytdan keyingi yil TNT va TBS telekanallarida UFC simulyastlari boshlanishi mumkinmi, degan savolga u: \"Ha, albatta. Reja shu\", dedi.",
-      "date": "2026-12-29T22:22:00.000Z",
-      "source": "Boxing Insider",
-      "url": "https://www.boxinginsider.com/headlines/tnt-tbs-hbo-max-and-where-boxing-could-go-next/",
-      "image": "https://www.boxinginsider.com/wp-content/uploads/2026/12/509b51e6-2a79-4330-a12b-3e7977e6f6b2-1200x675.jpeg",
+      "id": "rss-mma-u391d2",
+      "sport": "MMA",
+      "title": "Peddi Pimblett Iliya Topuriyani engil vazn toifasiga qaytarishga va'da berdi",
+      "summary": "Peddi Pimblett Ilia Topuriyani tanqid qildi va u engil vazndagi potentsial o'yinda katta o'lchamdagi ustunlikka ega bo'lishini da'vo qildi.",
+      "date": "2026-12-29T20:30:57.000Z",
+      "source": "Sherdog",
+      "url": "https://www.sherdog.com/news/news/Paddy-Pimblett-vows-to-send-Ilia-Topuria-back-to-featherweight-204153",
+      "image": null,
       "type": "article",
       "body": [
-        "Sports Business Journal tomonidan Dana Uaytdan keyingi yil TNT va TBS telekanallarida UFC simulyastlari boshlanishi mumkinmi, degan savolga u: \"Ha, albatta. Reja shu\", dedi."
+        "Peddi Pimblett Ilia Topuriyani tanqid qildi va u engil vazndagi potentsial o'yinda katta o'lchamdagi ustunlikka ega bo'lishini da'vo qildi."
+      ],
+      "lang": "uz"
+    },
+    {
+      "id": "rss-mma-llexhk",
+      "sport": "MMA",
+      "title": "Arman Tsarukyan Shara Bullet, Giga Chikadze o'rtasida tinchlikka vositachilik qiladi",
+      "summary": "Armaniston poytaxti Yerevan shahrida Hype FC jangidan oldingi matbuot anjumanida Sharabutdin “O‘q” Magomedov va Giga Chikadze qo‘l berib ko‘rishdi, Arman Tsarukyan yarashuvga vositachilik qildi.",
+      "date": "2026-12-29T20:25:39.000Z",
+      "source": "Sherdog",
+      "url": "https://www.sherdog.com/news/news/Arman-Tsarukyan-brokers-peace-between-Shara-Bullet-Giga-Chikadze-204152",
+      "image": null,
+      "type": "article",
+      "body": [
+        "Armaniston poytaxti Yerevan shahrida Hype FC jangidan oldingi matbuot anjumanida Sharabutdin “O‘q” Magomedov va Giga Chikadze qo‘l berib ko‘rishdi, Arman Tsarukyan yarashuvga vositachilik qildi."
       ],
       "lang": "uz"
     },
@@ -1035,7 +1185,7 @@
       "id": "rss-boks-b9y3cd",
       "sport": "Boks",
       "title": "Deontey Uaylder: Qo'rquv yo'qoldi, nomi saqlanib qoldi",
-      "summary": "Deontey Uaylderning Martin Bakolega mag'lub bo'lganidan so'ng bitta final jangini o'tkazish istagi sobiq WBC og'ir vazn toifasi chempioniga uning nomining tortish kuchiga qaramay, bir nechta real variantlarni qoldiradi. Aytishlaricha, bokschi yutqazadigan oxirgi narsa uning zarbasidir. Biroq, zarba kuchi Uaylderning eng katta boyligi ekanligini hisobga olsak, dalil",
+      "summary": "Deontey Uaylderning Martin Bakolega mag'lub bo'lganidan so'ng bitta final jangini o'tkazish istagi sobiq WBC og'ir vazn toifasi chempioniga uning nomining tortish kuchiga qaramay, bir nechta real variantlarni qoldiradi. Aytishlaricha, bokschi yutqazadigan oxirgi narsa uning zarbasidir. Biroq, zarba berish qobiliyati Uaylderning eng katta boyligi ekanligini hisobga olsak, uning so'nggi isboti ... Moni o'qing",
       "date": "2026-12-29T19:24:37.000Z",
       "source": "World Boxing News",
       "url": "https://www.worldboxingnews.com/deontay-wilder-nothing-left-name/",
@@ -1059,37 +1209,6 @@
       "body": [
         "Oskar De La Xoya o'zining \"Golden Boy\" bilan 10 yillik reklama shartnomasini yakunlayotgan pul kurashchisi Rayan Garsiyaga ota figurasiga o'xshaydi.",
         "Oskar De La Xoya Rayan Garsiyaning kelajagini muhokama qildi, chunki Golden Boy kelishuvi tugashiga yaqin @ Boxing News 24"
-      ],
-      "lang": "uz"
-    },
-    {
-      "id": "rss-boks-asxsw2",
-      "sport": "Boks",
-      "title": "Nyu-York shahri boksi: 2026 yilni ko'rib chiqish",
-      "summary": "Biz Nyu-York shahridagi boksdagi yilni, Barclays va Gardendagi jahon chempionligi uchun janglardan tortib, klub shoulari, havaskorlar va band bo'lish uchun yo'lga chiqishga majbur bo'lgan mahalliy jangchilarni xronika qilmoqdamiz. Yil Barclays Centerda 10-yanvarda, Dalton Smit Angliyadan kelganida boshlandi...",
-      "date": "2026-12-29T18:53:00.000Z",
-      "source": "Boxing Insider",
-      "url": "https://www.boxinginsider.com/headlines/new-york-city-boxing-the-2026-year-in-review/",
-      "image": "https://www.boxinginsider.com/wp-content/uploads/2026/12/61b993f7-b3e6-4d39-bfa6-ad9e429b41bd-1200x675.jpeg",
-      "type": "article",
-      "body": [
-        "Biz Nyu-York shahridagi boksdagi yilni, Barclays va Gardendagi jahon chempionligi uchun janglardan tortib, klub shoulari, havaskorlar va band bo'lish uchun yo'lga chiqishga majbur bo'lgan mahalliy jangchilarni xronika qilmoqdamiz. Yil Barclays Centerda 10-yanvarda, Dalton Smit Angliyadan kelganida boshlandi..."
-      ],
-      "lang": "uz"
-    },
-    {
-      "id": "rss-boks-6ypacd",
-      "sport": "Boks",
-      "title": "Daniel Dubois va Jozef Parker 2027 yil yanvar oyidagi gavjum boks jadvalini boshqaradi",
-      "summary": "Daniel Dyubois 30 yanvar kuni Manchesterdagi Co-op Live musobaqasida Jozef Parkerga qarshi og'ir vazn toifasida WBO chempionlik kamarini himoya qiladi. Bir hafta oldin Jonibek Olimxonuli Yoqub bilan uchrashadi",
-      "date": "2026-12-29T17:43:19.000Z",
-      "source": "Boxing News 24",
-      "url": "https://www.boxingnews24.com/2026/12/daniel-dubois-vs-joseph-parker-leads-a-busy-january-2027-boxing-schedule/",
-      "image": "https://www.boxingnews24.com/wp-content/uploads/2026/10/Dubois-and-Warren.jpg",
-      "type": "article",
-      "body": [
-        "Daniel Dyubois 30 yanvar kuni Manchesterdagi Co-op Live musobaqasida Jozef Parkerga qarshi og'ir vazn toifasida WBO chempionlik kamarini himoya qiladi. Bir hafta oldin Jonibek Olimxonuli Yoqub bilan uchrashadi",
-        "Daniel Dubois va Jozef Parker 2027 yil yanvar oyidagi gavjum boks taqvimi @ Boxing News 24."
       ],
       "lang": "uz"
     }

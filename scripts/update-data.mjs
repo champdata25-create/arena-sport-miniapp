@@ -32,40 +32,48 @@ const SOCCER_LEAGUES = [
 ];
 
 const YOUTUBE_FEEDS = [
-  // UFC (4 official channels)
+  // Futbol — Setanta Sports Premier League, Setanta Sports UZ, Okko + top global highlight channels
+  { sport: "Futbol", channel: "Setanta Premier League", id: "UCBFe_1BsDBtUhf1vkp0z5Bg", tag: "Sharh" },
+  { sport: "Futbol", channel: "Setanta Uzbekistan", id: "UCyADT4010l-6GjGLAM1azbw", tag: "Setanta UZ" },
+  { sport: "Futbol", channel: "Okko Sport", id: "UC9q_Stc4DXWrUPQ8DFEdWDQ", tag: "Okko" },
+  { sport: "Futbol", channel: "CBS Sports Golazo", id: "UCET00YnetHT7tOpu12v8jxg", tag: "Golazo" },
+  { sport: "Futbol", channel: "TNT Sports Football", id: "UC4i_9WvfPRTuRWEaWyfKuFw", tag: "TNT" },
+  { sport: "Futbol", channel: "Sky Sports Football", id: "UCZ7wY7MRDSygp63HIEfdQZA", tag: "Sky" },
+  { sport: "Futbol", channel: "Serie A", id: "UCBJeMCIeLQos7wacox4hmLQ", tag: "Serie A" },
+  { sport: "Futbol", channel: "ESPN FC", id: "UC6c1z7bA__85CIWZ_jpCK-Q", tag: "ESPN FC" },
+  // UFC — UFC Official, UFC Eurasia, Setanta UFC, ESPN MMA, MMA Fighting
   { sport: "UFC", channel: "UFC Official", id: "UCvgfXK4nTYKudb0rFR6noLA", tag: "UFC" },
+  { sport: "UFC", channel: "UFC Eurasia", id: "UCU8bQExxd38i-mnn-GLOtfA", tag: "UFC Eurasia" },
+  { sport: "UFC", channel: "Setanta Sports UFC", id: "UCJva_wzGQPiX-Gd7OTSvqyA", tag: "Setanta UFC" },
   { sport: "UFC", channel: "ESPN MMA", id: "UCO4AcsPKEkIqDmbeiZLfd1A", tag: "ESPN" },
   { sport: "UFC", channel: "MMA Fighting", id: "UC4f1JueVgo5t9HSmobCRPug", tag: "Intervyu" },
-  { sport: "UFC", channel: "Submission Radio", id: "UCNrEHIf8QmKK-cAag4YxIXQ", tag: "Sharh" },
-  // Boks (4 official promoters & broadcasters)
+  // Boks — DAZN, Matchroom, Top Rank, Queensberry
   { sport: "Boks", channel: "DAZN Boxing", id: "UCurvRE5fGcdUgCYWgh-BDsg", tag: "DAZN" },
   { sport: "Boks", channel: "Matchroom Boxing", id: "UC7LReVje9aPB4B6XAsXX8WQ", tag: "Matchroom" },
   { sport: "Boks", channel: "Top Rank Boxing", id: "UCbzRzJNHx7ZLlJML9BjZQVQ", tag: "Top Rank" },
   { sport: "Boks", channel: "Queensberry", id: "UCP3MOjimNiqqkhBcuXzO0RA", tag: "Queensberry" },
-  // MMA (2 global promotions)
+  // MMA — ONE Championship, PFL MMA
   { sport: "MMA", channel: "ONE Championship", id: "UCiormkBf3jm6mfb7k0yPbKA", tag: "ONE" },
   { sport: "MMA", channel: "PFL MMA", id: "UCPrONRG9hO1f-OrxW-WH-xg", tag: "PFL" },
-  // Futbol (6 top global football channels — exciting highlights, analysis & transfer buzz)
-  { sport: "Futbol", channel: "CBS Sports Golazo", id: "UCET00YnetHT7tOpu12v8jxg", tag: "Golazo" },
-  { sport: "Futbol", channel: "ESPN FC", id: "UC6c1z7bA__85CIWZ_jpCK-Q", tag: "ESPN FC" },
-  { sport: "Futbol", channel: "TNT Sports Football", id: "UC4i_9WvfPRTuRWEaWyfKuFw", tag: "TNT" },
-  { sport: "Futbol", channel: "Sky Sports Football", id: "UCZ7wY7MRDSygp63HIEfdQZA", tag: "Sky" },
-  { sport: "Futbol", channel: "Serie A", id: "UCBJeMCIeLQos7wacox4hmLQ", tag: "Serie A" },
-  { sport: "Futbol", channel: "The Athletic FC", id: "UC6ZMmQaL9wZYo4iLw8n8xiA", tag: "Taktika" },
 ];
 
 const NEWS_RSS_FEEDS = [
-  // Boks (4 global sources)
+  // O'zbek va MDH eng mashhur sport portallari!
+  { sport: "Futbol", source: "Sports.uz", url: "https://sports.uz/rss", nativeUzCyrillic: true },
+  { sport: "Futbol", source: "Championat.com", url: "https://www.championat.com/rss/news/football/" },
+  { sport: "Boks", source: "Championat.com", url: "https://www.championat.com/rss/news/boxing/" },
+  { sport: "Futbol", source: "Sport-Express", url: "https://www.sport-express.ru/services/materials/news/football/se/" },
+  // Boks (global)
   { sport: "Boks", source: "Sky Sports Boxing", url: "https://www.skysports.com/rss/12183" },
   { sport: "Boks", source: "World Boxing News", url: "https://www.worldboxingnews.net/feed/" },
   { sport: "Boks", source: "Boxing News 24", url: "https://www.boxingnews24.com/feed/" },
   { sport: "Boks", source: "Boxing Insider", url: "https://boxinginsider.com/feed/" },
-  // MMA / UFC (4 global sources)
+  // MMA / UFC (global)
   { sport: "MMA", source: "Bloody Elbow", url: "https://bloodyelbow.com/feed/" },
   { sport: "MMA", source: "LowKick MMA", url: "https://www.lowkickmma.com/feed/" },
   { sport: "MMA", source: "Sherdog", url: "https://www.sherdog.com/rss/news.xml" },
   { sport: "MMA", source: "Cageside Press", url: "https://cagesidepress.com/feed/" },
-  // Futbol (7 top global football news sources!)
+  // Futbol (global)
   { sport: "Futbol", source: "BBC Sport Football", url: "https://feeds.bbci.co.uk/sport/football/rss.xml" },
   { sport: "Futbol", source: "Sky Sports Football", url: "https://www.skysports.com/rss/12040" },
   { sport: "Futbol", source: "FourFourTwo", url: "https://www.fourfourtwo.com/feeds/all" },
@@ -732,40 +740,72 @@ function extractRssImage(block = "") {
   return null;
 }
 
+const CYR_TO_LAT = {
+  А: "A", Б: "B", В: "V", Г: "G", Д: "D", Е: "E", Ё: "Yo", Ж: "J", З: "Z", И: "I", Й: "Y",
+  К: "K", Л: "L", М: "M", Н: "N", О: "O", П: "P", Р: "R", С: "S", Т: "T", У: "U", Ф: "F",
+  Х: "X", Ц: "Ts", Ч: "Ch", Ш: "Sh", Щ: "Sh", Ъ: "'", Ы: "I", Ь: "", Э: "E", Ю: "Yu", Я: "Ya",
+  Ў: "O'", Қ: "Q", Ғ: "G'", Ҳ: "H",
+  а: "a", б: "b", в: "v", г: "g", д: "d", е: "e", ё: "yo", ж: "j", з: "z", и: "i", й: "y",
+  к: "k", л: "l", м: "m", н: "n", о: "o", п: "p", р: "r", с: "s", т: "t", у: "u", ф: "f",
+  х: "x", ц: "ts", ч: "ch", ш: "sh", щ: "sh", ъ: "'", ы: "i", ь: "", э: "e", ю: "yu", я: "ya",
+  ў: "o'", қ: "q", ғ: "g'", ҳ: "h",
+};
+
+function translitUzCyrToLat(str = "") {
+  return String(str || "")
+    .replace(/([А-Яа-яЎўҚқҒғҲҳЁё])Е|(?<=\s|^)Е/g, (m, prev) => (prev ? `${CYR_TO_LAT[prev] || prev}e` : "Ye"))
+    .replace(/(?<=\s|^)е/g, "ye")
+    .replace(/[А-Яа-яЎўҚқҒғҲҳЁё]/g, (ch) => CYR_TO_LAT[ch] ?? ch)
+    .replace(/«|»/g, '"');
+}
+
+function classifySport(title = "", summary = "", category = "", defaultSport = "Futbol") {
+  const hay = `${category} ${title} ${summary}`.toLowerCase();
+  if (/\bufc\b|дана уайт|dana white|махачев|топурия|чимаев|перейра|хабиб|octagon|raf 17/.test(hay)) return "UFC";
+  if (/\bmma\b|\bммa\b|\bpfl\b|\bone championship\b|bellator|aca\b|царукян|рузибоев|нокаут.*октагон/.test(hay)) return "MMA";
+  if (/бокс|boks|boxing|усик|usyk|фьюри|джошуа|альварес|канело|бенавидес|жалолов|мадримов|ахмадалиев|нокаут|раунд|wba|wbo|wbc|ibf/.test(hay)) return "Boks";
+  if (/футбол|futbol|football|soccer|лига|апл|реал|барсел|арсенал|ливерпуль|челси|манчестер|ювентус|интер|милан|бавар|псж|месси|роналду|хусанов|шoмуродов/.test(hay)) return "Futbol";
+  return defaultSport;
+}
+
 async function fetchRssNewsFeed(feed) {
   try {
-    const xml = await fetchText(feed.url, 9000);
+    const xml = await fetchText(feed.url, 9500);
     const blocks = xml.match(/<item[\s>][\s\S]*?<\/item>/gi) || [];
     const parsed = [];
-    for (const b of blocks.slice(0, 12)) {
-      const title = getXmlTag(b, "title");
+    for (const b of blocks.slice(0, 14)) {
+      let title = getXmlTag(b, "title");
       const link = getXmlTag(b, "link") || b.match(/<link[^>]+href=["']([^"']+)["']/i)?.[1] || "";
+      const category = getXmlTag(b, "category");
       const pubRaw = getXmlTag(b, "pubDate") || getXmlTag(b, "dc:date") || "";
       const pubMs = Date.parse(pubRaw);
       const dateIso = Number.isFinite(pubMs) ? new Date(pubMs).toISOString() : new Date().toISOString();
       const rawDesc = getXmlTag(b, "content:encoded") || getXmlTag(b, "description") || "";
       const img = extractRssImage(b);
       const paras = stripHtmlToParagraphs(rawDesc);
-      const summary = paras[0] || decodeEntities(rawDesc.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
+      let summary = paras[0] || decodeEntities(rawDesc.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
       if (!title || title.length < 10) continue;
 
-      // Smart UFC tagging inside general MMA feeds so UFC tab stays super rich!
-      let sport = feed.sport;
-      if (feed.sport === "MMA" && /\bufc\b|dana white|octagon/i.test(`${title} ${summary}`)) {
-        sport = "UFC";
+      const sport = classifySport(title, summary, category, feed.sport);
+      let isNativeUz = false;
+      if (feed.nativeUzCyrillic) {
+        title = translitUzCyrToLat(title);
+        summary = translitUzCyrToLat(summary);
+        isNativeUz = true;
       }
 
       parsed.push({
         id: `rss-${sport.toLowerCase()}-${Math.abs(link.split("").reduce((h, c) => ((h * 31 + c.charCodeAt(0)) | 0), 0)).toString(36)}`,
         sport,
         title,
-        summary: summary.slice(0, 320),
-        rawBody: paras.slice(0, 4).join("\n\n").slice(0, 1800),
+        summary: summary.slice(0, 340),
+        rawBody: isNativeUz ? summary : paras.slice(0, 4).join("\n\n").slice(0, 1800),
         date: dateIso,
         source: feed.source,
         url: link || "https://t.me/managersport_uzbot",
         image: img,
         type: "article",
+        skipTranslate: isNativeUz,
       });
     }
     console.log(`[RSS] ${feed.source}: parsed ${parsed.length} items`);
@@ -831,34 +871,43 @@ async function fetchNews(videos = []) {
     uniqueRaw.push(item);
   }
 
-  // Enforce rolling 3-day freshness window per sport (fallback to newest if quiet day)
+  // Enforce rolling 3-day freshness window per sport, prioritizing UZ/regional portals (Sports.uz, Championat.com) + crisp images!
   const cutoffMs = Date.now() - NEWS_MAX_AGE_MS;
-  const sportsLimits = { Futbol: 20, UFC: 12, Boks: 12, MMA: 10 };
+  const sportsLimits = { Futbol: 24, UFC: 14, Boks: 14, MMA: 10 };
   const sportsOrder = ["Futbol", "UFC", "Boks", "MMA"];
   const selected = [];
+  const isPriority = (src = "") => /sports\.uz|championat|sport-express/i.test(src);
 
   for (const sp of sportsOrder) {
     const spAll = uniqueRaw.filter((i) => i.sport === sp);
     const spFresh = spAll.filter((i) => Date.parse(i.date) >= cutoffMs);
     const pool = spFresh.length >= 6 ? spFresh : spAll;
-    // Prefer items with crisp images first, keeping newest order
-    const withImg = pool.filter((i) => Boolean(i.image));
+    // Guarantee strong mix of Sports.uz / Championat / Sport-Express + global top outlets with images
+    const prio = pool.filter((i) => isPriority(i.source) && i.image).slice(0, 10);
+    const rest = pool.filter((i) => !prio.includes(i) && i.image);
     const noImg = pool.filter((i) => !i.image);
-    const orderedPool = [...withImg, ...noImg];
+    const orderedPool = [...prio, ...rest, ...noImg];
     const picked = orderedPool.slice(0, sportsLimits[sp] || 10);
-    console.log(`[News] Selected ${sp}: ${picked.length} (${spFresh.length} within 72h, ${withImg.length} with images)`);
+    console.log(`[News] Selected ${sp}: ${picked.length} (${prio.length} UZ/CIS priority, ${spFresh.length} within 72h)`);
     selected.push(...picked);
   }
 
   // Sort strictly newest first (oldest automatically rolls off!)
   selected.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
-  const capped = selected.slice(0, 54);
+  const capped = selected.slice(0, 62);
 
   console.log(`[News] Fetching full stories & translating ${capped.length} articles to Uzbek...`);
   for (let i = 0; i < capped.length; i += 6) {
     const batch = capped.slice(i, i + 6);
     await Promise.all(
       batch.map(async (item) => {
+        if (item.skipTranslate) {
+          item.body = [item.summary].filter(Boolean);
+          item.lang = "uz";
+          delete item.skipTranslate;
+          delete item.rawBody;
+          return;
+        }
         const origTitle = item.title;
         const origSummary = item.summary;
         let bodySource = item.rawBody || origSummary;
@@ -881,14 +930,15 @@ async function fetchNews(videos = []) {
         item.lang = uzTitle !== origTitle ? "uz" : "en";
         delete item.selfApiUrl;
         delete item.rawBody;
+        delete item.skipTranslate;
       })
     );
   }
 
-  // Mix 3 newest video-news items per sport right into the news feed (like a lively TG channel!)
+  // Mix newest video-news highlights per sport (including Setanta Sports match reviews!)
   const videoNewsItems = [];
   for (const sp of sportsOrder) {
-    const spVids = videos.filter((v) => v.sport === sp).slice(0, 3);
+    const spVids = videos.filter((v) => v.sport === sp).slice(0, sp === "Futbol" ? 5 : 3);
     for (const v of spVids) {
       videoNewsItems.push({
         id: `vnews-${v.videoId}`,
@@ -909,7 +959,14 @@ async function fetchNews(videos = []) {
   }
 
   const combined = [...capped, ...videoNewsItems].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
-  return combined.slice(0, 66);
+  return combined.slice(0, 76);
+}
+
+function cleanPromoText(str = "") {
+  return String(str || "")
+    .replace(/\s*(?:забирай|получи|получите|используй|по промокоду|с промокодом|promo-kodi|promokod|@betboom|betboom|fonbet|winline|1xbet|mostbet|parimatch|фрибет|bepul garov)[\s\S]*$/i, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
 }
 
 function formatViewsUz(count) {
@@ -931,7 +988,8 @@ async function fetchVideos() {
         let added = 0;
         for (const entry of entries.slice(0, 9)) {
           const videoId = entry.match(/<yt:videoId>([^<]+)<\/yt:videoId>/)?.[1]?.trim();
-          const titleRaw = decodeEntities(entry.match(/<title>([^<]+)<\/title>/)?.[1] || "").trim();
+          const rawTitle = decodeEntities(entry.match(/<title>([^<]+)<\/title>/)?.[1] || "").trim();
+          const titleRaw = cleanPromoText(rawTitle);
           const published = entry.match(/<published>([^<]+)<\/published>/)?.[1]?.trim() || new Date().toISOString();
           const viewsRaw = entry.match(/views="(\d+)"/)?.[1] || "";
           if (!videoId || !titleRaw || seenVid.has(videoId)) continue;
@@ -960,23 +1018,26 @@ async function fetchVideos() {
     })
   );
 
-  // Sort newest first, keep rich balanced 64 videos (Futbol: 20, Boks: 16, UFC: 16, MMA: 12)
+  // Sort newest first, prioritize Setanta / UFC Eurasia / match-review channels, keep 80 awesome videos!
   collected.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
-  const caps = { Futbol: 20, Boks: 16, UFC: 16, MMA: 12 };
-  const counts = {};
+  const caps = { Futbol: 30, Boks: 18, UFC: 20, MMA: 12 };
+  const prioCh = (ch = "") => /setanta|ufc eurasia|okko/i.test(ch);
   const balanced = [];
-  for (const v of collected) {
-    counts[v.sport] = counts[v.sport] || 0;
-    if (counts[v.sport] >= (caps[v.sport] || 12)) continue;
-    counts[v.sport] += 1;
-    balanced.push(v);
+  for (const sp of ["Futbol", "UFC", "Boks", "MMA"]) {
+    const spAll = collected.filter((v) => v.sport === sp);
+    const prio = spAll.filter((v) => prioCh(v.channel)).slice(0, sp === "Futbol" ? 16 : 8);
+    const rest = spAll.filter((v) => !prio.includes(v));
+    const chosen = [...prio, ...rest].slice(0, caps[sp] || 12);
+    balanced.push(...chosen);
   }
+  balanced.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 
   console.log(`[Videos] Translating ${balanced.length} video titles to Uzbek...`);
   for (let i = 0; i < balanced.length; i += 8) {
     const batch = balanced.slice(i, i + 8);
     await Promise.all(
       batch.map(async (v) => {
+        if (/setanta uzbekistan/i.test(v.channel)) return; // Already Uzbek!
         v.title = await translateToUz(v.title);
       })
     );
