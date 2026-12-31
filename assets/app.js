@@ -2,7 +2,7 @@
  * ARENA Sport Telegram Mini App — Main Controller
  */
 
-import { loadInitialData, tryLiveEspnRefresh } from "./api.js";
+import { fetchFullArticle, loadInitialData, looksNonUzbek, translateItemsOnClient, tryLiveEspnRefresh } from "./api.js";
 import {
   renderFightDetailSheet,
   renderFightsView,
@@ -404,7 +404,22 @@ document.addEventListener("click", (e) => {
       if (n.type === "video") {
         openSheet(renderVideoPlayerSheet(n), { type: "video", id: n.id });
       } else {
-        openSheet(renderNewsDetailSheet(n), { type: "news", id: n.id });
+        const curLen = (Array.isArray(n.body) ? n.body.join(" ") : (n.summary || "")).length;
+        const shouldFetchFull = curLen < 280 && Boolean(n.url) && !n.fullLoaded;
+        openSheet(renderNewsDetailSheet(n, { loadingFull: shouldFetchFull }), { type: "news", id: n.id });
+
+        if (shouldFetchFull) {
+          fetchFullArticle(n).then((full) => {
+            n.fullLoaded = true;
+            if (full?.paragraphs?.length) {
+              n.body = full.paragraphs;
+              if (!n.image && full.image) n.image = full.image;
+            }
+            if (state.openSheet?.type === "news" && state.openSheet.id === n.id) {
+              sheetContent.innerHTML = renderNewsDetailSheet(n, { loadingFull: false });
+            }
+          });
+        }
       }
     }
     return;
@@ -449,6 +464,20 @@ async function boot() {
   state.news = data.news;
   state.videos = data.videos;
   render();
+
+  // Safety net: translate any raw EN/RU news or video titles right in the browser if Worker API was rate-limited
+  const needsNewsTr = state.news.some((n) => looksNonUzbek(n.title));
+  const needsVidTr = state.videos.some((v) => looksNonUzbek(v.title));
+  if (needsNewsTr || needsVidTr) {
+    Promise.all([
+      needsNewsTr ? translateItemsOnClient(state.news, 28) : false,
+      needsVidTr ? translateItemsOnClient(state.videos, 24) : false,
+    ]).then(([c1, c2]) => {
+      if ((c1 || c2) && sheetBackdrop.hidden && document.activeElement?.id !== "searchInput") {
+        render();
+      }
+    });
+  }
 
   // Keep countdown timers ticking accurately every 60 seconds
   setInterval(() => {

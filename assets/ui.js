@@ -112,10 +112,22 @@ export function renderFootballCard(match, isSaved) {
     : getCountdownInfo(match.date, match.status);
 
   const showScore = isFinished || isLive;
+  const shortDay = (() => {
+    const todayK = getDateKey(new Date());
+    const tomK = getDateKey(new Date(Date.now() + 86400000));
+    const yestK = getDateKey(new Date(Date.now() - 86400000));
+    const k = getDateKey(match.date);
+    if (k === todayK) return "Bugun";
+    if (k === tomK) return "Ertaga";
+    if (k === yestK) return "Kecha";
+    return formatDateUz(match.date, false).split(",")[0];
+  })();
+
   const centerHtml = showScore
     ? `<div class="match-score ${isLive ? "live" : ""}">${match.home?.score ?? 0} : ${match.away?.score ?? 0}</div>
-       <div class="match-sub-note">${isLive ? "Jonli hisob" : "Yakuniy hisob"}</div>`
-    : `<div class="match-time">${escapeHtml(formatTimeUz(match.date))}</div>
+       <div class="match-sub-note">${isLive ? "Jonli hisob" : `${escapeHtml(shortDay)} • Yakuniy`}</div>`
+    : `<div class="match-day-chip">${escapeHtml(shortDay)}</div>
+       <div class="match-time">${escapeHtml(formatTimeUz(match.date))}</div>
        <div class="match-sub-note">O'zbekiston vaqti</div>`;
 
   const hasScorers = (match.scorersHome?.length || 0) + (match.scorersAway?.length || 0) > 0;
@@ -133,7 +145,7 @@ export function renderFootballCard(match, isSaved) {
       <div class="card-top-row">
         <div class="card-top-left">
           <span class="sport-badge futbol">${escapeHtml(match.league || "Futbol")}</span>
-          ${isFinished ? `<span class="match-kickoff-tag">${escapeHtml(formatTimeUz(match.date))}</span>` : ""}
+          <span class="card-date-text">${escapeHtml(formatDateUz(match.date, false))}${isFinished ? ` • ${escapeHtml(formatTimeUz(match.date))}` : ""}</span>
         </div>
         <div class="card-top-right">
           <span class="status-pill ${cd.cls}">${escapeHtml(cd.text)}</span>
@@ -794,17 +806,20 @@ export function renderFootballDetailSheet(match, isSaved) {
   `;
 }
 
-export function renderNewsDetailSheet(item) {
+export function renderNewsDetailSheet(item, { loadingFull = false } = {}) {
   const paragraphs = Array.isArray(item.body) && item.body.length > 0
     ? item.body
     : item.summary
     ? [item.summary]
     : ["Yangilik matni tez orada yangilanadi."];
 
+  const totalChars = paragraphs.join(" ").length;
+  const needsSourceLink = !loadingFull && totalChars < 240 && item.url && !item.url.includes("t.me/");
+
   return `
     <div class="sheet-hero-box">
       <div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap">
-        <span class="sport-badge" style="background:rgba(255,255,255,0.22);color:#fff">${escapeHtml(item.sport)} • ${escapeHtml(item.source || "ARENA")}</span>
+        <span class="sport-badge" style="background:rgba(255,255,255,0.22);color:#fff">${escapeHtml(item.sport)} • ${escapeHtml(item.source || "SPORT ARENA")}</span>
         <span class="sport-badge" style="background:#ffffff;color:#0f3f72">O'zbekcha</span>
       </div>
       <h2 class="sheet-hero-title" id="sheetTitle" style="font-size:16.5px;line-height:1.35">${escapeHtml(item.title)}</h2>
@@ -816,14 +831,19 @@ export function renderNewsDetailSheet(item) {
         <img class="sheet-news-img" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" onerror="this.parentElement.style.display='none'" />
       </div>` : ""}
 
-    <div class="sheet-news-article">
+    <div class="sheet-news-article" id="newsArticleBody">
       ${paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}
+      ${loadingFull ? `<div class="article-loading-bar"><span class="article-spinner"></span>To'liq maqola yuklanmoqda...</div>` : ""}
     </div>
 
-    <div class="sheet-actions-single">
+    <div class="${needsSourceLink ? "sheet-actions-row" : "sheet-actions-single"}">
       <button class="btn-secondary-pill" style="width:100%" type="button" data-share-news="${escapeHtml(item.id)}">
-        <span class="btn-inline-ico">${ICON_SHARE}</span> Ulashish (@managersport_uzbot)
+        <span class="btn-inline-ico">${ICON_SHARE}</span> Ulashish
       </button>
+      ${needsSourceLink ? `
+        <button class="btn-secondary-pill" type="button" data-external-link="${escapeHtml(item.url)}">
+          <span class="btn-inline-ico">${ICON_GLOBE}</span> To'liq manba
+        </button>` : ""}
     </div>
 
     <button class="btn-cta-pill" type="button" data-close-sheet="1">

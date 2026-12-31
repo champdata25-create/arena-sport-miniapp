@@ -265,44 +265,130 @@ async function fetchTextSafe(url, timeoutMs = 8000) {
   }
 }
 
-/** Batch-translate up to ~12 short strings in ONE single subrequest! */
-async function batchTranslateToUz(texts = []) {
-  if (!texts.length) return [];
-  const SEP = "\n|||\n";
-  const out = [...texts];
-  const chunkSize = 10;
+function detectSourceLang(text = "") {
+  return /[а-яё]{3,}/i.test(String(text || "")) ? "ru" : "en";
+}
 
-  for (let i = 0; i < texts.length; i += chunkSize) {
-    const chunk = texts.slice(i, i + chunkSize).map((s) => String(s || "").replace(/\s+/g, " ").trim());
-    const joined = chunk.join(SEP);
-    if (joined.length > 3500) {
-      // Split smaller if chunk is large
-      for (let j = 0; j < chunk.length; j += 3) {
-        const sub = chunk.slice(j, j + 3);
-        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=uz&dt=t&q=${encodeURIComponent(sub.join(SEP))}`;
-        const res = await fetchJsonSafe(url, 7000);
-        const translated = Array.isArray(res?.[0]) ? res[0].map((p) => p?.[0] || "").join("") : "";
-        const parts = translated.split(/\s*\|\|\|\s*/);
-        if (parts.length === sub.length) {
-          for (let k = 0; k < sub.length; k += 1) {
-            if (parts[k]?.trim()) out[i + j + k] = parts[k].trim();
+function stripHtmlToParagraphs(html = "") {
+  if (!html) return [];
+  const rawParas = String(html)
+    .replace(/<script[\s\S]*?<\/script>/gi, "")
+    .replace(/<style[\s\S]*?<\/style>/gi, "")
+    .replace(/<nav[\s\S]*?<\/nav>/gi, "")
+    .replace(/<footer[\s\S]*?<\/footer>/gi, "")
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/p>|<\/h\d>|<\/li>/gi, "\n\n")
+    .replace(/<[^>]+>/g, " ");
+
+  return decodeEntities(rawParas)
+    .split(/\n{2,}/)
+    .map((p) => p.replace(/\s+/g, " ").trim())
+    .filter((p) =>
+      p.length >= 50 &&
+      !/cookie|privacy policy|terms of (use|service)|all rights reserved|subscribe|sign up for|newsletter|all teams premier league|advertisement/i.test(p)
+    );
+}
+
+/** Single-text translation with Google GTX primary + MyMemory automatic fallback */
+async function translateOneToUz(text = "") {
+  const clean = String(text || "").replace(/\s+/g, " ").trim();
+  if (!clean) return { text: "", provider: "none" };
+  const sl = detectSourceLang(clean);
+
+  // Tier 1: Google Translate GTX
+  try {
+    const gUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=uz&dt=t&q=${encodeURIComponent(clean.slice(0, 1400))}`;
+    const gRes = await fetchJsonSafe(gUrl, 6500);
+    const gOut = Array.isArray(gRes?.[0]) ? gRes[0].map((p) => p?.[0] || "").join("").trim() : "";
+    if (gOut && gOut.toLowerCase() !== clean.toLowerCase()) {
+      return { text: decodeEntities(gOut), provider: "google" };
+    }
+  } catch {
+    // fall through to MyMemory
+  }
+
+  // Tier 2: MyMemory (reliable from Cloudflare Workers IPs for en|uz and ru|uz!)
+  try {
+    const mUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean.slice(0, 480))}&langpair=${sl}|uz`;
+    const mRes = await fetchJsonSafe(mUrl, 6500);
+    const mOut = String(mRes?.responseData?.translatedText || "").trim();
+    const isErrorMsg = /MYMEMORY WARNING|INVALID TARGET|PLEASE SELECT TWO DISTINCT/i.test(mOut);
+    if (mOut && !isErrorMsg && mOut.toLowerCase() !== clean.toLowerCase()) {
+      return { text: decodeEntities(mOut), provider: "mymemory" };
+    }
+  } catch {
+    // return original
+  }
+
+  return { text: clean, provider: "orig" };
+}
+
+/**
+ * Batch-translate short strings into Uzbek:
+ * - Splits by source language (en/ru) so Google GTX handles each batch cleanly.
+ * - Uses numbered marker [[#k#]] which survives translation reliably.
+ * - Falls back to MyMemory for any item left untranslated (respecting subrequest cap).
+ */
+async function batchTranslateToUz(texts = [], maxFallbackCalls = 8) {
+  if (!texts.length) return { items: [], stats: { google: 0, mymemory: 0, orig: 0 } };
+  const out = [...texts];
+  const translatedFlags = new Array(texts.length).fill(false);
+  const stats = { google: 0, mymemory: 0, orig: 0 };
+
+  const groups = { en: [], ru: [] };
+  texts.forEach((raw, idx) => {
+    const clean = String(raw || "").replace(/\s+/g, " ").trim();
+    if (!clean) {
+      translatedFlags[idx] = true;
+      return;
+    }
+    const lang = detectSourceLang(clean);
+    groups[lang].push({ idx, text: clean });
+  });
+
+  for (const [lang, entries] of Object.entries(groups)) {
+    const chunkSize = 8;
+    for (let i = 0; i < entries.length; i += chunkSize) {
+      const chunk = entries.slice(i, i + chunkSize);
+      const joined = chunk.map((e, k) => `[[#${k}#]] ${e.text}`).join("\n");
+      const gUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${lang}&tl=uz&dt=t&q=${encodeURIComponent(joined.slice(0, 3600))}`;
+      const gRes = await fetchJsonSafe(gUrl, 8000);
+      const merged = Array.isArray(gRes?.[0]) ? gRes[0].map((p) => p?.[0] || "").join("") : "";
+      if (merged) {
+        for (let k = 0; k < chunk.length; k += 1) {
+          const rx = new RegExp(`\\[\\[#\\s*${k}\\s*#\\]\\]\\s*([\\s\\S]*?)(?=\\[\\[#\\s*\\d+\\s*#\\]\\]|$)`);
+          const m = merged.match(rx);
+          const candidate = m ? decodeEntities(m[1].trim()) : "";
+          if (candidate && candidate.toLowerCase() !== chunk[k].text.toLowerCase()) {
+            out[chunk[k].idx] = candidate;
+            translatedFlags[chunk[k].idx] = true;
+            stats.google += 1;
           }
         }
       }
-      continue;
-    }
-
-    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=uz&dt=t&q=${encodeURIComponent(joined)}`;
-    const res = await fetchJsonSafe(url, 8000);
-    const translated = Array.isArray(res?.[0]) ? res[0].map((p) => p?.[0] || "").join("") : "";
-    const parts = translated.split(/\s*\|\|\|\s*/);
-    if (parts.length === chunk.length) {
-      for (let k = 0; k < chunk.length; k += 1) {
-        if (parts[k]?.trim()) out[i + k] = parts[k].trim();
-      }
     }
   }
-  return out;
+
+  // Fallback: MyMemory for any untranslated items (bounded to protect Free-tier subrequest limit)
+  let fallbackUsed = 0;
+  for (let idx = 0; idx < texts.length; idx += 1) {
+    if (translatedFlags[idx]) continue;
+    if (fallbackUsed >= maxFallbackCalls) {
+      stats.orig += 1;
+      continue;
+    }
+    fallbackUsed += 1;
+    const res = await translateOneToUz(texts[idx]);
+    if (res.provider === "mymemory" || res.provider === "google") {
+      out[idx] = res.text;
+      translatedFlags[idx] = true;
+      stats[res.provider] += 1;
+    } else {
+      stats.orig += 1;
+    }
+  }
+
+  return { items: out, stats };
 }
 
 function unwrapCdata(str = "") {
@@ -575,14 +661,18 @@ async function refreshEvents(env, origin = "https://arena-sport-miniapp.aromik.w
 }
 
 /* ---------- Resource 2: Live Videos (Setanta + UFC Eurasia + DAZN + Global, deduped!) ---------- */
-async function refreshVideos(env) {
+async function refreshVideos(env, origin = "https://arena-sport-miniapp.aromik.workers.dev") {
+  const prevStored = await readStored("videos.json", env);
+  const staticVids = await readStaticAsset("/data/videos.json", env, origin);
+  const prevItems = prevStored?.data?.items?.length ? prevStored.data.items : (staticVids?.items || []);
+
   const results = await Promise.all(
     YOUTUBE_FEEDS.map(async (feed) => {
-      const xml = await fetchTextSafe(`https://www.youtube.com/feeds/videos.xml?channel_id=${feed.id}`, 7000);
+      const xml = await fetchTextSafe(`https://www.youtube.com/feeds/videos.xml?channel_id=${feed.id}`, 9000);
       if (!xml) return [];
       const entries = xml.match(/<entry>[\s\S]*?<\/entry>/g) || [];
       const out = [];
-      for (const entry of entries.slice(0, 8)) {
+      for (const entry of entries.slice(0, 7)) {
         const videoId = entry.match(/<yt:videoId>([^<]+)<\/yt:videoId>/)?.[1]?.trim();
         const titleRaw = cleanPromoText(decodeEntities(entry.match(/<title>([^<]+)<\/title>/)?.[1] || ""));
         const published = entry.match(/<published>([^<]+)<\/published>/)?.[1]?.trim() || new Date().toISOString();
@@ -608,30 +698,49 @@ async function refreshVideos(env) {
     })
   );
 
-  const flat = results.flat().sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
-  const caps = { Futbol: 26, UFC: 16, Boks: 14, MMA: 12 };
-  const chosen = [];
-  const counts = {};
-  for (const v of flat) {
-    counts[v.sport] = counts[v.sport] || 0;
-    if (counts[v.sport] >= (caps[v.sport] || 12)) continue;
-    counts[v.sport] += 1;
-    chosen.push(v);
-  }
+  // Per-channel quota so Setanta UZ, Setanta EPL, CBS Golazo, UFC Eurasia, etc. ALL stay visible!
+  const perChannelLimit = { Futbol: 5, UFC: 5, Boks: 6, MMA: 6 };
+  const chosenMap = new Map();
+  results.forEach((group, idx) => {
+    const sp = YOUTUBE_FEEDS[idx].sport;
+    const lim = perChannelLimit[sp] || 5;
+    for (const v of group.slice(0, lim)) {
+      chosenMap.set(v.videoId, v);
+    }
+  });
 
-  // Batch translate non-Uzbek titles (only ~6 subrequests total!)
+  // Preserve previous Uzbek translations by videoId!
+  const prevById = new Map(prevItems.map((v) => [v.videoId, v]));
+  const chosen = Array.from(chosenMap.values());
+
+  // Translate ONLY videos that aren't already Uzbek in previous cache
   const toTranslateIdx = [];
   const toTranslateTexts = [];
   chosen.forEach((v, idx) => {
-    if (!/setanta uzbekistan/i.test(v.channel)) {
+    const prev = prevById.get(v.videoId);
+    if (prev?.lang === "uz" && prev.title) {
+      v.title = prev.title;
+      v.lang = "uz";
+    } else if (/setanta uzbekistan/i.test(v.channel)) {
+      v.lang = "uz";
+    } else {
       toTranslateIdx.push(idx);
       toTranslateTexts.push(v.title);
     }
   });
-  const translated = await batchTranslateToUz(toTranslateTexts);
+
+  const trRes = await batchTranslateToUz(toTranslateTexts, 4);
   toTranslateIdx.forEach((idx, i) => {
-    chosen[idx].title = cleanPromoText(translated[i] || chosen[idx].title);
+    chosen[idx].title = cleanPromoText(trRes.items[i] || chosen[idx].title);
+    if (trRes.items[i] && trRes.items[i] !== toTranslateTexts[i]) chosen[idx].lang = "uz";
   });
+
+  // Merge fresh with previous KV/static videos so temporary YouTube timeouts never empty a sport tab!
+  for (const prev of prevItems) {
+    if (!chosenMap.has(prev.videoId)) {
+      chosen.push(prev);
+    }
+  }
 
   // Deduplicate multi-language uploads (keep highest-viewed!)
   const best = new Map();
@@ -641,24 +750,53 @@ async function refreshVideos(env) {
       best.set(key, v);
     }
   }
-  const items = Array.from(best.values()).sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+
+  // Cap neatly per sport keeping newest + rich balance
+  const allUnique = Array.from(best.values()).sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+  const caps = { Futbol: 28, UFC: 20, Boks: 18, MMA: 14 };
+  const sportCounts = {};
+  const items = [];
+  for (const v of allUnique) {
+    sportCounts[v.sport] = sportCounts[v.sport] || 0;
+    if (sportCounts[v.sport] >= (caps[v.sport] || 14)) continue;
+    sportCounts[v.sport] += 1;
+    items.push(v);
+  }
+
+  // Safety guard: never wipe KV with near-empty videos list
+  if (items.length < 15 && prevItems.length >= 15) {
+    logEvent("warn", "videos_guard_kept_previous", { fetched: items.length, kept: prevItems.length });
+    return prevStored?.data || { updatedAt: new Date().toISOString(), items: prevItems };
+  }
 
   const payload = {
     updatedAt: new Date().toISOString(),
     updater: "cloudflare-worker-cron",
+    translationStats: trRes.stats,
     items,
   };
   await writeStored("videos.json", payload, env);
-  logEvent("info", "refreshed_videos", { count: items.length });
+  logEvent("info", "refreshed_videos", { count: items.length, tr: trRes.stats });
   return payload;
 }
 
 /* ---------- Resource 3: Live 3-Day Uzbek News (Sports.uz, Championat.com, Sky, BBC, ESPN) ---------- */
-async function refreshNews(env) {
+async function refreshNews(env, origin = "https://arena-sport-miniapp.aromik.workers.dev") {
+  const prevStored = await readStored("news.json", env);
+  const staticNews = await readStaticAsset("/data/news.json", env, origin);
+  const prevArticles = [
+    ...(prevStored?.data?.items || []),
+    ...(staticNews?.items || []),
+  ].filter((n) => n && n.type !== "video");
+  const prevById = new Map();
+  for (const p of prevArticles) {
+    if (p.id && !prevById.has(p.id)) prevById.set(p.id, p);
+  }
+
   const [rssGroups, espnUfc, espnEpl] = await Promise.all([
     Promise.all(
       NEWS_RSS_FEEDS.map(async (feed) => {
-        const xml = await fetchTextSafe(feed.url, 7500);
+        const xml = await fetchTextSafe(feed.url, 8000);
         if (!xml) return [];
         const blocks = xml.match(/<item[\s>][\s\S]*?<\/item>/gi) || [];
         const out = [];
@@ -669,7 +807,8 @@ async function refreshNews(env) {
           const pubMs = Date.parse(getXmlTag(b, "pubDate") || getXmlTag(b, "dc:date") || "");
           const dateIso = Number.isFinite(pubMs) ? new Date(pubMs).toISOString() : new Date().toISOString();
           const rawDesc = getXmlTag(b, "content:encoded") || getXmlTag(b, "description") || "";
-          let summary = decodeEntities(rawDesc.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()).slice(0, 340);
+          const descParas = stripHtmlToParagraphs(rawDesc);
+          let summary = decodeEntities(rawDesc.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()).slice(0, 420);
           const image = extractRssImage(b);
           if (!title || title.length < 10) continue;
           const sport = classifySport(title, summary, category, feed.sport);
@@ -685,6 +824,7 @@ async function refreshNews(env) {
             type: "article",
             title,
             summary,
+            rawBody: nativeUz ? summary : descParas.slice(0, 5).join("\n\n"),
             date: dateIso,
             source: feed.source,
             url: link || "https://t.me/managersport_uzbot",
@@ -710,6 +850,7 @@ async function refreshNews(env) {
         type: "article",
         title: a.headline,
         summary: a.description || "",
+        selfApiUrl: a.links?.api?.self?.href || null,
         date: a.published || new Date().toISOString(),
         source,
         url: a.links?.web?.href || "https://www.espn.com/",
@@ -744,35 +885,52 @@ async function refreshNews(env) {
   }
   picked.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 
-  // Batch translate titles + summaries in ~10 subrequests total!
+  // Preserve previous Uzbek translations & bodies so items never revert to English!
   const needIdx = [];
   const needTitles = [];
   const needSums = [];
   picked.forEach((n, i) => {
-    if (!n.nativeUz) {
+    const prev = prevById.get(n.id);
+    if (prev?.lang === "uz" && !/[а-яё]{3,}/i.test(prev.title || "")) {
+      n.title = prev.title;
+      n.summary = prev.summary || n.summary;
+      n.body = Array.isArray(prev.body) && prev.body.length ? prev.body : [n.summary].filter(Boolean);
+      n.lang = "uz";
+      n.alreadyDone = true;
+    } else if (!n.nativeUz) {
       needIdx.push(i);
       needTitles.push(n.title);
       needSums.push(n.summary || n.title);
     }
   });
-  const [trTitles, trSums] = await Promise.all([
-    batchTranslateToUz(needTitles),
-    batchTranslateToUz(needSums),
+
+  const [trTitlesRes, trSumsRes] = await Promise.all([
+    batchTranslateToUz(needTitles, 8),
+    batchTranslateToUz(needSums, 6),
   ]);
   needIdx.forEach((idx, k) => {
-    picked[idx].title = trTitles[k] || picked[idx].title;
-    picked[idx].summary = trSums[k] || picked[idx].summary;
-    picked[idx].lang = "uz";
+    const newT = trTitlesRes.items[k];
+    const newS = trSumsRes.items[k];
+    const changed = Boolean(newT && newT !== needTitles[k]);
+    picked[idx].title = newT || picked[idx].title;
+    picked[idx].summary = newS || picked[idx].summary;
+    picked[idx].lang = changed ? "uz" : "en";
   });
   picked.forEach((n) => {
     if (n.nativeUz) n.lang = "uz";
-    n.body = [n.summary].filter(Boolean);
+    if (!Array.isArray(n.body) || !n.body.length) {
+      n.body = n.rawBody && n.rawBody.length > (n.summary || "").length ? n.rawBody.split(/\n{2,}/) : [n.summary].filter(Boolean);
+    }
     delete n.nativeUz;
+    delete n.alreadyDone;
+    delete n.rawBody;
+    delete n.selfApiUrl;
   });
 
-  // Mix newest video-news from cached/stored videos
+  // Mix newest video-news from KV or static fallback videos
   const storedVids = await readStored("videos.json", env);
-  const vidList = storedVids?.data?.items || [];
+  const fallbackVids = storedVids?.data?.items?.length ? null : await readStaticAsset("/data/videos.json", env, origin);
+  const vidList = storedVids?.data?.items?.length ? storedVids.data.items : (fallbackVids?.items || []);
   const videoNews = [];
   for (const sp of ["Futbol", "UFC", "Boks", "MMA"]) {
     for (const v of vidList.filter((x) => x.sport === sp).slice(0, sp === "Futbol" ? 4 : 2)) {
@@ -795,14 +953,122 @@ async function refreshNews(env) {
   }
 
   const items = [...picked, ...videoNews].sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 68);
+  const uzCount = picked.filter((n) => n.lang === "uz").length;
   const payload = {
     updatedAt: new Date().toISOString(),
     updater: "cloudflare-worker-cron",
+    translationStats: {
+      uzCount,
+      totalArticles: picked.length,
+      titles: trTitlesRes.stats,
+      summaries: trSumsRes.stats,
+    },
     items,
   };
   await writeStored("news.json", payload, env);
-  logEvent("info", "refreshed_news", { count: items.length });
+  logEvent("info", "refreshed_news", { count: items.length, uzCount, totalArticles: picked.length, titles: trTitlesRes.stats });
   return payload;
+}
+
+/* ---------- Resource 4: On-demand Full Article Extractor + Uzbek Translator ---------- */
+function isSafeArticleUrl(raw = "") {
+  try {
+    const u = new URL(raw);
+    if (u.protocol !== "https:" && u.protocol !== "http:") return false;
+    const h = u.hostname.toLowerCase();
+    if (h === "localhost" || h.endsWith(".local") || /^\d+\.\d+\.\d+\.\d+$/.test(h)) return false;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function fetchFullArticleContent(targetUrl, source = "") {
+  if (!isSafeArticleUrl(targetUrl)) return { paragraphs: [], image: null };
+
+  // Fast path 1: ESPN article URL -> ESPN Core API JSON
+  const espnId = targetUrl.match(/\/(?:story|id)\/(?:_\/id\/)?(\d{6,10})/)?.[1];
+  if (/espn\./i.test(targetUrl) && espnId) {
+    const core = await fetchJsonSafe(`https://content.core.api.espn.com/v1/sports/news/${espnId}`, 8000);
+    const h = core?.headlines?.[0];
+    if (h?.story) {
+      const paras = stripHtmlToParagraphs(h.story).slice(0, 8);
+      const img = (h.images || []).sort((x, y) => (y.width || 0) - (x.width || 0))[0]?.url || null;
+      if (paras.length >= 1) return { paragraphs: paras, image: img };
+    }
+  }
+
+  // Fast path 2: HTML extraction for Sky Sports, BBC, FourFourTwo, World Boxing News, etc.
+  const html = await fetchTextSafe(targetUrl, 8500);
+  if (!html || html.length < 1500) return { paragraphs: [], image: null };
+
+  let scoped = html;
+  const bodyMatch =
+    html.match(/<div[^>]+class="[^"]*(?:sdc-article-body|article__body|entry-content|post-content|article-content__text|story-body)[^"]*"[^>]*>([\s\S]{300,18000}?)<\/div>\s*(?:<div|<section|<aside|<footer)/i) ||
+    html.match(/<article[^>]*>([\s\S]{300,20000}?)<\/article>/i);
+  if (bodyMatch) scoped = bodyMatch[1];
+
+  const paras = [...scoped.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)]
+    .map((m) => decodeEntities(m[1].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()))
+    .filter((t) =>
+      t.length >= 55 &&
+      !/cookie|privacy|terms of|subscribe|all rights reserved|sign up|newsletter|all teams premier league|follow us on|click here to|download the app/i.test(t)
+    )
+    .slice(0, 7);
+
+  const ogImg = decodeEntities(html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i)?.[1] || "") || null;
+  return { paragraphs: paras, image: ogImg };
+}
+
+async function handleArticleRequest(request, env) {
+  const url = new URL(request.url);
+  const articleUrl = (url.searchParams.get("url") || "").trim();
+  const id = (url.searchParams.get("id") || "").trim().replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 64);
+  const source = (url.searchParams.get("source") || "").trim();
+
+  if (!articleUrl || !isSafeArticleUrl(articleUrl)) {
+    return jsonResponse({ paragraphs: [], error: "invalid_url" }, "error", 60);
+  }
+
+  const cacheKey = `article:${id || Math.abs(articleUrl.split("").reduce((h, c) => ((h * 31 + c.charCodeAt(0)) | 0), 0)).toString(36)}`;
+  if (env.SPORT_KV) {
+    try {
+      const cached = await env.SPORT_KV.get(cacheKey, "json");
+      if (cached?.paragraphs?.length) return jsonResponse(cached, "kv-article", 3600);
+    } catch {
+      // ignore
+    }
+  }
+
+  const extracted = await fetchFullArticleContent(articleUrl, source);
+  if (!extracted.paragraphs.length) {
+    return jsonResponse({ paragraphs: [], image: extracted.image }, "empty", 300);
+  }
+
+  // Translate paragraphs into Uzbek cleanly
+  let finalParas = extracted.paragraphs;
+  if (/sports\.uz/i.test(source) || /sports\.uz/i.test(articleUrl)) {
+    finalParas = extracted.paragraphs.map(translitUzCyrToLat);
+  } else {
+    const tr = await batchTranslateToUz(extracted.paragraphs, 4);
+    finalParas = tr.items;
+  }
+
+  const payload = {
+    id,
+    paragraphs: finalParas.filter(Boolean).slice(0, 8),
+    image: extracted.image,
+    updatedAt: new Date().toISOString(),
+  };
+
+  if (env.SPORT_KV && payload.paragraphs.length) {
+    try {
+      await env.SPORT_KV.put(cacheKey, JSON.stringify(payload), { expirationTtl: 7 * 86400 });
+    } catch {
+      // ignore
+    }
+  }
+  return jsonResponse(payload, "live-article", 3600);
 }
 
 /* ---------- HTTP Response Helper ---------- */
@@ -851,6 +1117,9 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
+    if (url.pathname === "/api/article") {
+      return handleArticleRequest(request, env);
+    }
     if (url.pathname === "/api/events.json") {
       return handleApiData("events.json", refreshEvents, request, env, ctx);
     }
@@ -866,14 +1135,16 @@ export default {
         readStored("news.json", env),
         readStored("videos.json", env),
       ]);
+      const vidChannels = {};
+      for (const v of vd?.data?.items || []) vidChannels[v.channel] = (vidChannels[v.channel] || 0) + 1;
       return jsonResponse({
         ok: true,
         service: "SPORT ARENA 24/7 Cloudflare Worker Updater",
         cron: "*/10 * * * * (events @ :00/:30, news @ :10/:40, videos @ :20/:50)",
         kvBound: Boolean(env.SPORT_KV),
         events: { source: ev?.source || "static", updatedAt: ev?.data?.meta?.updatedAt || null, fights: ev?.data?.fights?.length || 0, football: ev?.data?.football?.length || 0 },
-        news: { source: nw?.source || "static", updatedAt: nw?.data?.updatedAt || null, count: nw?.data?.items?.length || 0 },
-        videos: { source: vd?.source || "static", updatedAt: vd?.data?.updatedAt || null, count: vd?.data?.items?.length || 0 },
+        news: { source: nw?.source || "static", updatedAt: nw?.data?.updatedAt || null, count: nw?.data?.items?.length || 0, translationStats: nw?.data?.translationStats || null },
+        videos: { source: vd?.source || "static", updatedAt: vd?.data?.updatedAt || null, count: vd?.data?.items?.length || 0, channels: vidChannels },
       }, "status", 30);
     }
 
