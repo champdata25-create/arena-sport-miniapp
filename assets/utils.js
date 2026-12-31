@@ -102,6 +102,9 @@ export function getCountdownInfo(iso, status) {
   const targetKey = getDateKey(targetMs);
 
   if (diffMs <= 0) {
+    if (Math.abs(diffMs) > 3 * 3600000) {
+      return { text: "Natija kutilmoqda", cls: "pending" };
+    }
     return { text: "Boshlanmoqda", cls: "today" };
   }
 

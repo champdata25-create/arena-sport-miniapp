@@ -516,10 +516,13 @@ async function refreshEvents(env, origin = "https://arena-sport-miniapp.aromik.w
       if (comps.length < 2) continue;
       const home = comps.find((c) => c.homeAway === "home") || comps[0];
       const away = comps.find((c) => c.homeAway === "away") || comps[1];
+      const eventDateIso = ev.date || comp.date;
       const state = comp?.status?.type?.state;
-      const status = state === "in" ? "live" : state === "post" ? "finished" : "scheduled";
+      const eventMs = Date.parse(eventDateIso);
+      const isOverdue = Number.isFinite(eventMs) && eventMs < Date.now() - 3 * 3600000;
+      const status = state === "in" ? "live" : state === "post" ? "finished" : isOverdue ? "pending" : "scheduled";
       const clock = comp?.status?.displayClock || "";
-      const statusText = status === "live" ? (clock ? `Jonli • ${clock}` : "Jonli") : status === "finished" ? "Tugadi" : "";
+      const statusText = status === "live" ? (clock ? `Jonli • ${clock}` : "Jonli") : status === "finished" ? "Tugadi" : status === "pending" ? "Natija kutilmoqda" : "";
       const scorersHome = [];
       const scorersAway = [];
       for (const det of comp?.details || []) {

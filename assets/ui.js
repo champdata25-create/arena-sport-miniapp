@@ -19,6 +19,7 @@ import {
   sportIconSvg,
 } from "./utils.js";
 
+const ICON_CALENDAR = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M16 2.5v4M8 2.5v4M3 9.5h18"/></svg>`;
 const ICON_REFRESH = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>`;
 const ICON_SEARCH = `<svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>`;
 const ICON_BOOKMARK = (filled) => `<svg viewBox="0 0 24 24" fill="${filled ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18l-6-3.8L6 22V4z"/></svg>`;
@@ -64,10 +65,9 @@ export function renderFightCard(fight, isSaved) {
 
   return `
     <article class="arena-card ${isLive ? "is-live" : ""} ${isFinished ? "is-finished" : ""}" data-open-fight="${escapeHtml(fight.id)}">
-      <div class="card-top-row">
+      <div class="card-top-row compact">
         <div class="card-top-left">
           <span class="sport-badge ${sClass}">${escapeHtml(fight.sport)}</span>
-          <span class="card-date-text">${escapeHtml(formatDateUz(fight.date))}</span>
         </div>
         <div class="card-top-right">
           <span class="status-pill ${cd.cls}">${escapeHtml(cd.text)}</span>
@@ -75,6 +75,10 @@ export function renderFightCard(fight, isSaved) {
             ${ICON_BOOKMARK(isSaved)}
           </button>
         </div>
+      </div>
+      <div class="card-date-strip">
+        <span class="date-strip-ico">${ICON_CALENDAR}</span>
+        <span>${escapeHtml(formatDateUz(fight.date))}</span>
       </div>
 
       <div class="fight-matchup">
@@ -142,10 +146,9 @@ export function renderFootballCard(match, isSaved) {
 
   return `
     <article class="arena-card ${isLive ? "is-live" : ""} ${isFinished ? "is-finished" : ""}" data-open-football="${escapeHtml(match.id)}">
-      <div class="card-top-row">
+      <div class="card-top-row compact">
         <div class="card-top-left">
           <span class="sport-badge futbol">${escapeHtml(match.league || "Futbol")}</span>
-          <span class="card-date-text">${escapeHtml(formatDateUz(match.date, false))}${isFinished ? ` • ${escapeHtml(formatTimeUz(match.date))}` : ""}</span>
         </div>
         <div class="card-top-right">
           <span class="status-pill ${cd.cls}">${escapeHtml(cd.text)}</span>
@@ -153,6 +156,10 @@ export function renderFootballCard(match, isSaved) {
             ${ICON_BOOKMARK(isSaved)}
           </button>
         </div>
+      </div>
+      <div class="card-date-strip">
+        <span class="date-strip-ico">${ICON_CALENDAR}</span>
+        <span>${escapeHtml(formatDateUz(match.date, false))}${isFinished ? ` • ${escapeHtml(formatTimeUz(match.date))}` : ""}</span>
       </div>
 
       <div class="match-body">
@@ -208,8 +215,9 @@ export function renderHomeView(state) {
     .filter((f) => f.status === "finished")
     .sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 
+  const nowCutoffMs = Date.now() - 2.5 * 3600000;
   const liveOrUpcomingFootball = state.football
-    .filter((m) => m.status === "live" || m.status === "scheduled")
+    .filter((m) => m.status === "live" || (m.status === "scheduled" && Date.parse(m.date) >= nowCutoffMs))
     .sort((a, b) => {
       if (a.status === "live" && b.status !== "live") return -1;
       if (b.status === "live" && a.status !== "live") return 1;

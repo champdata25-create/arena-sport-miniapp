@@ -1308,6 +1308,36 @@ a {
   display: block;
 }
 
+.card-top-row.compact {
+  margin-bottom: 6px;
+}
+
+.card-date-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-canvas-soft);
+  border: 1px solid #e6eff8;
+  padding: 3px 10px;
+  border-radius: 99px;
+  margin-bottom: 12px;
+  white-space: nowrap;
+}
+
+.date-strip-ico {
+  display: inline-flex;
+  align-items: center;
+  color: var(--blue-600);
+}
+
+.date-strip-ico svg {
+  width: 12px;
+  height: 12px;
+}
+
 .match-day-chip {
   display: inline-block;
   margin-bottom: 3px;
