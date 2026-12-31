@@ -38,19 +38,46 @@ const NEWS_RSS_FEEDS = [
   { sport: "Futbol", source: "FourFourTwo", url: "https://www.fourfourtwo.com/feeds/all" },
 ];
 
-const YOUTUBE_FEEDS = [
+// 23 high-volume active YouTube channels split into 2 rotating batches
+// to stay well within Cloudflare Workers Free-tier 50 subrequests/run!
+const YOUTUBE_BATCH_A = [
+  // Futbol (6)
   { sport: "Futbol", channel: "Setanta Premier League", id: "UCBFe_1BsDBtUhf1vkp0z5Bg", tag: "Sharh" },
   { sport: "Futbol", channel: "Setanta Uzbekistan", id: "UCyADT4010l-6GjGLAM1azbw", tag: "Setanta UZ" },
   { sport: "Futbol", channel: "CBS Sports Golazo", id: "UCET00YnetHT7tOpu12v8jxg", tag: "Golazo" },
   { sport: "Futbol", channel: "Sky Sports Football", id: "UCZ7wY7MRDSygp63HIEfdQZA", tag: "Sky" },
+  { sport: "Futbol", channel: "Bundesliga", id: "UC6UL29enLNe4mqwTfAyeNuw", tag: "Bundesliga" },
+  { sport: "Futbol", channel: "talkSPORT", id: "UCWw6scNyopJ0yjMu1SyOEyw", tag: "talkSPORT" },
+  // UFC (3)
   { sport: "UFC", channel: "UFC Official", id: "UCvgfXK4nTYKudb0rFR6noLA", tag: "UFC" },
   { sport: "UFC", channel: "UFC Eurasia", id: "UCU8bQExxd38i-mnn-GLOtfA", tag: "UFC Eurasia" },
   { sport: "UFC", channel: "ESPN MMA", id: "UCO4AcsPKEkIqDmbeiZLfd1A", tag: "ESPN" },
+  // Boks (2)
   { sport: "Boks", channel: "DAZN Boxing", id: "UCurvRE5fGcdUgCYWgh-BDsg", tag: "DAZN" },
   { sport: "Boks", channel: "Matchroom Boxing", id: "UC7LReVje9aPB4B6XAsXX8WQ", tag: "Matchroom" },
+  // MMA (1)
   { sport: "MMA", channel: "ONE Championship", id: "UCiormkBf3jm6mfb7k0yPbKA", tag: "ONE" },
+];
+
+const YOUTUBE_BATCH_B = [
+  // Futbol (2)
+  { sport: "Futbol", channel: "ESPN FC", id: "UC6c1z7bA__85CIWZ_jpCK-Q", tag: "ESPN FC" },
+  { sport: "Futbol", channel: "Goal", id: "UCjVd6vTuoAYLFYvX5TSK1aA", tag: "Goal" },
+  // Boks (4 — very high daily upload volume!)
+  { sport: "Boks", channel: "iFL TV", id: "UCdl_gZZR6BtKi45eHFGAduw", tag: "iFL TV" },
+  { sport: "Boks", channel: "Boxing Social", id: "UCZEOvoFUl6pkx7rts8KKkhw", tag: "Boks" },
+  { sport: "Boks", channel: "FightHype", id: "UCmxZw7N4Jyljr1RbSs4Ymaw", tag: "FightHype" },
+  { sport: "Boks", channel: "Sky Sports Boxing", id: "UC_JQGBtA7P0RwkRxd7xpJcA", tag: "Sky Boks" },
+  // UFC (2 — daily interviews & fight buzz!)
+  { sport: "UFC", channel: "Full Send MMA", id: "UCTvuMRhyrTVgbEdLyymZq8g", tag: "Intervyu" },
+  { sport: "UFC", channel: "The Mac Life", id: "UC789h3eqw0H1HqGmIsI26OA", tag: "Mac Life" },
+  // MMA (3)
+  { sport: "MMA", channel: "Ariel Helwani", id: "UCVOdVp54jLrFhRUm4S29HeA", tag: "Helwani" },
+  { sport: "MMA", channel: "Bellator MMA", id: "UCnkMTsKYqhHm6l6GQzg4szg", tag: "Bellator" },
   { sport: "MMA", channel: "PFL MMA", id: "UCPrONRG9hO1f-OrxW-WH-xg", tag: "PFL" },
 ];
+
+const YOUTUBE_FEEDS = [...YOUTUBE_BATCH_A, ...YOUTUBE_BATCH_B];
 
 const WEIGHT_MAP = [
   [/women'?s\s+strawweight/i, "Ayollar minimal vazni"],
@@ -661,18 +688,22 @@ async function refreshEvents(env, origin = "https://arena-sport-miniapp.aromik.w
 }
 
 /* ---------- Resource 2: Live Videos (Setanta + UFC Eurasia + DAZN + Global, deduped!) ---------- */
-async function refreshVideos(env, origin = "https://arena-sport-miniapp.aromik.workers.dev") {
+async function refreshVideos(env, origin = "https://arena-sport-miniapp.aromik.workers.dev", batchIndex = null) {
   const prevStored = await readStored("videos.json", env);
   const staticVids = await readStaticAsset("/data/videos.json", env, origin);
   const prevItems = prevStored?.data?.items?.length ? prevStored.data.items : (staticVids?.items || []);
 
+  // Rotate cleanly between Batch A (12 channels) and Batch B (11 channels)
+  const useBatch = batchIndex !== null ? (batchIndex % 2) : (new Date().getUTCMinutes() >= 30 ? 1 : 0);
+  const activeFeeds = useBatch === 0 ? YOUTUBE_BATCH_A : YOUTUBE_BATCH_B;
+
   const results = await Promise.all(
-    YOUTUBE_FEEDS.map(async (feed) => {
+    activeFeeds.map(async (feed) => {
       const xml = await fetchTextSafe(`https://www.youtube.com/feeds/videos.xml?channel_id=${feed.id}`, 9000);
       if (!xml) return [];
       const entries = xml.match(/<entry>[\s\S]*?<\/entry>/g) || [];
       const out = [];
-      for (const entry of entries.slice(0, 7)) {
+      for (const entry of entries.slice(0, 8)) {
         const videoId = entry.match(/<yt:videoId>([^<]+)<\/yt:videoId>/)?.[1]?.trim();
         const titleRaw = cleanPromoText(decodeEntities(entry.match(/<title>([^<]+)<\/title>/)?.[1] || ""));
         const published = entry.match(/<published>([^<]+)<\/published>/)?.[1]?.trim() || new Date().toISOString();
@@ -698,13 +729,10 @@ async function refreshVideos(env, origin = "https://arena-sport-miniapp.aromik.w
     })
   );
 
-  // Per-channel quota so Setanta UZ, Setanta EPL, CBS Golazo, UFC Eurasia, etc. ALL stay visible!
-  const perChannelLimit = { Futbol: 5, UFC: 5, Boks: 6, MMA: 6 };
+  // Per-channel quota so every active channel stays represented!
   const chosenMap = new Map();
-  results.forEach((group, idx) => {
-    const sp = YOUTUBE_FEEDS[idx].sport;
-    const lim = perChannelLimit[sp] || 5;
-    for (const v of group.slice(0, lim)) {
+  results.forEach((group) => {
+    for (const v of group.slice(0, 6)) {
       chosenMap.set(v.videoId, v);
     }
   });
@@ -713,7 +741,6 @@ async function refreshVideos(env, origin = "https://arena-sport-miniapp.aromik.w
   const prevById = new Map(prevItems.map((v) => [v.videoId, v]));
   const chosen = Array.from(chosenMap.values());
 
-  // Translate ONLY videos that aren't already Uzbek in previous cache
   const toTranslateIdx = [];
   const toTranslateTexts = [];
   chosen.forEach((v, idx) => {
@@ -735,7 +762,7 @@ async function refreshVideos(env, origin = "https://arena-sport-miniapp.aromik.w
     if (trRes.items[i] && trRes.items[i] !== toTranslateTexts[i]) chosen[idx].lang = "uz";
   });
 
-  // Merge fresh with previous KV/static videos so temporary YouTube timeouts never empty a sport tab!
+  // Merge fresh batch with previous KV videos so BOTH Batch A + Batch B stay live together (120+ videos!)
   for (const prev of prevItems) {
     if (!chosenMap.has(prev.videoId)) {
       chosen.push(prev);
@@ -751,19 +778,18 @@ async function refreshVideos(env, origin = "https://arena-sport-miniapp.aromik.w
     }
   }
 
-  // Cap neatly per sport keeping newest + rich balance
+  // Keep up to 128 rich diverse videos (Futbol: 40, Boks: 32, UFC: 30, MMA: 26)
   const allUnique = Array.from(best.values()).sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
-  const caps = { Futbol: 28, UFC: 20, Boks: 18, MMA: 14 };
+  const caps = { Futbol: 40, Boks: 32, UFC: 30, MMA: 26 };
   const sportCounts = {};
   const items = [];
   for (const v of allUnique) {
     sportCounts[v.sport] = sportCounts[v.sport] || 0;
-    if (sportCounts[v.sport] >= (caps[v.sport] || 14)) continue;
+    if (sportCounts[v.sport] >= (caps[v.sport] || 24)) continue;
     sportCounts[v.sport] += 1;
     items.push(v);
   }
 
-  // Safety guard: never wipe KV with near-empty videos list
   if (items.length < 15 && prevItems.length >= 15) {
     logEvent("warn", "videos_guard_kept_previous", { fetched: items.length, kept: prevItems.length });
     return prevStored?.data || { updatedAt: new Date().toISOString(), items: prevItems };
@@ -772,11 +798,12 @@ async function refreshVideos(env, origin = "https://arena-sport-miniapp.aromik.w
   const payload = {
     updatedAt: new Date().toISOString(),
     updater: "cloudflare-worker-cron",
+    batch: useBatch === 0 ? "A" : "B",
     translationStats: trRes.stats,
     items,
   };
   await writeStored("videos.json", payload, env);
-  logEvent("info", "refreshed_videos", { count: items.length, tr: trRes.stats });
+  logEvent("info", "refreshed_videos", { batch: payload.batch, count: items.length, tr: trRes.stats });
   return payload;
 }
 
@@ -803,6 +830,8 @@ async function refreshNews(env, origin = "https://arena-sport-miniapp.aromik.wor
         for (const b of blocks.slice(0, 10)) {
           let title = getXmlTag(b, "title");
           const link = getXmlTag(b, "link") || b.match(/<link[^>]+href=["']([^"']+)["']/i)?.[1] || "";
+          // Skip Sky Sports /live-blog/ stubs (no real readable article body!)
+          if (/\/live-blog\//i.test(link)) continue;
           const category = getXmlTag(b, "category");
           const pubMs = Date.parse(getXmlTag(b, "pubDate") || getXmlTag(b, "dc:date") || "");
           const dateIso = Number.isFinite(pubMs) ? new Date(pubMs).toISOString() : new Date().toISOString();
@@ -927,13 +956,13 @@ async function refreshNews(env, origin = "https://arena-sport-miniapp.aromik.wor
     delete n.selfApiUrl;
   });
 
-  // Mix newest video-news from KV or static fallback videos
+  // Mix 6 newest video-news per sport (24 total!) right into the news feed
   const storedVids = await readStored("videos.json", env);
   const fallbackVids = storedVids?.data?.items?.length ? null : await readStaticAsset("/data/videos.json", env, origin);
   const vidList = storedVids?.data?.items?.length ? storedVids.data.items : (fallbackVids?.items || []);
   const videoNews = [];
   for (const sp of ["Futbol", "UFC", "Boks", "MMA"]) {
-    for (const v of vidList.filter((x) => x.sport === sp).slice(0, sp === "Futbol" ? 4 : 2)) {
+    for (const v of vidList.filter((x) => x.sport === sp).slice(0, sp === "Futbol" ? 8 : 5)) {
       videoNews.push({
         id: `vnews-${v.videoId}`,
         sport: v.sport,
@@ -952,7 +981,7 @@ async function refreshNews(env, origin = "https://arena-sport-miniapp.aromik.wor
     }
   }
 
-  const items = [...picked, ...videoNews].sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 68);
+  const items = [...picked, ...videoNews].sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 82);
   const uzCount = picked.filter((n) => n.lang === "uz").length;
   const payload = {
     updatedAt: new Date().toISOString(),
@@ -1011,10 +1040,10 @@ async function fetchFullArticleContent(targetUrl, source = "") {
   const paras = [...scoped.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)]
     .map((m) => decodeEntities(m[1].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()))
     .filter((t) =>
-      t.length >= 55 &&
-      !/cookie|privacy|terms of|subscribe|all rights reserved|sign up|newsletter|all teams premier league|follow us on|click here to|download the app/i.test(t)
+      t.length >= 60 &&
+      !/cookie|privacy|terms of|subscribe|all rights reserved|sign up|newsletter|all teams premier league|follow us on|click here to|download the app|document\.currentscript|football f1 cricket|aston villa bournemouth|watch the best live coverage/i.test(t)
     )
-    .slice(0, 7);
+    .slice(0, 8);
 
   const ogImg = decodeEntities(html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i)?.[1] || "") || null;
   return { paragraphs: paras, image: ogImg };
@@ -1127,6 +1156,11 @@ export default {
       return handleApiData("news.json", refreshNews, request, env, ctx);
     }
     if (url.pathname === "/api/videos.json") {
+      const bParam = url.searchParams.get("batch");
+      if (bParam === "0" || bParam === "1") {
+        const fresh = await refreshVideos(env, url.origin, Number(bParam));
+        return jsonResponse(fresh, `live-batch-${bParam}`, 120);
+      }
       return handleApiData("videos.json", refreshVideos, request, env, ctx);
     }
     if (url.pathname === "/api/status") {
