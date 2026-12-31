@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-31T03:29:43.568Z",
+    "updatedAt": "2026-12-31T11:30:10.598Z",
     "mode": "live",
     "sources": [
       "ESPN Public API",
@@ -11,8 +11,8 @@
     "counts": {
       "fights": 34,
       "football": 48,
-      "news": 71,
-      "videos": 27
+      "news": 76,
+      "videos": 77
     }
   },
   "fights": [
@@ -145,32 +145,32 @@
       }
     },
     {
-      "id": "tsdb-boxing-2646698",
+      "id": "tsdb-boxing-2941535",
       "sport": "Boks",
       "league": "Professional Boks",
-      "eventTitle": "Jake Paul vs Cédric Doumbé",
-      "date": "2026-12-24T12:30:00.000Z",
-      "timeTba": false,
-      "timeNote": "yakunlangan jang",
-      "status": "finished",
-      "winner": "B",
-      "resultMethod": "KO • 6-raund",
-      "resultDetails": "Cédric Doumbé defeated Jake Paul by sixth-round knockout at Coca-Cola Arena in Dubai. The former GLORY kickboxing world champion ended the cruiserweight contest with a powerful left hook, handing Paul his second consecutive defeat. In the co-main event, Chantelle Cameron retained her unified super welterweight world titles with a unanimous decision victory over Mikaela Mayer, while Alistair Overeem knocked out Errol Zimmerman in the fifth round.",
+      "eventTitle": "Armando Martinez Jr vs Eridson Garcia",
+      "date": "2027-01-03T00:00:00.000Z",
+      "timeTba": true,
+      "timeNote": "taxminiy chiqish vaqti",
+      "status": "scheduled",
+      "winner": null,
+      "resultMethod": "",
+      "resultDetails": "",
       "weightTitle": "Professional boks jangi",
-      "venue": "Coca-Cola Arena, Dubai, United Arab Emirates",
+      "venue": "Seminole Hard Rock Hotel & Casino, Hollywood, Florida, United States",
       "sourceLabel": "thesportsdb.com",
       "sourceUrl": "https://www.thesportsdb.com/league/4445-boxing",
       "featured": false,
       "fighterA": {
-        "name": "Jake Paul",
+        "name": "Armando Martinez Jr",
         "record": "",
-        "photo": "https://r2.thesportsdb.com/images/media/player/cutout/4qzsyt1691260061.png",
+        "photo": null,
         "country": ""
       },
       "fighterB": {
-        "name": "Cédric Doumbé",
+        "name": "Eridson Garcia",
         "record": "",
-        "photo": "https://r2.thesportsdb.com/images/media/player/thumb/cdkp9l1740005998.jpg",
+        "photo": null,
         "country": ""
       }
     },
