@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-31T11:30:10.598Z",
+    "updatedAt": "2026-12-31T18:58:33.902Z",
     "mode": "live",
     "sources": [
       "ESPN Public API",
@@ -12,7 +12,7 @@
       "fights": 34,
       "football": 48,
       "news": 76,
-      "videos": 77
+      "videos": 78
     }
   },
   "fights": [
