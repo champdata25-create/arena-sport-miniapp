@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2027-01-01T15:59:50.163Z",
+    "updatedAt": "2027-01-01T22:07:47.034Z",
     "mode": "live",
     "sources": [
       "ESPN Public API",
@@ -12,7 +12,7 @@
       "fights": 34,
       "football": 46,
       "news": 76,
-      "videos": 79
+      "videos": 78
     }
   },
   "fights": [
@@ -1310,8 +1310,8 @@
       "league": "Premier League",
       "leagueCode": "eng.1",
       "date": "2027-01-01T20:00Z",
-      "status": "scheduled",
-      "statusText": "",
+      "status": "finished",
+      "statusText": "Tugadi",
       "venue": "Elland Road, Leeds",
       "sourceUrl": "https://www.espn.com/soccer/match/_/gameId/401879182/everton-leeds-united",
       "home": {
@@ -1319,17 +1319,23 @@
         "short": "LE",
         "color": "#ffffff",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
-        "score": null
+        "score": 3
       },
       "away": {
         "name": "Everton",
         "short": "EV",
         "color": "#0606fa",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
-        "score": null
+        "score": 1
       },
-      "scorersHome": [],
-      "scorersAway": []
+      "scorersHome": [
+        "N. Okafor 9'",
+        "S. Longstaff 24'",
+        "D. Calvert-Lewin 45'"
+      ],
+      "scorersAway": [
+        "C. Alcaraz 80'"
+      ]
     },
     {
       "id": "espn-ita.1-401875057",
