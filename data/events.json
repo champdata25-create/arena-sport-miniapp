@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2027-01-02T02:50:04.088Z",
+    "updatedAt": "2027-01-02T09:59:44.119Z",
     "mode": "live",
     "sources": [
       "ESPN Public API",
@@ -11,8 +11,8 @@
     "counts": {
       "fights": 34,
       "football": 47,
-      "news": 73,
-      "videos": 59
+      "news": 76,
+      "videos": 76
     }
   },
   "fights": [
